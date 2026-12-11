@@ -14,18 +14,6 @@
 			<dd>30%</dd>
 		</div>
 	</dl>
-
-	<figure class="band shutter drift">
-		<img
-			src="/images/atmosphere/rain-town.webp"
-			alt="A clay-style 3D miniature of a small Indonesian street in afternoon rain, one window lit"
-			width="1920"
-			height="1081"
-			loading="lazy"
-			decoding="async"
-		/>
-		<figcaption>Bogor, the rain city, where I work from. A 3D illustration.</figcaption>
-	</figure>
 </section>
 
 <style>
@@ -63,23 +51,6 @@
 		font-size: var(--step-body);
 	}
 
-	.band {
-		overflow: hidden;
-		margin-inline: calc(var(--margin) * -1);
-		background: var(--surface);
-	}
-	.band img {
-		display: block;
-		width: 100%;
-		height: clamp(22rem, 62vw, 46rem);
-		object-fit: cover;
-	}
-	.band figcaption {
-		padding: var(--space-s) var(--margin) 0;
-		color: var(--soft);
-		font-size: var(--step-small);
-	}
-
 	@media (min-width: 900px) {
 		.intro {
 			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
@@ -91,9 +62,6 @@
 		.numbers {
 			grid-column: 1 / -1;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.band {
-			grid-column: 1 / -1;
 		}
 	}
 </style>

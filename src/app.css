@@ -408,25 +408,6 @@ section[id] {
 	}
 }
 
-/* Slow drift on full-bleed pictures, tied to scroll where supported. */
-@supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) {
-		.drift img {
-			animation: drift linear both;
-			animation-timeline: view();
-			animation-range: entry 0% exit 100%;
-		}
-	}
-}
-@keyframes drift {
-	from {
-		transform: scale(1.08) translateY(-3%);
-	}
-	to {
-		transform: scale(1.08) translateY(3%);
-	}
-}
-
 /* Parallax: [data-parallax] layers move against the scroll by --depth (default 12%) of their
    height while crossing the viewport. Pure CSS scroll timeline; browsers without it stay still. */
 @supports (animation-timeline: view()) {

@@ -61,7 +61,7 @@
 >
 	<nav class="bar" aria-label="Main navigation">
 		<a href="/" class="brand" aria-label="Azmi Muwahid home">
-			<img src="/assets/avatar-mark.webp" alt="" width="96" height="96" /><span>Azmi Muwahid</span>
+			<img src="/assets/azmi-logo.webp" alt="" width="512" height="512" /><span>Azmi Muwahid</span>
 		</a>
 
 		<ul class="links">
@@ -153,11 +153,12 @@
 		transition: color var(--t-hover) ease;
 	}
 	.brand img {
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: 0.65rem;
-		background: var(--surface-2);
-		object-fit: cover;
+		width: 2.4rem;
+		height: 2.4rem;
+		flex: none;
+		border-radius: 0.7rem;
+		background: #111827;
+		object-fit: contain;
 		transition: rotate 600ms var(--ease-out);
 	}
 	@media (hover: hover) {

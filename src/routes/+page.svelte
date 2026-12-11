@@ -40,39 +40,5 @@
 	<WorkLedger projects={data.projects} />
 	<KilatSection />
 	<AboutSection />
-
-	<figure class="glasshouse shutter drift">
-		<img
-			src="/images/atmosphere/glasshouse-3d.webp"
-			alt="A clay-style 3D miniature palm glasshouse with small blue points of light floating inside"
-			width="1920"
-			height="1280"
-			loading="lazy"
-			decoding="async"
-		/>
-		<figcaption>
-			Look at the whole system before changing one part of it. A 3D illustration.
-		</figcaption>
-	</figure>
-
 	<ContactSection />
 </div>
-
-<style>
-	.glasshouse {
-		overflow: hidden;
-		margin-top: var(--section-gap);
-		background: var(--surface);
-	}
-	.glasshouse img {
-		display: block;
-		width: 100%;
-		height: clamp(24rem, 70vw, 54rem);
-		object-fit: cover;
-	}
-	.glasshouse figcaption {
-		padding: var(--space-s) var(--margin) 0;
-		color: var(--soft);
-		font-size: var(--step-small);
-	}
-</style>

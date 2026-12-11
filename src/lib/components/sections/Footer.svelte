@@ -56,10 +56,7 @@
 
 	<div class="footer-end">
 		<p class="wordmark" aria-hidden="true">Azmi Muwahid</p>
-		<p class="legal">
-			© {year} Azmi Muwahid. Rain photograph and glasshouse photograph are illustrative images made for
-			this site.
-		</p>
+		<p class="legal">© {year} Azmi Muwahid.</p>
 	</div>
 </footer>
 
