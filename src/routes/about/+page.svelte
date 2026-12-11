@@ -108,7 +108,7 @@
 </div>
 
 <section class="editorial">
-	<h2>Today</h2>
+	<h2 id="today">Today</h2>
 	<div>
 		<p>
 			I’m a Senior Software Engineer at <OrgLink org="futurelab" label="FutureLab.my" /> (February 2023–present)

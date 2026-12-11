@@ -143,7 +143,7 @@
 	}
 	.social a:hover {
 		border-color: var(--blue);
-		background: var(--blue);
+		background: var(--blue-fill);
 		color: var(--blue-ink);
 	}
 	.social :global(.icon) {

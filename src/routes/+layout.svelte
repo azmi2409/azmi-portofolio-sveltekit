@@ -3,6 +3,7 @@
 	import Navigation from '#lib/components/Navigation.svelte';
 	import GtmScript from '#lib/components/GtmScript.svelte';
 	import Footer from '#lib/components/sections/Footer.svelte';
+	import EasterEggs from '#lib/components/EasterEggs.svelte';
 	import { personalEmail, sameAsUrls, workEmail } from '#lib/config/socialLinks.ts';
 	import { vercelObservability } from '#lib/vercel.svelte.ts';
 	import { afterNavigate, onNavigate } from '$app/navigation';
@@ -163,3 +164,4 @@
 <Navigation />
 <main bind:this={main} id="main-content" tabindex="-1" class="wrap">{@render children?.()}</main>
 <Footer />
+<EasterEggs />

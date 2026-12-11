@@ -1,6 +1,6 @@
 /**
  * Adds `is-in` to every `[data-reveal]` inside `root` the first time it scrolls into view.
- * CSS (app.css) owns the motion; without this script the content is simply visible.
+ * CSS (app.css) owns the motion; until this runs (it adds `reveal-ready`), content is simply visible.
  */
 export function reveal(root: HTMLElement) {
 	const observer = new IntersectionObserver(
@@ -14,5 +14,6 @@ export function reveal(root: HTMLElement) {
 		{ threshold: 0 }
 	);
 	for (const target of root.querySelectorAll('[data-reveal]')) observer.observe(target);
+	document.documentElement.classList.add('reveal-ready');
 	return () => observer.disconnect();
 }

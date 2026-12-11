@@ -1,17 +1,35 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fx } from '#lib/fx.svelte.ts';
 
 	// Monochrome pixel-dot terrain (three.js). A grid of square dots seen in perspective, lifted by
 	// slow travelling waves and a ripple under a fine pointer. It renders at a fraction of the CSS
 	// size and is scaled up with `image-rendering: pixelated`, so every dot lands on a hard pixel.
 	// One colour (the host's `color`), alpha by depth. Loads three.js only when the host nears the
 	// viewport and the browser is idle; draws while visible; one still frame for reduced motion.
+	// `shape` raises the dots inside a mark into a bright plateau; they scatter under the pointer.
+	// `at` is the mark's horizontal centre across the field (0–1).
 	let {
 		cols = 150,
 		rows = 46,
 		pixel = 3,
+		shape,
+		at = 0.5,
 		class: className = ''
-	}: { cols?: number; rows?: number; pixel?: number; class?: string } = $props();
+	}: {
+		cols?: number;
+		rows?: number;
+		pixel?: number;
+		shape?: keyof typeof shapes;
+		at?: number;
+		class?: string;
+	} = $props();
+
+	// 100×100 SVG paths, drawn in a square screen box centred at `at` across the field.
+	const shapes = {
+		bolt: 'M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5ZM49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z',
+		play: 'M28 14 84 50 28 86Z'
+	};
 
 	let host: HTMLDivElement;
 	let ready = $state(false);
@@ -20,7 +38,11 @@
 		uniform float uTime;
 		uniform float uDot;
 		uniform vec2 uPointer;
+		uniform float uForm;
+		uniform float uShaped;
+		uniform float uCharge;
 		attribute vec2 aGrid;
+		attribute float aMask;
 		varying float vFade;
 		void main() {
 			vec3 p = position;
@@ -29,19 +51,22 @@
 				+ cos(aGrid.y * 7.0 + uTime * 0.35) * 0.09;
 			float d = distance(aGrid, uPointer);
 			float ripple = sin(d * 38.0 - uTime * 5.0) * exp(-d * 9.0) * 0.16;
-			p.y += w + ripple;
+			float m = aMask * uForm * smoothstep(0.03, 0.14, d);
+			p.y += (w * (1.0 + uCharge * 1.4) + ripple) * (1.0 - m) + m * 0.3;
 			vec4 mv = modelViewMatrix * vec4(p, 1.0);
 			gl_Position = projectionMatrix * mv;
 			gl_PointSize = uDot;
-			vFade = smoothstep(0.0, 0.35, aGrid.y) * (0.35 + 0.65 * smoothstep(-1.0, 0.25, p.y));
+			float fade = smoothstep(0.0, 0.35, aGrid.y) * (0.35 + 0.65 * smoothstep(-1.0, 0.25, p.y));
+			vFade = mix(fade * (1.0 - uShaped * 0.5), 1.0, m) * (1.0 + uCharge * 0.7);
 		}
 	`;
 
 	const fragment = /* glsl */ `
 		uniform vec3 uColor;
+		uniform float uCharge;
 		varying float vFade;
 		void main() {
-			gl_FragColor = vec4(uColor, vFade);
+			gl_FragColor = vec4(mix(uColor, vec3(0.45, 0.6, 1.0), uCharge), min(vFade, 1.0));
 		}
 	`;
 
@@ -93,12 +118,45 @@
 			const geometry = new THREE.BufferGeometry();
 			geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 			geometry.setAttribute('aGrid', new THREE.BufferAttribute(grid, 2));
+			const mask = new THREE.BufferAttribute(new Float32Array(count), 1);
+			geometry.setAttribute('aMask', mask);
+
+			// Project each dot (at its raised height, -0.4 + 0.3) to the screen and keep those inside the mark,
+			// so the logo keeps its true proportions whatever the perspective or aspect ratio.
+			const shapePath = shape ? new Path2D(shapes[shape]) : null;
+			const ctx = shapePath && document.createElement('canvas').getContext('2d');
+			const probePoint = new THREE.Vector3();
+			// An off-centre mark sits beside the copy; on narrow fields the copy covers it, so skip it.
+			function updateMask(width: number, height: number) {
+				if (!ctx || !shapePath) return;
+				if (at !== 0.5 && width < 640) {
+					mask.array.fill(0);
+					mask.needsUpdate = true;
+					return;
+				}
+				const size = Math.min(height * 0.64, width * 0.42);
+				const left = at * width - size / 2;
+				// The plane only covers the lower part of the field (its horizon is about a third down).
+				const top = height * 0.95 - size;
+				camera.updateMatrixWorld();
+				for (let i = 0; i < count; i++) {
+					probePoint.set(positions[i * 3], -0.1, positions[i * 3 + 2]).project(camera);
+					const x = (((probePoint.x + 1) / 2) * width - left) / size;
+					const y = (((1 - probePoint.y) / 2) * height - top) / size;
+					mask.array[i] = ctx.isPointInPath(shapePath, x * 100, y * 100) ? 1 : 0;
+				}
+				mask.needsUpdate = true;
+			}
 
 			const uniforms = {
 				uTime: { value: 3 },
 				uDot: { value: 1 },
 				uPointer: { value: new THREE.Vector2(-9, -9) },
-				uColor: { value: new THREE.Color() }
+				uColor: { value: new THREE.Color() },
+				// The mark rises once on first view; reduced motion shows it formed.
+				uForm: { value: shape && reduced.matches ? 1 : 0 },
+				uShaped: { value: shape ? 1 : 0 },
+				uCharge: { value: 0 }
 			};
 			const material = new THREE.ShaderMaterial({
 				uniforms,
@@ -138,6 +196,7 @@
 				renderer.setSize(width, height, false);
 				camera.aspect = width / height;
 				camera.updateProjectionMatrix();
+				updateMask(width, height);
 				if (!running) render();
 			}
 
@@ -152,7 +211,11 @@
 				const now = performance.now();
 				const delta = Math.min((now - last) / 1000, 0.05);
 				last = now;
-				uniforms.uTime.value += delta;
+				// Night in Jakarta slows the field; a lightning strike charges it.
+				uniforms.uTime.value += delta * (fx.night ? 0.35 : 1);
+				const ease = 1 - Math.pow(0.02, delta);
+				uniforms.uCharge.value += ((fx.charged ? 1 : 0) - uniforms.uCharge.value) * ease;
+				if (shape) uniforms.uForm.value = Math.min(1, uniforms.uForm.value + delta * 0.6);
 				if (target.x > -1) pointer.lerp(target, 1 - Math.pow(0.01, delta));
 				uniforms.uPointer.value.copy(pointer);
 				render();

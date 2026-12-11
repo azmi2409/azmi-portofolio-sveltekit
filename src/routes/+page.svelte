@@ -99,7 +99,7 @@
 			<img
 				class="chat-dark"
 				src="/images/projects/kilatbot-chat-dark.webp"
-				alt=""
+				alt="A KilatBot chat: the owner asks a question and the agent answers."
 				width="910"
 				height="800"
 				loading="lazy"
@@ -146,7 +146,7 @@
 		<div>
 			<span class="mono">FutureLab / AWS</span>
 			<h3>Cloud costs</h3>
-			<a class="textbtn" href="/projects/futurelab-ai-workflows">Read the case study</a>
+			<a class="textbtn" href="/about#today">More on FutureLab</a>
 		</div>
 		<div>
 			<p class="figure">−50%</p>
@@ -158,7 +158,7 @@
 		<div>
 			<span class="mono">FutureLab / AI transcription</span>
 			<h3>B2B conversions</h3>
-			<a class="textbtn" href="/projects/futurelab-ai-workflows">Read the case study</a>
+			<a class="textbtn" href="/about#today">More on FutureLab</a>
 		</div>
 		<div>
 			<p class="figure">+30%</p>
@@ -239,7 +239,7 @@
 		min-height: 22rem;
 		padding: clamp(1.5rem, 3.4vw, 3.5rem) clamp(1.6rem, 4.5vw, 5rem);
 		overflow: hidden;
-		background: var(--blue);
+		background: var(--blue-fill);
 		color: var(--blue-ink);
 	}
 	.feature :global(.feature-field) {

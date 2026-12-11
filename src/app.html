@@ -15,7 +15,6 @@
 		</script>
 		<script>
 			(() => {
-				document.documentElement.classList.add('js');
 				try {
 					const stored = localStorage.getItem('theme-preference');
 					const preference = ['light', 'dark', 'system'].includes(stored) ? stored : 'system';

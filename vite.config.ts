@@ -9,7 +9,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		mdsvex({ extensions: ['.mdx'], smart_punctuation: true }),
+		mdsvex({ extensions: ['.mdx'], smart_punctuation: true, heading_ids: true }),
 		sveltekit({
 			extensions: ['.svelte', '.mdx'],
 			preprocess: [vitePreprocess()],

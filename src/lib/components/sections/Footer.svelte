@@ -7,6 +7,7 @@
 		workEmailLink
 	} from '#lib/config/socialLinks.ts';
 	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
+	import DotWave from '#lib/components/DotWave.svelte';
 
 	const year = new Date().getFullYear();
 	const navLinks = [
@@ -19,6 +20,7 @@
 </script>
 
 <footer class="footer wrap">
+	<DotWave rows={22} pixel={4} class="footer-field" />
 	<div class="footer-top">
 		<div class="footer-mail">
 			<a href={workEmailLink.href}>{workEmail}</a>
@@ -50,6 +52,13 @@
 	.footer {
 		margin-top: 2rem;
 		border-top: 1px solid var(--rule);
+		position: relative;
+		isolation: isolate;
+	}
+	.footer :global(.footer-field) {
+		color: var(--ink-soft);
+		opacity: 0.45;
+		mask-image: linear-gradient(to top, #000 30%, transparent);
 	}
 	.footer-top {
 		display: grid;
@@ -103,7 +112,7 @@
 	}
 	.footer-social a:hover {
 		border-color: var(--blue);
-		background: var(--blue);
+		background: var(--blue-fill);
 		color: var(--blue-ink);
 	}
 	.footer-social :global(.icon) {

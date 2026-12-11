@@ -65,21 +65,23 @@
 		]
 	});
 
+	// Each featured product gets its own mark raised out of the slab's dot field.
+	const ornaments: Record<string, 'bolt' | 'play'> = {
+		kilatbot: 'bolt',
+		'ai-clipper-video': 'play'
+	};
+
 	let study: HTMLDivElement;
 	let toc = $state<{ id: string; label: string }[]>([]);
 
-	// Build the in-page outline from the rendered case-study headings.
+	// In-page outline from the case-study headings; mdsvex renders their ids at build time.
 	$effect(() => {
 		void project.slug;
 		void tick().then(() => {
-			toc = Array.from(study?.querySelectorAll('h2') ?? []).map((heading) => {
-				const label = heading.textContent?.trim() ?? '';
-				heading.id ||= label
-					.toLowerCase()
-					.replace(/[^a-z0-9]+/g, '-')
-					.replace(/^-|-$/g, '');
-				return { id: heading.id, label };
-			});
+			toc = Array.from(study?.querySelectorAll<HTMLElement>('h2[id]') ?? [], (heading) => ({
+				id: heading.id,
+				label: heading.textContent?.trim() ?? ''
+			}));
 		});
 	});
 </script>
@@ -121,7 +123,13 @@
 	</section>
 
 	<div class="slab">
-		<DotWave rows={34} class="slab-field" />
+		<DotWave
+			rows={ornaments[project.slug] ? 120 : 34}
+			cols={ornaments[project.slug] ? 220 : 150}
+			class="slab-field"
+			shape={ornaments[project.slug]}
+			at={0.8}
+		/>
 		<span class="mono">{project.name}</span>
 		<p class="specimen">{project.type}</p>
 		<span class="mono">{project.year} · {project.status}</span>

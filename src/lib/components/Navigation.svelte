@@ -3,6 +3,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import LocalTime from './LocalTime.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import { notify } from '#lib/fx.svelte.ts';
 
 	const navItems = [
 		{ name: 'Work', href: '/projects' },
@@ -15,6 +16,27 @@
 	let menu: HTMLDivElement;
 
 	afterNavigate(() => menu?.hidePopover());
+	// The menu is mobile-only; growing past the breakpoint closes it.
+	$effect(() => {
+		const desktop = matchMedia('(min-width: 960px)');
+		const close = () => desktop.matches && menu?.hidePopover();
+		desktop.addEventListener('change', close);
+		return () => desktop.removeEventListener('change', close);
+	});
+
+	// Five quick clicks on the mark drop its period and say hello.
+	let clicks = 0;
+	let clickTimer: ReturnType<typeof setTimeout> | undefined;
+	let dropped = $state(false);
+	function onMark() {
+		clearTimeout(clickTimer);
+		clickTimer = setTimeout(() => (clicks = 0), 1200);
+		if (++clicks < 5) return;
+		clicks = 0;
+		dropped = false;
+		requestAnimationFrame(() => (dropped = true));
+		notify('You found the dot. Hire me?', '/contact');
+	}
 
 	function isActive(href: string) {
 		return pathname === href || pathname.startsWith(`${href}/`);
@@ -23,7 +45,9 @@
 
 <header class="site-header">
 	<div class="bar wrap">
-		<a href="/" class="mark" aria-label="Azmi Muwahid home">am<span class="period">.</span></a>
+		<a href="/" class="mark" aria-label="Azmi Muwahid home" onclick={onMark}>
+			am<span class="period" class:dropped>.</span>
+		</a>
 		<LocalTime class="clock mono" />
 		<nav class="links" aria-label="Main">
 			{#each navItems as item (item.href)}
@@ -48,6 +72,7 @@
 				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.name}</a>
 			{/each}
 		</nav>
+		<div class="menu-theme"><ThemeToggle /></div>
 		<button type="button" class="mono close" popovertarget="site-menu" popovertargetaction="hide">
 			Close
 		</button>
@@ -73,6 +98,29 @@
 	.mark {
 		font: 900 1.56rem/1 var(--font-sans);
 		letter-spacing: -0.08em;
+	}
+	.mark .period {
+		display: inline-block;
+	}
+	.mark .dropped {
+		animation: drop 1100ms cubic-bezier(0.3, 0, 0.3, 1);
+	}
+	@keyframes drop {
+		30% {
+			translate: 0 1.6rem;
+		}
+		50% {
+			translate: 0 0.2rem;
+		}
+		65% {
+			translate: 0 0.9rem;
+		}
+		80% {
+			translate: 0 0;
+		}
+		90% {
+			translate: 0 0.3rem;
+		}
 	}
 	.bar :global(.clock) {
 		justify-self: center;
@@ -139,6 +187,9 @@
 		width: fit-content;
 		font: 400 2.4rem/1.15 var(--font-serif);
 		letter-spacing: -0.04em;
+	}
+	.menu-theme {
+		margin-top: 2rem;
 	}
 	.close {
 		position: absolute;
