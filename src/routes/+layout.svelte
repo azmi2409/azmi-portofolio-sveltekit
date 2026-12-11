@@ -8,6 +8,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { magnetic } from '#lib/magnetic.ts';
+	import { KILAT_ORG_ID, PERSON_ID, SITE, WEBSITE_ID, personRef } from '#lib/seo.ts';
 	vercelObservability();
 	let { children } = $props();
 	onMount(magnetic);
@@ -38,10 +39,10 @@
 	const personSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
-		'@id': 'https://azmi.web.id/#person',
+		'@id': PERSON_ID,
 		name: 'Azmi Muwahid',
-		url: 'https://azmi.web.id',
-		image: 'https://azmi.web.id/assets/profile.webp',
+		url: SITE,
+		image: `${SITE}/assets/profile.webp`,
 		jobTitle: [
 			'AI & Automation Consultant',
 			'Senior Software Engineer at FutureLab',
@@ -57,12 +58,7 @@
 				name: 'FutureLab',
 				url: 'https://futurelab.my'
 			},
-			{
-				'@type': 'Organization',
-				name: 'PT Kilat Inovasi Cerdas',
-				alternateName: ['KilatBot', 'KilatHost'],
-				url: 'https://kilatbot.com'
-			}
+			{ '@id': KILAT_ORG_ID }
 		],
 		address: {
 			'@type': 'PostalAddress',
@@ -96,30 +92,28 @@
 	const websiteSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'WebSite',
+		'@id': WEBSITE_ID,
 		name: 'Azmi Muwahid',
-		url: 'https://azmi.web.id',
+		url: SITE,
 		description:
 			'Portfolio of Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot.',
-		author: { '@type': 'Person', name: 'Azmi Muwahid', url: 'https://azmi.web.id' },
+		author: personRef,
+		publisher: personRef,
 		inLanguage: 'en'
 	};
 	const organizationSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
+		'@id': KILAT_ORG_ID,
 		name: 'PT Kilat Inovasi Cerdas',
-		alternateName: ['KilatBot', 'KilatHost'],
-		url: 'https://kilatbot.com',
+		alternateName: ['KilatBot', 'KilatHost', 'kilatbot.com'],
+		url: 'https://kilat.host',
 		email: 'support@kilat.host',
 		telephone: '+62-812-9770-8306',
 		foundingDate: '2026',
 		description:
 			'Indonesian PT Perseorangan based in Bogor. Operates KilatBot, also known as KilatHost: AI agents for small business owners.',
-		founder: {
-			'@type': 'Person',
-			name: 'Azmi Muwahid',
-			url: 'https://azmi.web.id',
-			email: workEmail
-		},
+		founder: personRef,
 		address: {
 			'@type': 'PostalAddress',
 			streetAddress: 'JL H. Abdullah RT 001/RW 001, Kel. Kayumanis, Kec. Tanah Sareal',
@@ -132,7 +126,13 @@
 			{ '@type': 'PropertyValue', name: 'NIB', value: '1910260001491' },
 			{ '@type': 'PropertyValue', name: 'PSE (PB UMKU)', value: '191026000149100000001' }
 		],
-		sameAs: ['https://kilat.host', 'https://kilatbot.com', 'https://x.com/kilatbot']
+		sameAs: [
+			'https://kilatbot.com',
+			'https://x.com/kilatbot',
+			'https://www.linkedin.com/company/kilatbot',
+			'https://www.instagram.com/kilatbot/',
+			'https://www.threads.com/@kilatbot'
+		]
 	};
 </script>
 
@@ -141,9 +141,9 @@
 	<link rel="shortcut icon" href="/favicon.webp" />
 	<meta name="theme-color" content="#09090b" />
 	<meta name="author" content="Azmi Muwahid" />
-	<meta name="robots" content="index, follow" />
 	<meta property="og:site_name" content="Azmi Muwahid" />
 	<meta property="og:locale" content="en_US" />
+	<meta name="twitter:site" content="@azmikaze" />
 	<meta name="twitter:creator" content="@azmikaze" />
 	{@html `<script type="application/ld+json">${JSON.stringify(personSchema)}<\/script>`}
 	{@html `<script type="application/ld+json">${JSON.stringify(organizationSchema)}<\/script>`}

@@ -31,35 +31,35 @@ export const socialLinks: SocialLink[] = [
 	{
 		icon: 'linkedin',
 		label: 'LinkedIn',
-		href: 'https://linkedin.com/in/azmimuwahid',
+		href: 'https://www.linkedin.com/in/azmimuwahid',
 		hoverColor: 'hover:bg-[#0A66C2] hover:text-white',
 		brandHex: '#0A66C2'
 	},
 	{
 		icon: 'instagram',
 		label: 'Instagram',
-		href: 'https://instagram.com/azmimuwahid',
+		href: 'https://www.instagram.com/azmimuwahid',
 		hoverColor: 'hover:bg-[#E4405F] hover:text-white',
 		brandHex: '#E4405F'
 	},
 	{
 		icon: 'threads',
 		label: 'Threads',
-		href: 'https://threads.net/@azmimuwahid',
+		href: 'https://www.threads.com/@azmimuwahid',
 		hoverColor: 'hover:bg-white hover:text-zinc-900',
 		brandHex: '#000000'
 	},
 	{
 		icon: 'facebook',
 		label: 'Facebook',
-		href: 'https://facebook.com/azmimuwahid',
+		href: 'https://www.facebook.com/carry4glory',
 		hoverColor: 'hover:bg-[#1877F2] hover:text-white',
 		brandHex: '#1877F2'
 	},
 	{
 		icon: 'youtube',
 		label: 'YouTube',
-		href: 'https://youtube.com/@azmimuwahid',
+		href: 'https://www.youtube.com/@azmimuwahid',
 		hoverColor: 'hover:bg-[#FF0000] hover:text-white',
 		brandHex: '#FF0000'
 	}

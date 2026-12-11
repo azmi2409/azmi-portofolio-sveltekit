@@ -15,19 +15,24 @@ export async function GET() {
 
 ## About
 
-Azmi Muwahid is a full-stack engineer based in Indonesia. He currently holds two roles. He is a Senior Software Engineer at FutureLab.my (February 2023–present), where he manages AWS infrastructure, keeps the Rails platform stable, and ships AI agents for session transcription, summarization, and reporting. He is founder of KilatBot and leads its development through PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor. KilatBot, also published as KilatHost at kilat.host, gives small business owners AI agents they can shape for reports, content, code, or everyday help. Agents chat on the web or on Telegram, remember the work, run schedules, and ask before risky steps.
+Azmi Muwahid is a full-stack engineer based in Indonesia. He currently holds two roles. He is a Senior Software Engineer at FutureLab.my (February 2023–present), where he manages AWS infrastructure, keeps the Rails platform stable, and ships AI agents for session transcription, summarization, and reporting. He is founder of KilatBot and leads its development through PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor. KilatBot, at kilat.host and also reachable at kilatbot.com, gives businesses AI agents they shape for reports, content, code, or everyday help. Agents chat on the web or on Telegram, remember the work, run schedules, use a shared computer called KilatBox, connect to Google, GitHub, Notion and more, and ask before risky steps.
 
 He also works as a freelance full-stack developer through Toptal and Turing, and previously built the main application interface at Automa8e (Singapore). He has 6+ years of remote experience working with companies in Malaysia, Singapore, and beyond.
 
 ## KilatBot
 
-- Product: https://kilatbot.com
-- Also known as KilatHost: https://kilat.host
-- Company: PT Kilat Inovasi Cerdas (PT Perseorangan, Bogor, Indonesia)
+- Product: https://kilat.host
+- Also at: https://kilatbot.com (redirects to kilat.host). Also known as KilatHost.
+- Case study: ${base}/projects/kilatbot
+- Company: PT Kilat Inovasi Cerdas (PT Perseorangan, Bogor, Indonesia), a member of the NVIDIA Inception program
 - Founded: 2026
 - NIB: 1910260001491
-- Business plan: US$9 a month, or US$86 a year (save 20%), with 3 agents and up to 5 people. Payments were not open yet as of the KilatBot FAQ checked 13 November 2026.
-- Brand on X: https://x.com/kilatbot
+- Templates: Social Media Planner, Operations Reporter, General Assistant, Sales Follow-up, Chief of Staff, Coder
+- Capabilities: memory and schedules; files and voice notes; secure browser the owner can take over; integrations for Google Workspace, GitHub, Notion, Airtable, Threads, Instagram, Cloudflare, and your own apps; static website publishing; KilatBox (beta), a Linux computer for code, video, and testing; KilatBot MCP for Claude, ChatGPT, Codex, and Claude Code
+- Model access: Kilat AI included in each plan, or your own provider key per agent or per workspace
+- Business plan: Rp 99,000 a month in Indonesia, or US$9 a month elsewhere; yearly billing saves 20% (Rp 950,000 or US$86 a year). Includes 3 agents, 5 people, 10 GB of storage, and Kilat AI usage. New accounts can try one agent free for 7 days without a card.
+- Enterprise: custom implementation, piloted on one team, then rolled out
+- Brand accounts: https://x.com/kilatbot, https://www.linkedin.com/company/kilatbot, https://www.instagram.com/kilatbot/
 - Support: support@kilat.host
 
 ## Skills
@@ -40,7 +45,7 @@ He also works as a freelance full-stack developer through Toptal and Turing, and
 ## Links
 
 - Website: ${base}
-- LinkedIn: https://linkedin.com/in/azmimuwahid
+- LinkedIn: https://www.linkedin.com/in/azmimuwahid
 - GitHub: https://github.com/azmi2409
 - X: https://x.com/azmikaze
 - Work email: azmi@kilat.host

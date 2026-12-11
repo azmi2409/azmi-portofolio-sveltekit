@@ -60,7 +60,7 @@
 					</a>
 					<a
 						class="inline-flex min-h-11 items-center gap-2"
-						href="https://linkedin.com/in/azmimuwahid"
+						href="https://www.linkedin.com/in/azmimuwahid"
 						target="_blank"
 						rel="noreferrer"
 						><span class="link-sweep">LinkedIn</span> <ArrowUpRight class="h-4 w-4" /></a

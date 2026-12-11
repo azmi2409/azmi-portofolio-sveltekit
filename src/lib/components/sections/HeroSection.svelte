@@ -68,12 +68,13 @@
 					>
 					and founder of
 					<a
-						href="https://kilatbot.com"
+						href="https://kilat.host"
 						target="_blank"
 						rel="noreferrer"
 						class="link-sweep text-foreground">KilatBot</a
-					>, also known as KilatHost, through PT Kilat Inovasi Cerdas. KilatBot is AI agents for
-					small business owners. I help teams automate repetitive work and serve customers better.
+					>, also known as KilatHost, through PT Kilat Inovasi Cerdas. KilatBot gives businesses AI
+					agents they shape to their own work. I help teams automate repetitive work and serve
+					customers better.
 				</p>
 				<div class="mt-8 flex flex-wrap gap-3">
 					<a class="button-primary" href="#projects"
@@ -84,7 +85,7 @@
 				<div class="mt-5 flex flex-wrap gap-x-6 text-sm font-semibold">
 					<a
 						class="inline-flex min-h-11 items-center"
-						href="https://kilatbot.com"
+						href="https://kilat.host"
 						target="_blank"
 						rel="noreferrer"><span class="link-sweep">KilatBot</span></a
 					>
@@ -96,7 +97,7 @@
 					>
 					<a
 						class="inline-flex min-h-11 items-center"
-						href="https://linkedin.com/in/azmimuwahid"
+						href="https://www.linkedin.com/in/azmimuwahid"
 						target="_blank"
 						rel="noreferrer"><span class="link-sweep">LinkedIn</span></a
 					>

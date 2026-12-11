@@ -21,15 +21,16 @@
 		<div class="mt-12 divide-y divide-border border-y border-border">
 			{#each faqItems as item (item.question)}
 				<article class="grid gap-3 py-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
-					<h3 class="text-xl leading-snug font-semibold tracking-[-0.03em]">{item.question}</h3>
+					<h2 class="text-xl leading-snug font-semibold tracking-[-0.03em]">{item.question}</h2>
 					<p class="leading-7 text-muted-foreground">
 						{#each item.answer as part, index (index)}
 							{#if part.href}
+								{@const external = part.href.startsWith('http')}
 								<a
 									href={part.href}
 									class="link-sweep text-foreground"
-									target={part.href.startsWith('mailto:') ? undefined : '_blank'}
-									rel={part.href.startsWith('mailto:') ? undefined : 'noreferrer'}>{part.text}</a
+									target={external ? '_blank' : undefined}
+									rel={external ? 'noreferrer' : undefined}>{part.text}</a
 								>
 							{:else}
 								{part.text}

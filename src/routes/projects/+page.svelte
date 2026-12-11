@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ShareImage from '#lib/components/ShareImage.svelte';
 	import { onMount } from 'svelte';
 	import { portfolioMotion } from '#lib/motion.ts';
 	import ProjectsSection from '#lib/components/sections/ProjectsSection.svelte';
@@ -24,14 +25,12 @@
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://azmi.web.id/projects" />
-	<meta property="og:image" content="https://azmi.web.id/assets/profile.webp" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Projects — Azmi Muwahid" />
 	<meta
 		name="twitter:description"
 		content="See how Azmi helps businesses reduce manual work, simplify online sales, and improve customer experiences with AI and practical software."
 	/>
-	<meta name="twitter:image" content="https://azmi.web.id/assets/profile.webp" />
 	<link rel="canonical" href="https://azmi.web.id/projects" />
 
 	<!-- JSON-LD: BreadcrumbList -->
@@ -44,6 +43,8 @@
 		]
 	})}<\/script>`}
 </svelte:head>
+
+<ShareImage />
 
 <div class="pt-24 sm:pt-28">
 	<ProjectsSection projects={data.projects} showArchiveLink={false} />

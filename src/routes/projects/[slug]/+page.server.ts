@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getProjectBySlug, getProjects } from '#lib/server/projects.ts';
+import { getProjectBySlug, getProjectLastmod, getProjects } from '#lib/server/projects.ts';
 import { setIsrHeaders } from '#lib/server/isr.ts';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
@@ -13,5 +13,9 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 		const item = projects[(index + offset + projects.length) % projects.length];
 		return { slug: item.slug, name: item.name, type: item.type, cover: item.cover };
 	};
-	return { project, previous: neighbour(-1), next: neighbour(1) };
+	return {
+		project: { ...project, lastmod: getProjectLastmod(project.slug) },
+		previous: neighbour(-1),
+		next: neighbour(1)
+	};
 };

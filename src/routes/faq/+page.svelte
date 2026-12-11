@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ShareImage from '#lib/components/ShareImage.svelte';
 	import FaqSection from '#lib/components/sections/FaqSection.svelte';
 	import { faqPageSchema } from '#lib/data/faq.ts';
 </script>
@@ -17,14 +18,12 @@
 	/>
 	<meta property="og:url" content="https://azmi.web.id/faq" />
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content="https://azmi.web.id/assets/profile.webp" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Questions — Azmi Muwahid" />
 	<meta
 		name="twitter:description"
 		content="Answers about Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot, what KilatBot is, who it is for, and how to contact him."
 	/>
-	<meta name="twitter:image" content="https://azmi.web.id/assets/profile.webp" />
 
 	{@html `<script type="application/ld+json">${JSON.stringify(faqPageSchema())}<\/script>`}
 	{@html `<script type="application/ld+json">${JSON.stringify({
@@ -36,6 +35,8 @@
 		]
 	})}<\/script>`}
 </svelte:head>
+
+<ShareImage />
 
 <div class="pt-16">
 	<FaqSection standalone />
