@@ -15,6 +15,7 @@
 		</script>
 		<script>
 			(() => {
+				document.documentElement.classList.add('js');
 				try {
 					const stored = localStorage.getItem('theme-preference');
 					const preference = ['light', 'dark', 'system'].includes(stored) ? stored : 'system';
@@ -32,11 +33,12 @@
 				}
 			})();
 		</script>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap"
-			rel="stylesheet"
+			rel="preload"
+			href="%sveltekit.assets%/fonts/geist-latin-wght-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
 		%sveltekit.head%
 	</head>

@@ -5,13 +5,22 @@
 	import Footer from '#lib/components/sections/Footer.svelte';
 	import { personalEmail, sameAsUrls, workEmail } from '#lib/config/socialLinks.ts';
 	import { vercelObservability } from '#lib/vercel.svelte.ts';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
+	import { reveal } from '#lib/reveal.ts';
 	import { onMount } from 'svelte';
 	import { magnetic } from '#lib/magnetic.ts';
 	import { KILAT_ORG_ID, PERSON_ID, SITE, WEBSITE_ID, personRef } from '#lib/seo.ts';
 	vercelObservability();
 	let { children } = $props();
 	onMount(magnetic);
+	// Each page's [data-reveal]/.shutter nodes are new after navigation, so observe them again.
+	let main: HTMLElement;
+	let stopReveal = () => {};
+	afterNavigate(() => {
+		stopReveal();
+		stopReveal = reveal(main).destroy;
+	});
+	onMount(() => () => stopReveal());
 	// A navigation parked inside a view transition can otherwise render after a
 	// newer one (e.g. a quick Back), so later navigations wait for its DOM update.
 	let pendingUpdate: Promise<unknown> | null = null;
@@ -153,5 +162,7 @@
 <GtmScript />
 <a href="#main-content" class="skip-link">Skip to content</a>
 <Navigation />
-<main id="main-content" tabindex="-1" class="overflow-x-clip">{@render children?.()}</main>
+<main bind:this={main} id="main-content" tabindex="-1" class="overflow-x-clip">
+	{@render children?.()}
+</main>
 <Footer />

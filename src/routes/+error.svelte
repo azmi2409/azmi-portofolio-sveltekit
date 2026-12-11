@@ -10,20 +10,59 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section class="px-6 py-32">
-	<div class="mx-auto max-w-3xl">
-		<p class="section-index mb-8"><b>({page.status})</b> {notFound ? 'Not found' : 'Error'}</p>
-		<h1 class="text-4xl leading-[1.02] font-semibold tracking-[-0.045em] sm:text-6xl">{heading}</h1>
-		<p class="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-			{notFound
-				? 'The link may be old, or the page moved. These are good places to start.'
-				: 'Try again in a moment, or go back to a page that works.'}
-		</p>
-		<ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-			<li><a href="/" class="link-sweep text-foreground">Home</a></li>
-			<li><a href="/projects" class="link-sweep text-foreground">Projects</a></li>
-			<li><a href="/about" class="link-sweep text-foreground">About</a></li>
-			<li><a href="/contact" class="link-sweep text-foreground">Contact</a></li>
-		</ul>
-	</div>
+<section class="error-page">
+	<p class="status">{page.status}</p>
+	<h1>{heading}</h1>
+	<p class="lead">
+		{notFound
+			? 'The link may be old, or the page moved. These are good places to start.'
+			: 'Try again in a moment, or go back to a page that works.'}
+	</p>
+	<ul>
+		<li><a href="/" class="link-sweep">Home</a></li>
+		<li><a href="/projects" class="link-sweep">Projects</a></li>
+		<li><a href="/about" class="link-sweep">About</a></li>
+		<li><a href="/contact" class="link-sweep">Contact</a></li>
+	</ul>
 </section>
+
+<style>
+	.error-page {
+		display: grid;
+		min-height: 100svh;
+		align-content: center;
+		gap: var(--space-m);
+		padding: 7rem var(--margin) var(--space-xl);
+	}
+	.status {
+		color: var(--signal);
+		font-size: var(--step-display);
+		font-weight: 700;
+		letter-spacing: -0.06em;
+		line-height: 0.85;
+		font-variant-numeric: tabular-nums;
+	}
+	h1 {
+		font-size: var(--step-title);
+		line-height: 1;
+	}
+	.lead {
+		max-width: 34rem;
+		font-size: var(--step-lead);
+		line-height: 1.4;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-l);
+		margin-top: var(--space-m);
+		list-style: none;
+		font-size: var(--step-lead);
+		font-weight: 600;
+	}
+	a {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+	}
+</style>

@@ -1,147 +1,96 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Google Fonts — Instrument Sans (headings) + Instrument Serif (italic accents) + Geist (body) + Geist Mono
-   (Imported in app.html to avoid PostCSS sorting errors) */
-
-/* Smooth scrolling */
-html {
-	scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-	width: 6px;
-}
-
-::-webkit-scrollbar-track {
-	background: #09090b; /* zinc-950 */
-}
-
-::-webkit-scrollbar-thumb {
-	background: #52525b; /* zinc-600 */
-	border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: #71717a; /* zinc-500 */
-}
-
-/* Selection styling */
-::selection {
-	background: rgba(255, 255, 255, 0.2);
-	color: #fafafa;
-}
-
-/* Focus styles */
-:focus-visible {
-	outline: 2px solid var(--ring);
-	outline-offset: 2px;
-}
-
-.skip-link {
-	position: fixed;
-	z-index: 60;
-	top: 1rem;
-	left: 1rem;
-	transform: translateY(calc(-100% - 2rem));
-	border-radius: 0.65rem;
-	background: var(--foreground);
-	padding: 0.75rem 1rem;
-	color: var(--background);
-}
-
-.skip-link:focus {
-	transform: none;
+/* Geist (OFL-1.1, static/fonts/Geist-OFL.txt), latin subset, preloaded in app.html. */
+@font-face {
+	font-family: 'Geist Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   DEFAULT TOKENS — dark values are used until the theme script resolves.
+   TOKENS
+   Ground and ink follow kilat.host (#0b0b0a / #ededeb, #f7f7f6 / #0a0a0a)
+   so the two sites read as one family. The blue signal is this site's
+   one accent: the action, the second ink of the name, and links on hover.
    ============================================================ */
 :root {
-	--background: oklch(0.141 0.005 285.823); /* #09090B — zinc-950 */
-	--foreground: oklch(0.985 0 0); /* #FAFAFA — zinc-50 */
-	--card: oklch(0.205 0.007 285.823); /* #18181B — zinc-900 */
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0.007 285.823);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.985 0 0); /* #FAFAFA */
-	--primary-foreground: oklch(0.141 0.005 285.823);
-	--secondary: oklch(0.269 0.006 285.823); /* #27272A — zinc-800 */
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0.006 285.823);
-	--muted-foreground: oklch(0.705 0.015 286.067); /* #A1A1AA — zinc-400 */
-	--accent: oklch(0.269 0.006 285.823);
-	--accent-foreground: oklch(0.985 0 0);
-	--border: oklch(0.269 0.006 285.823);
-	--input: oklch(0.269 0.006 285.823);
-	--ring: oklch(0.985 0 0);
-	--signal: #60a5fa;
-	--signal-muted: oklch(0.58 0.08 174);
+	--background: #0b0b0a;
+	--foreground: #ededeb;
+	--surface: #141413;
+	--surface-2: #1c1c1a;
+	--soft: #a3a39f;
+	--signal: #6ea8ff;
+	--signal-ink: #0b0b0a;
 
-	--font-sans: 'Geist', system-ui, sans-serif;
-	--font-heading: 'Instrument Sans', system-ui, sans-serif;
-	--font-serif: 'Instrument Serif', Georgia, serif;
-	--font-mono: 'Geist Mono', ui-monospace, monospace;
+	/* Aliases consumed by shadcn-style ui/ components and Tailwind utilities. */
+	--card: var(--surface);
+	--card-foreground: var(--foreground);
+	--popover: var(--surface-2);
+	--popover-foreground: var(--foreground);
+	--primary: var(--foreground);
+	--primary-foreground: var(--background);
+	--secondary: var(--surface-2);
+	--secondary-foreground: var(--foreground);
+	--muted: var(--surface-2);
+	--muted-foreground: var(--soft);
+	--accent: var(--surface-2);
+	--accent-foreground: var(--foreground);
+	--destructive: #e5484d;
+	--border: var(--surface-2);
+	--input: var(--surface-2);
+	--ring: var(--signal);
+
+	--font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-sans);
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 	--radius: 0.75rem;
 
-	/* Portfolio custom tokens */
-	--glow-primary: 0 0 20px rgba(255, 255, 255, 0.15), 0 0 60px rgba(255, 255, 255, 0.05);
-	--glow-primary-sm: 0 0 10px rgba(255, 255, 255, 0.1);
-	--gradient-hero: linear-gradient(135deg, #09090b 0%, #18181b 100%);
-	--gradient-primary: linear-gradient(135deg, #fafafa, #a1a1aa);
-	--gradient-text: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
-	--surface-highlight: rgba(255, 255, 255, 0.075);
+	/* Five type steps, nothing between. */
+	--step-display: clamp(5.5rem, 15vw, 14.5rem);
+	--step-title: clamp(2.25rem, 4.6vw, 4.25rem);
+	--step-lead: clamp(1.25rem, 1.7vw, 1.6rem);
+	--step-body: 1.0625rem;
+	--step-small: 1rem;
+
+	--margin: clamp(1.25rem, 3vw, 2.5rem);
+	--section-gap: clamp(7rem, 14vw, 13rem);
+	/* Top of every inner page: clears the fixed nav, same heading start everywhere. */
+	--page-top: clamp(7.5rem, 11vw, 9.5rem);
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+	--t-press: 140ms;
+	--t-hover: 180ms;
+	--t-reveal: 800ms;
 }
 
-/* Light mode override (secondary) */
 .light {
-	--signal: #2563eb;
-	--background: oklch(0.985 0 0); /* #FAFAFA */
-	--foreground: oklch(0.141 0.005 285.823); /* #09090B */
-	--card: oklch(1 0 0); /* #FFFFFF */
-	--card-foreground: oklch(0.141 0.005 285.823);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.141 0.005 285.823);
-	--primary: oklch(0.141 0.005 285.823); /* #09090B */
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.967 0.001 286.375); /* #F4F4F5 — zinc-100 */
-	--secondary-foreground: oklch(0.141 0.005 285.823);
-	--muted: oklch(0.967 0.001 286.375);
-	--muted-foreground: oklch(0.551 0.027 285.938); /* #52525B — zinc-600 */
-	--accent: oklch(0.967 0.001 286.375);
-	--accent-foreground: oklch(0.141 0.005 285.823);
-	--border: oklch(0.92 0.004 286.32); /* #E4E4E7 — zinc-200 */
-	--input: oklch(0.967 0.001 286.375);
-	--ring: oklch(0.141 0.005 285.823);
+	--background: #f7f7f6;
+	--foreground: #0a0a0a;
+	--surface: #ffffff;
+	--surface-2: #ececea;
+	--soft: #62625f;
+	--signal: #1f5fd6;
+	--signal-ink: #ffffff;
 }
 
 html.light {
 	color-scheme: light;
 }
-
 html.dark {
 	color-scheme: dark;
 }
 
-section[id] {
-	scroll-margin-top: 6rem;
-}
-
 /* ============================================================
-   PROPORTION SYSTEM
-   Spacing and type grow by the golden ratio (φ ≈ 1.618, half
-   steps by √φ ≈ 1.272). Layouts sit on one 12-column grid whose
-   divisions are 2 (6+6), 3 (4+4+4), 7 (the 7+5 golden split:
-   7/12 ≈ 0.6) and 12 (full width).
+   PROPORTION SYSTEM (φ): spacing for inner pages, one 12-column grid.
    ============================================================ */
 :root {
 	--phi: 1.618;
@@ -154,8 +103,8 @@ section[id] {
 	--space-xl: 4.236rem;
 	--space-2xl: 6.854rem;
 
-	--text-2xs: 0.618rem;
-	--text-xs: 0.786rem;
+	--text-2xs: 0.875rem;
+	--text-xs: 0.875rem;
 	--text-s: 1rem;
 	--text-m: 1.272rem;
 	--text-l: 1.618rem;
@@ -172,17 +121,14 @@ section[id] {
 	column-gap: var(--grid-gap);
 	row-gap: var(--space-l);
 }
-
 .grid-12 > * {
 	grid-column: span 12;
 }
-
 @media (min-width: 768px) {
 	.grid-12 > .md\:span-6 {
 		grid-column: span 6;
 	}
 }
-
 @media (min-width: 1024px) {
 	.grid-12 > .lg\:span-3 {
 		grid-column: span 3;
@@ -204,16 +150,6 @@ section[id] {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-	}
-}
-
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -230,55 +166,38 @@ section[id] {
 	--color-accent: var(--accent);
 	--color-accent-foreground: var(--accent-foreground);
 	--color-destructive: var(--destructive);
-	--color-destructive-foreground: var(--destructive-foreground);
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
-	--color-sidebar: var(--sidebar);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
+	--color-signal: var(--signal);
+	--color-surface: var(--surface);
+	--color-soft: var(--soft);
 
 	--font-sans: var(--font-sans);
 	--font-mono: var(--font-mono);
-	--font-serif: var(--font-serif);
 
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
-
-	--shadow-2xs: var(--shadow-2xs);
-	--shadow-xs: var(--shadow-xs);
-	--shadow-sm: var(--shadow-sm);
-	--shadow: var(--shadow);
-	--shadow-md: var(--shadow-md);
-	--shadow-lg: var(--shadow-lg);
-	--shadow-xl: var(--shadow-xl);
-	--shadow-2xl: var(--shadow-2xl);
 }
 
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
 	}
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
 	body {
 		@apply bg-background text-foreground;
-		font-family: var(--font-sans);
 		min-width: 320px;
-		min-height: 100vh;
-		background-image:
-			radial-gradient(circle at 80% 0%, rgba(73, 156, 139, 0.065), transparent 28rem),
-			linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 24rem);
+		min-height: 100svh;
+		font-family: var(--font-sans);
+		font-size: var(--step-body);
+		line-height: 1.55;
+		font-feature-settings: 'ss01', 'cv11';
 		text-rendering: optimizeLegibility;
 		-webkit-font-smoothing: antialiased;
 	}
@@ -290,153 +209,60 @@ section[id] {
 	h6 {
 		font-family: var(--font-heading);
 		font-weight: 600;
-		letter-spacing: -0.025em;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+	p {
+		text-wrap: pretty;
+	}
+	::selection {
+		background: var(--signal);
+		color: var(--signal-ink);
+	}
+	:focus-visible {
+		outline: 2px solid var(--signal);
+		outline-offset: 3px;
 	}
 }
 
-/* The portfolio uses a deliberately dark visual language. These light-mode
-   adjustments keep its existing cards, borders, and utility text legible
-   without duplicating each section's layout. */
-html.light body {
-	background-color: #f7f7f5;
-	background-image:
-		radial-gradient(circle at 80% 0%, rgba(73, 156, 139, 0.12), transparent 28rem),
-		linear-gradient(180deg, rgba(24, 24, 27, 0.025), transparent 24rem);
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
-html.light ::selection {
-	background: rgba(24, 24, 27, 0.16);
-	color: #18181b;
+section[id] {
+	scroll-margin-top: 6rem;
 }
 
-html.light ::-webkit-scrollbar-track {
-	background: #f7f7f5;
-}
-
-html.light .text-white,
-html.light .text-zinc-50,
-html.light .text-zinc-100,
-html.light .text-zinc-200 {
-	color: #18181b !important;
-}
-
-html.light .text-zinc-300 {
-	color: #3f3f46 !important;
-}
-
-html.light .text-zinc-400 {
-	color: #52525b !important;
-}
-
-html.light .text-zinc-500,
-html.light .text-zinc-600,
-html.light .text-zinc-700 {
-	color: #71717a !important;
-}
-
-html.light .bg-zinc-950,
-html.light .bg-zinc-900,
-html.light .bg-zinc-800 {
-	background-color: #fff !important;
-}
-
-html.light .border-zinc-800,
-html.light .border-zinc-700,
-html.light [class*='border-white'] {
-	border-color: rgba(24, 24, 27, 0.11) !important;
-}
-
-html.light .glass-card,
-html.light .project-card {
-	background: linear-gradient(
-		145deg,
-		rgba(255, 255, 255, 0.95),
-		rgba(244, 244, 245, 0.86)
-	) !important;
-	box-shadow:
-		inset 0 1px rgba(255, 255, 255, 0.9),
-		0 18px 45px -35px rgba(24, 24, 27, 0.35);
-}
-
-html.light .eyebrow,
-html.light .stack-pill {
-	border-color: rgba(24, 24, 27, 0.11);
-	background: rgba(24, 24, 27, 0.035);
-	color: #52525b;
-}
-
-html.light .button-secondary {
-	border-color: rgba(24, 24, 27, 0.14);
-	background: rgba(255, 255, 255, 0.7);
-	color: #18181b;
-}
-
-main > section:not(:first-child) {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 900px;
-}
-
-/* ============================================
-   PORTFOLIO UTILITIES
-   ============================================ */
-
-/* Glow helper */
-.glow-primary {
-	box-shadow: var(--glow-primary);
-}
-.glow-primary-sm {
-	box-shadow: var(--glow-primary-sm);
-}
-
-/* Gradient text */
-.gradient-text {
-	background: var(--gradient-text);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-}
-
-/* Glassmorphism card */
-.glass-card {
-	background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(16, 16, 18, 0.68));
-	backdrop-filter: blur(16px);
-	-webkit-backdrop-filter: blur(16px);
-	border: 1px solid rgba(255, 255, 255, 0.075);
-	box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
-}
-
-.editorial-grid {
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-	background-size: 48px 48px;
-}
-
-.project-placeholder {
-	background:
-		radial-gradient(circle at 22% 18%, rgba(132, 224, 204, 0.16), transparent 26%),
-		linear-gradient(135deg, rgba(42, 58, 55, 0.48), rgba(9, 9, 11, 0.94)),
-		repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 34px);
-}
-
-.eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.7rem;
-	width: fit-content;
-	padding: 0.5rem 0.75rem;
-	border: 1px solid rgba(255, 255, 255, 0.08);
+.skip-link {
+	position: fixed;
+	z-index: 60;
+	top: 1rem;
+	left: 1rem;
+	transform: translateY(calc(-100% - 2rem));
 	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.03);
-	font-family: var(--font-mono);
-	font-size: 0.62rem;
-	font-weight: 500;
-	letter-spacing: 0.13em;
-	line-height: 1;
-	text-transform: uppercase;
-	color: #a1a1aa;
+	background: var(--foreground);
+	padding: 0.75rem 1.25rem;
+	color: var(--background);
+	font-size: var(--step-small);
+	font-weight: 600;
+}
+.skip-link:focus {
+	transform: none;
 }
 
+/* ============================================================
+   COMPONENTS
+   One button shape (full pill, like kilat.host), flat fills, no shadows.
+   ============================================================ */
 .button-primary,
 .button-secondary {
 	display: inline-flex;
@@ -445,273 +271,191 @@ main > section:not(:first-child) {
 	justify-content: center;
 	gap: 0.55rem;
 	border-radius: 999px;
-	padding: 0.75rem 1.35rem;
-	font-size: 0.875rem;
-	font-weight: 700;
+	padding: 0.75rem 1.4rem;
+	font-size: var(--step-small);
+	font-weight: 600;
+	translate: var(--magnet-x, 0) var(--magnet-y, 0);
 	transition:
-		transform 180ms ease,
-		background-color 180ms ease,
-		border-color 180ms ease,
-		box-shadow 180ms ease;
+		transform var(--t-press) var(--ease-out),
+		translate 500ms var(--ease-out),
+		background-color var(--t-hover) ease,
+		color var(--t-hover) ease;
 }
-
 .button-primary {
-	background: var(--foreground);
-	color: var(--background);
-	box-shadow: 0 12px 35px -14px color-mix(in srgb, var(--foreground) 30%, transparent);
+	background: var(--signal);
+	color: var(--signal-ink);
 }
-
-.button-primary:hover {
-	background: color-mix(in srgb, var(--foreground) 92%, var(--background));
-	box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--foreground) 35%, transparent);
-}
-
 .button-secondary {
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	background: rgba(255, 255, 255, 0.025);
-	color: #d4d4d8;
+	background: var(--surface-2);
+	color: var(--foreground);
 }
-
-.button-secondary:hover {
-	border-color: rgba(255, 255, 255, 0.2);
-	background: rgba(255, 255, 255, 0.055);
+.button-primary:active,
+.button-secondary:active {
+	transform: scale(0.97);
 }
-
-.social-button {
-	display: grid;
-	width: 2.25rem;
-	height: 2.25rem;
-	place-items: center;
-	border: 1px solid rgba(255, 255, 255, 0.075);
-	border-radius: 50%;
-	background: rgba(255, 255, 255, 0.025);
-	transition:
-		transform 180ms ease,
-		color 180ms ease,
-		border-color 180ms ease;
-}
-
-.social-button:hover {
-	border-color: rgba(146, 226, 208, 0.28);
-	color: var(--signal);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.button-primary:hover,
-	.button-secondary:hover,
-	.social-button:hover {
-		transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+	.button-primary:hover {
+		background: var(--foreground);
+		color: var(--background);
+	}
+	.button-secondary:hover {
+		background: var(--foreground);
+		color: var(--background);
 	}
 }
 
-/* Marquee animation */
-@keyframes marquee {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(-50%);
-	}
-}
-.animate-marquee {
-	animation: marquee 28s linear infinite;
-}
-.marquee-wrapper:hover .animate-marquee {
-	animation-play-state: paused;
-}
-
-/* Count-up number animation */
-@keyframes countUp {
-	from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-/* Pulse ring for avatar */
-@keyframes pulseRing {
-	0% {
-		box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2);
-	}
-	70% {
-		box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-	}
-	100% {
-		box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-	}
-}
-.pulse-ring {
-	animation: pulseRing 2.5s ease-out infinite;
-}
-
-/* Fade + slide up entrance */
-@keyframes fadeSlideUp {
-	from {
-		opacity: 0;
-		transform: translateY(24px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-.animate-fade-slide-up {
-	animation: fadeSlideUp 0.7s ease forwards;
-}
-
-/* Typewriter cursor blink */
-@keyframes blink {
-	0%,
-	100% {
-		opacity: 1;
-	}
-	50% {
-		opacity: 0;
-	}
-}
-.cursor-blink {
-	animation: blink 1s step-end infinite;
-}
-
-/* Reduced-motion overrides */
-@media (prefers-reduced-motion: reduce) {
-	.animate-marquee,
-	.pulse-ring,
-	.animate-fade-slide-up,
-	.cursor-blink {
-		animation: none;
-	}
-	* {
-		transition-duration: 0.01ms !important;
-	}
-}
-
-/* ============================================
-   CRAFT LAYER — grain, links, magnetic, reveals
-   ============================================ */
-
-/* Film grain keeps the flat zinc surfaces from feeling digital-sterile. */
-body::after {
-	content: '';
-	position: fixed;
-	z-index: 70;
-	inset: 0;
-	pointer-events: none;
-	opacity: 0.045;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-html.light body::after {
-	opacity: 0.06;
-	mix-blend-mode: multiply;
-}
-
-/* Underline that sweeps in from the left and out to the right. */
-.link-sweep {
-	background-image: linear-gradient(currentColor, currentColor);
-	background-position: 100% 100%;
-	background-repeat: no-repeat;
-	background-size: 0% 1px;
-	transition: background-size 450ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.link-sweep:hover,
-.link-sweep:focus-visible {
-	background-position: 0 100%;
-	background-size: 100% 1px;
-}
-
-/* Magnetic elements are nudged toward the pointer by #lib/magnetic. */
-.button-primary,
-.button-secondary,
 .magnetic {
 	translate: var(--magnet-x, 0) var(--magnet-y, 0);
-	transition-property: transform, translate, background-color, border-color, box-shadow, color;
-	transition-duration: 180ms, 500ms, 180ms, 180ms, 180ms, 180ms;
-	transition-timing-function: ease, cubic-bezier(0.16, 1, 0.3, 1), ease, ease, ease, ease;
+	transition: translate 500ms var(--ease-out);
 }
 
-/* Italic serif accent for a key phrase inside a sans heading. */
-.accent-serif {
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-weight: 400;
-	letter-spacing: -0.01em;
+/* Underline that sweeps in from the left. */
+.link-sweep {
+	text-decoration-line: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 28%, transparent);
+	text-decoration-thickness: 0.07em;
+	text-underline-offset: 0.22em;
+	transition:
+		text-decoration-color var(--t-hover) ease,
+		color var(--t-hover) ease;
+}
+@media (hover: hover) {
+	.link-sweep:hover {
+		color: var(--signal);
+		text-decoration-color: currentColor;
+	}
+}
+.link-sweep:focus-visible {
+	text-decoration-color: currentColor;
 }
 
-/* Section index label, e.g. "(02) — Services". */
-.section-index {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	color: var(--muted-foreground);
-	font-family: var(--font-mono);
-	font-size: 0.7rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-}
-
-.section-index::after {
-	content: '';
-	height: 1px;
-	flex: 1;
-	background: linear-gradient(90deg, var(--border), transparent);
-}
-
-.section-index b {
-	color: var(--signal);
+/* Legacy helpers kept for inner pages: plain sentence-case labels, no mono, no rules. */
+.section-index,
+.eyebrow {
+	display: block;
+	color: var(--soft);
+	font-size: var(--step-small);
 	font-weight: 500;
 }
-
-/* Kinetic marquee band */
-.marquee-band {
-	display: flex;
-	width: max-content;
+.section-index b {
+	display: none;
+}
+.accent-serif {
+	color: inherit;
 }
 
-.marquee-band > div {
-	display: flex;
-	flex: none;
-	align-items: center;
-	gap: clamp(1.5rem, 3vw, 3rem);
-	padding-right: clamp(1.5rem, 3vw, 3rem);
+/* ============================================================
+   MOTION
+   Content stays visible without JavaScript: hidden states apply only under
+   html.js (set inline in app.html). Transform and opacity only.
+   ============================================================ */
+.lines .line {
+	display: block;
+	overflow: hidden;
+	padding-bottom: 0.1em;
+	margin-bottom: -0.1em;
+}
+.lines [data-line] {
+	display: block;
 }
 
-.marquee-word {
-	font-family: var(--font-heading);
-	font-size: clamp(2.5rem, 7vw, 6.5rem);
-	font-weight: 600;
-	letter-spacing: -0.045em;
-	line-height: 1.1;
-	white-space: nowrap;
-}
-
-.marquee-word.stroke {
-	color: var(--muted-foreground);
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-weight: 400;
-	letter-spacing: -0.02em;
-}
-
-.marquee-star {
-	width: clamp(1.25rem, 2.5vw, 2.25rem);
-	height: auto;
-	flex: none;
-	color: var(--signal);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.marquee-band {
-		flex-wrap: wrap;
-		width: auto;
+@media (prefers-reduced-motion: no-preference) {
+	.js .lines [data-line] {
+		transform: translateY(105%);
+		animation: line-up 950ms var(--ease-out) forwards;
+		animation-delay: calc(var(--i, 0) * 110ms + 120ms);
 	}
-	.marquee-band > div[aria-hidden='true'] {
-		display: none;
+	.js [data-rise] {
+		opacity: 0;
+		transform: translateY(18px);
+		animation: rise var(--t-reveal) var(--ease-out) forwards;
+		animation-delay: calc(var(--i, 0) * 90ms + 420ms);
+	}
+	.js [data-reveal] {
+		opacity: 0;
+		transform: translateY(24px);
+		transition:
+			opacity 700ms var(--ease-out),
+			transform 900ms var(--ease-out);
+		transition-delay: calc(var(--i, 0) * 75ms);
+	}
+	.js [data-reveal].is-in {
+		opacity: 1;
+		transform: none;
+	}
+	/* The figure is observed; only its picture is clipped, so the figure always has area. */
+	.js .shutter img {
+		clip-path: inset(0 0 100% 0);
+		transform: scale(1.12);
+		transition:
+			clip-path 1100ms var(--ease-in-out),
+			transform 1500ms var(--ease-out);
+	}
+	.js .shutter.is-in img {
+		clip-path: inset(0);
+		transform: none;
+	}
+}
+@keyframes line-up {
+	to {
+		transform: none;
+	}
+}
+@keyframes rise {
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Slow drift on full-bleed pictures, tied to scroll where supported. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.drift img {
+			animation: drift linear both;
+			animation-timeline: view();
+			animation-range: entry 0% exit 100%;
+		}
+	}
+}
+@keyframes drift {
+	from {
+		transform: scale(1.08) translateY(-3%);
+	}
+	to {
+		transform: scale(1.08) translateY(3%);
+	}
+}
+
+/* Parallax: [data-parallax] layers move against the scroll by --depth (default 12%) of their
+   height while crossing the viewport. Pure CSS scroll timeline; browsers without it stay still. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		[data-parallax] {
+			animation: parallax linear both;
+			animation-timeline: view();
+			animation-range: cover;
+		}
+		/* The hero starts in view: run it on the page scroll over its own height instead. */
+		[data-parallax='hero'] {
+			animation-name: parallax-out;
+			animation-timeline: scroll(root);
+			animation-range: 0 100svh;
+		}
+	}
+}
+@keyframes parallax {
+	from {
+		translate: 0 calc(var(--depth, 12%) * -1);
+	}
+	to {
+		translate: 0 var(--depth, 12%);
+	}
+}
+@keyframes parallax-out {
+	to {
+		translate: 0 var(--depth, 35%);
+		opacity: 0.15;
 	}
 }
 
@@ -720,26 +464,20 @@ html.light body::after {
 	to {
 		opacity: 0;
 		translate: 0 -12px;
-		filter: blur(6px);
 	}
 }
-
 @keyframes vt-in {
 	from {
 		opacity: 0;
 		translate: 0 18px;
-		filter: blur(6px);
 	}
 }
-
 ::view-transition-old(root) {
 	animation: vt-out 260ms cubic-bezier(0.4, 0, 1, 1) both;
 }
-
 ::view-transition-new(root) {
-	animation: vt-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+	animation: vt-in 520ms var(--ease-out) 60ms both;
 }
-
 ::view-transition-group(site-nav) {
 	animation: none;
 }

@@ -109,10 +109,6 @@
 							y="166"
 							text-anchor="middle"
 							class="fill-zinc-950 text-sm font-bold {active === index ? '' : 'fill-zinc-400'}"
-							>0{index + 1}</text
-						>
-						<text {x} y="238" text-anchor="middle" class="fill-zinc-400 text-[13px] font-semibold"
-							>{step.title}</text
 						>
 						{#if index < steps.length - 1}
 							<path

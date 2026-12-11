@@ -37,6 +37,4 @@
 
 <ShareImage />
 
-<div class="pt-16">
-	<ContactSection standalone />
-</div>
+<ContactSection standalone />

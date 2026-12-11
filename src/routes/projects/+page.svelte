@@ -1,15 +1,8 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
-	import { onMount } from 'svelte';
-	import { portfolioMotion } from '#lib/motion.ts';
 	import ProjectsSection from '#lib/components/sections/ProjectsSection.svelte';
 
 	let { data } = $props();
-
-	onMount(() => {
-		const root = document.getElementById('projects')?.parentElement;
-		if (root) return portfolioMotion(root).destroy;
-	});
 </script>
 
 <svelte:head>
@@ -46,6 +39,4 @@
 
 <ShareImage />
 
-<div class="pt-24 sm:pt-28">
-	<ProjectsSection projects={data.projects} showArchiveLink={false} />
-</div>
+<ProjectsSection projects={data.projects} />

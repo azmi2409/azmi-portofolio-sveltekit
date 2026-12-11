@@ -1,9 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
 	import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/svelte';
-	import ProjectPreview from '#lib/components/ProjectPreview.svelte';
-	import GoldenField from '#lib/components/GoldenField.svelte';
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import { SITE, personRef } from '#lib/seo.ts';
 
@@ -108,515 +105,380 @@
 />
 
 <article class="case">
-	<header class="case-hero" data-field-host>
-		<GoldenField count={1800} class="case-field" />
-		<div class="mx-auto max-w-7xl">
-			<a href="/projects" class="back-link"><ArrowLeft class="h-4 w-4" /> All projects</a>
-
-			<div class="grid-12 hero-grid">
-				<div class="lg:span-7">
-					<p class="case-kicker">{project.category} · {project.type}</p>
-					<h1 class="case-title">{project.name}</h1>
-					<p class="case-summary">{project.summary}</p>
-				</div>
-				<aside class="lg:span-5 case-meta" aria-label="Project details">
-					<dl class="meta-grid">
-						<div>
-							<dt>Role</dt>
-							<dd>{project.role}</dd>
-						</div>
-						<div>
-							<dt>Year</dt>
-							<dd>{project.year}</dd>
-						</div>
-						<div>
-							<dt>Status</dt>
-							<dd>{project.status}</dd>
-						</div>
-					</dl>
-					<div class="meta-stack" aria-label="Tools used">
-						{#each project.stack as item}<span class="stack-pill">{item}</span>{/each}
+	<div class="case-top">
+		<header class="case-hero">
+			<a href="/projects" class="back-link link-sweep">
+				<ArrowLeft class="h-4 w-4" /> All projects
+			</a>
+			<p class="case-kicker">{project.category} · {project.type}</p>
+			<h1 class="case-title lines">
+				<span class="line"><span data-line>{project.name}</span></span>
+			</h1>
+			<div class="case-intro">
+				<p class="case-summary" data-rise>{project.summary}</p>
+				<dl class="case-meta" data-rise style="--i: 1">
+					<div>
+						<dt>Role</dt>
+						<dd>{project.role}</dd>
 					</div>
-					{#if project.liveUrl || project.githubUrl}
-						<div class="meta-actions">
-							{#if project.liveUrl}<a
-									href={project.liveUrl}
-									target="_blank"
-									rel="noreferrer"
-									class="button-primary">Visit live site <ArrowUpRight class="h-4 w-4" /></a
-								>{/if}
-							{#if project.githubUrl}<a
-									href={project.githubUrl}
-									target="_blank"
-									rel="noreferrer"
-									class="button-secondary">Code <SocialIcon name="github" class="h-4 w-4" /></a
-								>{/if}
-						</div>
-					{/if}
-				</aside>
+					<div>
+						<dt>Year</dt>
+						<dd>{project.year}</dd>
+					</div>
+					<div>
+						<dt>Status</dt>
+						<dd>{project.status}</dd>
+					</div>
+					<div>
+						<dt>Tools</dt>
+						<dd>{project.stack.join(', ')}</dd>
+					</div>
+				</dl>
 			</div>
-		</div>
-	</header>
-
-	<div class="case-body">
-		<div class="mx-auto max-w-7xl">
-			<section class="outcome grid-12" aria-label="Outcome summary">
-				<p class="lg:span-3 outcome-label">Outcome</p>
-				<p class="lg:span-7 outcome-text">{project.outcome}</p>
-			</section>
-
-			<section class="product" aria-labelledby="product-heading">
-				<div class="grid-12 product-head">
-					<div class="lg:span-7">
-						<p class="label">Product</p>
-						<h2 id="product-heading" class="section-title">The workflow in context</h2>
-					</div>
-					{#if project.coverCaption && project.slug !== 'futurelab-ai-workflows'}
-						<p class="lg:span-5 product-caption">{project.coverCaption}</p>
-					{/if}
-				</div>
-
-				{#if project.cover}
-					<div class="product-frame">
-						<ProjectPreview
-							slug={project.slug}
-							name={project.name}
-							cover={project.cover}
-							coverAlt={project.coverAlt}
-							liveUrl={project.liveUrl}
-						/>
-					</div>
-				{:else}
-					<div class="product-empty">
-						<p class="label">Product overview</p>
-						<p>
-							A current product screenshot is not available. Explore the workflow and technical
-							decisions below.
-						</p>
-					</div>
-				{/if}
-			</section>
-
-			{#if project.ownership.length}
-				<section class="grid-12 ownership" aria-labelledby="ownership-heading">
-					<div class="lg:span-3">
-						<p class="label">My role</p>
-						<p class="ownership-role">{project.role}</p>
-					</div>
-					<div class="lg:span-7">
-						<h2 id="ownership-heading" class="section-title">How I helped</h2>
-						<ul class="ownership-list">
-							{#each project.ownership as item}<li>{item}</li>{/each}
-						</ul>
-					</div>
-				</section>
-			{/if}
-
-			<div class="grid-12 study-grid">
-				<nav class="lg:span-3 study-nav" aria-label="Case study sections">
-					<div class="study-nav-inner">
-						<p class="label">From challenge to solution</p>
-						{#if toc.length}
-							<ol>
-								{#each toc as item, index}
-									<li>
-										<a href={`#${item.id}`}
-											><span>{String(index + 1).padStart(2, '0')}</span>{item.label}</a
-										>
-									</li>
-								{/each}
-							</ol>
-						{/if}
-					</div>
-				</nav>
-				<div class="lg:span-7 study-body">
-					<div class="case-study" bind:this={study}><Content /></div>
-					<section class="cta">
-						<h2>Could a similar approach help your business?</h2>
-						<p>
-							Tell me where work gets stuck. We can identify a practical first improvement and what
-							success should look like.
-						</p>
-						<a href="/contact" class="button-primary"
-							>Discuss your challenge <ArrowRight class="h-4 w-4" /></a
+			{#if project.liveUrl || project.githubUrl}
+				<p class="case-actions" data-rise style="--i: 2">
+					{#if project.liveUrl}<a
+							href={project.liveUrl}
+							target="_blank"
+							rel="noreferrer"
+							class="button-primary"
 						>
-					</section>
-				</div>
-			</div>
+							Visit live site <ArrowUpRight class="h-4 w-4" />
+						</a>{/if}
+					{#if project.githubUrl}<a
+							href={project.githubUrl}
+							target="_blank"
+							rel="noreferrer"
+							class="button-secondary"
+						>
+							Code on GitHub <ArrowUpRight class="h-4 w-4" />
+						</a>{/if}
+				</p>
+			{/if}
+		</header>
 
-			<nav class="grid-12 pager" aria-label="More projects">
-				<a href="/projects/{previous.slug}" class="md:span-6 pager-link">
-					<span class="label"><ArrowLeft class="h-3.5 w-3.5" /> Previous</span>
-					<strong>{previous.name}</strong>
-					<small>{previous.type}</small>
+		{#if project.cover}
+			<figure class="cover">
+				<img
+					src={project.cover}
+					alt={project.coverAlt ?? `${project.name} product interface`}
+					width="1440"
+					height="900"
+					fetchpriority="high"
+					decoding="async"
+				/>
+				{#if project.coverCaption}<figcaption>{project.coverCaption}</figcaption>{/if}
+			</figure>
+		{/if}
+	</div>
+
+	<section class="outcome" aria-label="Outcome">
+		<p class="outcome-text">{project.outcome}</p>
+	</section>
+
+	{#if project.ownership.length}
+		<section class="ownership" aria-labelledby="ownership-heading">
+			<h2 id="ownership-heading">How I helped</h2>
+			<ul>
+				{#each project.ownership as item (item)}<li>{item}</li>{/each}
+			</ul>
+		</section>
+	{/if}
+
+	<div class="study">
+		<nav class="study-nav" aria-label="Case study sections">
+			{#if toc.length}
+				<p class="study-nav-title">On this page</p>
+				<ul>
+					{#each toc as item (item.id)}
+						<li><a href={`#${item.id}`} class="link-sweep">{item.label}</a></li>
+					{/each}
+				</ul>
+			{/if}
+		</nav>
+		<div class="study-body">
+			<div class="case-study" bind:this={study}><Content /></div>
+			<section class="cta">
+				<h2>Could a similar approach help your business?</h2>
+				<p>
+					Tell me where work gets stuck. We can find a practical first improvement and agree what
+					success should look like.
+				</p>
+				<a href="/contact" class="button-primary">
+					Discuss your challenge <ArrowRight class="h-4 w-4" />
 				</a>
-				<a href="/projects/{next.slug}" class="md:span-6 pager-link next">
-					<span class="label">Next <ArrowRight class="h-3.5 w-3.5" /></span>
-					<strong>{next.name}</strong>
-					<small>{next.type}</small>
-				</a>
-			</nav>
+			</section>
 		</div>
 	</div>
+
+	<nav class="pager" aria-label="More projects">
+		<a href="/projects/{previous.slug}" class="pager-link">
+			<span class="pager-label"><ArrowLeft class="h-4 w-4" /> Previous</span>
+			<strong>{previous.name}</strong>
+			<small>{previous.type}</small>
+		</a>
+		<a href="/projects/{next.slug}" class="pager-link next">
+			<span class="pager-label">Next <ArrowRight class="h-4 w-4" /></span>
+			<strong>{next.name}</strong>
+			<small>{next.type}</small>
+		</a>
+	</nav>
 </article>
 
 <style>
 	.case {
-		padding-bottom: var(--space-2xl);
-	}
-	.case-body {
-		padding-inline: var(--space-m);
+		padding: var(--page-top) var(--margin) var(--section-gap);
 	}
 	.case-hero {
-		position: relative;
-		isolation: isolate;
-		overflow: hidden;
-		padding: calc(var(--space-2xl) + var(--space-s)) var(--space-m) var(--space-xl);
-		border-bottom: 1px solid var(--border);
-	}
-	.case-hero :global(.case-field) {
-		z-index: -1;
-		left: 38.2%;
-		mask-image: radial-gradient(ellipse at 61.8% 50%, #000 30%, transparent 70%);
-		opacity: 0.85;
+		display: grid;
+		gap: var(--space-m);
 	}
 	.back-link {
 		display: inline-flex;
+		width: fit-content;
 		min-height: 2.75rem;
 		align-items: center;
-		gap: var(--space-2xs);
-		margin-bottom: var(--space-l);
-		color: var(--muted-foreground);
-		font-size: 0.875rem;
-		font-weight: 700;
+		gap: 0.4rem;
+		font-size: var(--step-small);
+		font-weight: 600;
+		text-decoration-color: transparent;
 	}
-	.back-link:hover {
-		color: var(--foreground);
-	}
-	.hero-grid {
-		align-items: end;
-	}
-	.case-kicker,
-	.label {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2xs);
-		color: var(--muted-foreground);
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+	.case-kicker {
+		color: var(--soft);
+		font-size: var(--step-small);
+		font-weight: 500;
 	}
 	.case-title {
-		margin-top: var(--space-s);
-		color: var(--foreground);
-		font-size: clamp(var(--text-xl), 7vw, var(--text-2xl) * 1.272);
-		font-weight: 600;
-		letter-spacing: -0.05em;
-		line-height: 0.95;
+		font-size: clamp(3.25rem, 9vw, 9rem);
+		font-weight: 700;
+		letter-spacing: -0.055em;
+		line-height: 0.9;
 		overflow-wrap: anywhere;
+	}
+	.case-intro {
+		display: grid;
+		gap: var(--space-l);
+		margin-top: var(--space-m);
 	}
 	.case-summary {
 		max-width: 40rem;
-		margin-top: var(--space-m);
-		color: var(--muted-foreground);
-		font-size: var(--text-m);
-		line-height: var(--phi);
+		font-size: var(--step-lead);
+		line-height: 1.4;
 	}
 	.case-meta {
-		border: 1px solid var(--border);
-		border-radius: var(--space-m);
-		padding: var(--space-m);
-		background: color-mix(in srgb, var(--card) 82%, transparent);
-		backdrop-filter: blur(12px);
-	}
-	.meta-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-s);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-m);
 	}
-	.meta-grid dt {
-		color: var(--muted-foreground);
-		font-size: var(--text-xs);
+	.case-meta dt {
+		color: var(--soft);
+		font-size: var(--step-small);
 	}
-	.meta-grid dd {
-		margin-top: var(--space-3xs);
-		color: var(--foreground);
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1.4;
+	.case-meta dd {
+		margin-top: 0.2rem;
+		font-weight: 500;
 	}
-	.meta-stack {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2xs);
-		margin-top: var(--space-m);
-		border-top: 1px solid var(--border);
-		padding-top: var(--space-s);
-	}
-	.stack-pill {
-		border: 1px solid var(--border);
-		border-radius: var(--space-2xs);
-		padding: 0.25rem 0.5rem;
-		color: var(--muted-foreground);
-		font-size: 0.7rem;
-	}
-	.meta-actions {
+	.case-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-xs);
-		margin-top: var(--space-m);
-	}
-	.outcome {
-		margin-top: var(--space-xl);
-		border: 1px solid var(--border);
-		border-radius: var(--space-m);
-		padding: var(--space-l) var(--space-m);
-		background:
-			radial-gradient(
-				circle at 0% 0%,
-				color-mix(in srgb, var(--signal) 10%, transparent),
-				transparent 61.8%
-			),
-			var(--card);
-		row-gap: var(--space-s);
-	}
-	.outcome-label {
-		color: var(--signal);
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-	}
-	.outcome-text {
-		color: var(--foreground);
-		font-family: var(--font-heading);
-		font-size: clamp(var(--text-m), 2.4vw, var(--text-l));
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		line-height: 1.3;
-	}
-	.product {
-		margin-top: var(--space-xl);
-	}
-	.product-head {
-		align-items: end;
-		margin-bottom: var(--space-m);
-		row-gap: var(--space-xs);
-	}
-	.section-title {
-		margin-top: var(--space-2xs);
-		color: var(--foreground);
-		font-size: var(--text-xl);
-		font-weight: 600;
-		letter-spacing: -0.04em;
-		line-height: 1.05;
-	}
-	.product-caption {
-		color: var(--muted-foreground);
-		font-size: 0.875rem;
-		line-height: var(--phi);
-	}
-	.product-frame {
-		overflow: hidden;
-		border: 1px solid var(--border);
-		border-radius: var(--space-m);
-		box-shadow: 0 40px 90px -60px color-mix(in srgb, var(--signal) 60%, #000);
-	}
-	.product-empty {
-		border: 1px dashed var(--border);
-		border-radius: var(--space-m);
-		padding: var(--space-xl) var(--space-m);
-		color: var(--muted-foreground);
-		text-align: center;
-	}
-	.product-empty p:last-child {
-		max-width: 32rem;
-		margin: var(--space-xs) auto 0;
-		font-size: 0.875rem;
-		line-height: var(--phi);
-	}
-	.ownership {
-		margin-top: var(--space-xl);
-		border-top: 1px solid var(--border);
-		padding-top: var(--space-l);
-	}
-	.ownership-role {
-		margin-top: var(--space-xs);
-		color: var(--foreground);
-		font-size: var(--text-m);
-		font-weight: 700;
-	}
-	.ownership-list {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-		gap: var(--space-s) var(--space-m);
-		margin-top: var(--space-m);
-	}
-	.ownership-list li {
-		position: relative;
-		padding-left: var(--space-s);
-		color: var(--muted-foreground);
-		font-size: 0.9rem;
-		line-height: var(--phi);
-	}
-	.ownership-list li::before {
-		content: '';
-		position: absolute;
-		top: 0.7em;
-		left: 0;
-		width: 0.382rem;
-		height: 0.382rem;
-		border-radius: 50%;
-		background: var(--signal);
-	}
-	.study-grid {
-		margin-top: var(--space-xl);
-		border-top: 1px solid var(--border);
-		padding-top: var(--space-l);
-	}
-	.study-nav-inner {
-		position: sticky;
-		top: 7rem;
-	}
-	.study-nav ol {
-		display: grid;
-		gap: var(--space-3xs);
 		margin-top: var(--space-s);
 	}
+
+	.cover {
+		margin: var(--space-xl) calc(var(--margin) * -1) 0;
+		background: var(--surface);
+	}
+	.cover img {
+		display: block;
+		width: 100%;
+		max-height: 86svh;
+		object-fit: cover;
+		object-position: top;
+	}
+	.cover figcaption {
+		padding: var(--space-s) var(--margin) 0;
+		color: var(--soft);
+		font-size: var(--step-small);
+	}
+
+	.outcome {
+		margin-top: var(--space-2xl);
+		padding: var(--space-xl) var(--margin);
+		margin-inline: calc(var(--margin) * -1);
+		background: var(--surface);
+	}
+	.outcome-text {
+		max-width: 26ch;
+		font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+	}
+
+	.ownership {
+		display: grid;
+		gap: var(--space-m);
+		margin-top: var(--space-2xl);
+	}
+	.ownership h2,
+	.cta h2 {
+		font-size: var(--step-title);
+		line-height: 1;
+	}
+	.ownership ul {
+		display: grid;
+		gap: var(--space-s);
+		max-width: 44rem;
+		padding-left: 1.2rem;
+		list-style: disc;
+	}
+
+	.study {
+		display: grid;
+		gap: var(--space-xl);
+		margin-top: var(--space-2xl);
+	}
+	.study-nav {
+		display: none;
+	}
+	.study-nav-title {
+		margin-bottom: var(--space-s);
+		font-size: var(--step-small);
+		font-weight: 600;
+	}
+	.study-nav ul {
+		display: grid;
+		gap: 0.25rem;
+		list-style: none;
+		font-size: var(--step-small);
+	}
 	.study-nav a {
-		display: flex;
-		gap: var(--space-xs);
-		border-radius: var(--space-xs);
-		padding: var(--space-2xs) var(--space-xs);
-		margin-left: calc(var(--space-xs) * -1);
-		color: var(--muted-foreground);
-		font-size: 0.875rem;
-		line-height: 1.4;
+		display: inline-flex;
+		min-height: 2rem;
+		align-items: center;
+		color: var(--soft);
+		text-decoration-color: transparent;
 		transition:
-			background-color 180ms ease,
-			color 180ms ease;
+			color var(--t-hover) ease,
+			translate var(--t-hover) var(--ease-out);
 	}
-	.study-nav a:hover {
-		background: var(--muted);
-		color: var(--foreground);
-	}
-	.study-nav a span {
-		color: var(--signal);
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		line-height: 2;
+	@media (hover: hover) {
+		.study-nav a:hover {
+			color: var(--signal);
+			translate: 0.25rem 0;
+		}
 	}
 	.study-body {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-xl);
+		display: grid;
+		gap: var(--space-2xl);
+		min-width: 0;
 	}
 	.cta {
-		border: 1px solid var(--border);
-		border-radius: var(--space-m);
-		padding: var(--space-l) var(--space-m);
-		background: var(--card);
-	}
-	.cta h2 {
-		color: var(--foreground);
-		font-size: var(--text-l);
-		letter-spacing: -0.03em;
-		line-height: 1.2;
+		display: grid;
+		justify-items: start;
+		gap: var(--space-m);
+		padding: var(--space-xl) var(--space-l);
+		background: var(--surface);
 	}
 	.cta p {
-		margin: var(--space-xs) 0 var(--space-m);
-		color: var(--muted-foreground);
-		line-height: var(--phi);
+		max-width: 34rem;
+		font-size: var(--step-lead);
+		line-height: 1.4;
 	}
+
 	.pager {
-		margin-top: var(--space-xl);
-		row-gap: var(--grid-gap);
+		display: grid;
+		gap: var(--space-s);
+		margin-top: var(--space-2xl);
 	}
 	.pager-link {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2xs);
-		border: 1px solid var(--border);
-		border-radius: var(--space-m);
-		padding: var(--space-m);
-		background: var(--card);
+		display: grid;
+		gap: 0.3rem;
+		padding: var(--space-l);
+		background: var(--surface);
 		transition:
-			border-color 240ms ease,
-			transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+			background-color var(--t-hover) ease,
+			color var(--t-hover) ease;
 	}
 	.pager-link.next {
-		align-items: flex-end;
+		justify-items: end;
 		text-align: right;
 	}
-	.pager-link:hover {
-		border-color: color-mix(in srgb, var(--signal) 45%, var(--border));
-		transform: translateY(-0.236rem);
+	.pager-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--soft);
+		font-size: var(--step-small);
 	}
 	.pager-link strong {
-		margin-top: var(--space-xs);
-		color: var(--foreground);
-		font-family: var(--font-heading);
-		font-size: var(--text-l);
-		font-weight: 600;
-		letter-spacing: -0.03em;
+		font-size: var(--step-lead);
+		font-weight: 650;
+		letter-spacing: -0.025em;
 	}
 	.pager-link small {
-		color: var(--muted-foreground);
-		font-size: var(--text-xs);
+		color: var(--soft);
+		font-size: var(--step-small);
 	}
-	@media (max-width: 1023px) {
-		.study-nav {
-			display: none;
-		}
-		.case-hero :global(.case-field) {
-			left: 0;
-			opacity: 0.5;
-		}
-	}
-	@media (max-width: 767px) {
-		.case-hero,
-		.case-body {
-			padding-inline: var(--space-s);
-		}
-		.meta-grid {
-			grid-template-columns: minmax(0, 1fr) auto auto;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
+	@media (hover: hover) {
 		.pager-link:hover {
-			transform: none;
+			background: var(--foreground);
+			color: var(--background);
+		}
+		.pager-link:hover .pager-label,
+		.pager-link:hover small {
+			color: inherit;
 		}
 	}
+
+	@media (min-width: 900px) {
+		.case-intro {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: start;
+		}
+		/* Ownership and the study share one track so their right columns start on the same line. */
+		.ownership,
+		.study {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--space-xl);
+		}
+		.study-nav {
+			display: block;
+			position: sticky;
+			top: 6rem;
+			align-self: start;
+		}
+		.pager {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	/* Rendered MDX. */
 	.case-study {
-		color: var(--muted-foreground);
+		max-width: 44rem;
 		font-size: 1.125rem;
-		line-height: var(--phi);
+		line-height: 1.6;
 	}
 	.case-study :global(h2) {
-		scroll-margin-top: 7rem;
-	}
-	.case-study :global(h2) {
-		margin: 2.5rem 0 1rem;
-		font-size: 1.875rem;
-		font-weight: 600;
-		line-height: 1.2;
-		color: var(--foreground);
+		margin: 3.5rem 0 1rem;
+		scroll-margin-top: 6rem;
+		font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+		line-height: 1.1;
 	}
 	.case-study :global(h2:first-child) {
 		margin-top: 0;
 	}
 	.case-study :global(h3) {
-		margin: 2rem 0 1rem;
-		font-size: 1.375rem;
-		font-weight: 700;
-		color: var(--foreground);
+		margin: 2.25rem 0 0.75rem;
+		font-size: var(--step-lead);
+		font-weight: 650;
 	}
 	.case-study :global(:is(p, ul, ol)) {
 		margin: 1rem 0;
 	}
 	.case-study :global(:is(ul, ol)) {
-		padding-left: 1.5rem;
+		padding-left: 1.4rem;
 	}
 	.case-study :global(ul) {
 		list-style: disc;
@@ -627,22 +489,58 @@
 	.case-study :global(li) {
 		margin: 0.5rem 0;
 	}
+	.case-study :global(strong) {
+		font-weight: 650;
+	}
 	.case-study :global(a) {
-		color: var(--signal);
-		text-decoration: underline;
+		text-decoration-line: underline;
+		text-decoration-thickness: 0.07em;
+		text-underline-offset: 0.2em;
+	}
+	/* Wide screens: the cover sits beside the header, whole and uncropped, in the first screen. */
+	@media (min-width: 1100px) {
+		.case-top {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: var(--space-xl);
+			align-items: start;
+		}
+		.case-title {
+			font-size: clamp(3.25rem, 6vw, 6.5rem);
+		}
+		.case-intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.cover {
+			margin: 2.75rem 0 0;
+			background: none;
+		}
+		.cover img {
+			max-height: calc(100svh - 12rem);
+			object-fit: contain;
+			object-position: top left;
+		}
+		.cover figcaption {
+			padding-inline: 0;
+		}
+	}
+
+	@media (hover: hover) {
+		.case-study :global(a:hover) {
+			color: var(--signal);
+		}
 	}
 	.case-study :global(code) {
+		font-family: var(--font-mono);
 		font-size: 0.9em;
 		overflow-wrap: anywhere;
 	}
 	.case-study :global(pre) {
 		overflow-x: auto;
 		padding: 1rem;
-		background: var(--muted);
-		border-radius: 0.75rem;
+		background: var(--surface);
 	}
 	.case-study :global(img) {
 		max-width: 100%;
-		border-radius: 0.75rem;
 	}
 </style>

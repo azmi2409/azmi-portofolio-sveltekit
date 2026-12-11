@@ -47,10 +47,6 @@ export function getProjects() {
 	return projects.filter((project) => project.published);
 }
 
-export function getFeaturedProjects() {
-	return getProjects().filter((project) => project.featured);
-}
-
 export function getProjectBySlug(slug: string) {
 	return getProjects().find((project) => project.slug === slug) ?? null;
 }
