@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { portfolioMotion } from '$lib/motion';
-	import ProjectsSection from '$lib/components/sections/ProjectsSection.svelte';
+	import { portfolioMotion } from '#lib/motion.ts';
+	import ProjectsSection from '#lib/components/sections/ProjectsSection.svelte';
 
 	let { data } = $props();
 

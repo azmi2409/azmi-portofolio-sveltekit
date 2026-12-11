@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { getPostBySlug } from '$lib/server/blog';
-import { setIsrHeaders } from '$lib/server/isr';
+import { getPostBySlug } from '#lib/server/blog.ts';
+import { setIsrHeaders } from '#lib/server/isr.ts';
 import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
@@ -8,7 +8,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	const post = await getPostBySlug(params.slug);
 
 	if (!post) {
-		throw error(404, { message: 'Post not found' });
+		throw error(404, 'Post not found');
 	}
 
 	return { post };

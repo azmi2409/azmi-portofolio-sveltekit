@@ -9,22 +9,22 @@ tags: [Tutorial, Technical, Best Practices]
 
 ⚡
 
-**Goal:** make your JavaScript apps feel instant by shipping less, doing less work on the main thread, and doing heavy work at the right time.
+*Goal:* make your JavaScript apps feel instant by shipping less, doing less work on the main thread, and doing heavy work at the right time.
 
 #### What “performance” really means
 
 Most slow-feeling web apps are bottlenecked by one or more of these:
 
-- **Network cost:** too much JavaScript to download.
-- **Parse and compile:** the browser spends time turning JS into executable code.
-- **Main-thread work:** long tasks block input, scrolling, and rendering.
-- **Memory and garbage collection:** churn causes jank.
+- *Network cost:* too much JavaScript to download.
+- *Parse and compile:* the browser spends time turning JS into executable code.
+- *Main-thread work:* long tasks block input, scrolling, and rendering.
+- *Memory and garbage collection:* churn causes jank.
 
-A useful mental model is **RPR**:
+A useful mental model is *RPR*:
 
-- **Reduce** what you ship.
-- **Prioritize** what runs first.
-- **Re-schedule** heavy work away from critical moments.
+- *Reduce* what you ship.
+- *Prioritize* what runs first.
+- *Re-schedule* heavy work away from critical moments.
 
 ---
 
@@ -32,16 +32,16 @@ A useful mental model is **RPR**:
 
 Start with a tight loop: _measure → change → measure again_.
 
-**Quick checks**
+*Quick checks*
 
-- Open DevTools → **Performance** and record a real interaction.
-- Look for **Long tasks** 50ms, “Recalculate Style”, “Layout”, and heavy JS.
-- In DevTools → **Network**, sort by **JS** and look for the largest bundles.
+- Open DevTools → *Performance* and record a real interaction.
+- Look for *Long tasks* 50ms, “Recalculate Style”, “Layout”, and heavy JS.
+- In DevTools → *Network*, sort by *JS* and look for the largest bundles.
 
-**Core Web Vitals context**
+*Core Web Vitals context*
 
-- **LCP** is often impacted by render-blocking JS and hydration.
-- **INP** is often impacted by long tasks on the main thread.
+- *LCP* is often impacted by render-blocking JS and hydration.
+- *INP* is often impacted by long tasks on the main thread.
 
 ---
 
@@ -49,16 +49,16 @@ Start with a tight loop: _measure → change → measure again_.
 
 Shipping less JS is usually the highest ROI change.
 
-**Practical tactics**
+*Practical tactics*
 
-- **Remove dependencies** you no longer need, and prefer small utilities over full libraries.
-- **Use ES modules** so your bundler can tree-shake effectively.
-- **Avoid “barrel” exports** that defeat tree-shaking (e.g., `import { x } from 'lib'`).
+- *Remove dependencies* you no longer need, and prefer small utilities over full libraries.
+- *Use ES modules* so your bundler can tree-shake effectively.
+- *Avoid “barrel” exports* that defeat tree-shaking (e.g., `import { x } from 'lib'`).
 - Replace heavy libraries:
   - Date handling: consider `date-fns` or native `Intl` APIs.
   - Utility: import from `lodash-es` or use native methods.
 
-**Make bundle cost visible**
+*Make bundle cost visible*
 
 - Add a bundle visualizer to CI and fail builds when you exceed a budget.
 
@@ -68,11 +68,11 @@ Shipping less JS is usually the highest ROI change.
 
 Only load code when it is needed.
 
-**Patterns that work well**
+*Patterns that work well*
 
-- **Route-level splitting**: each route gets its own chunk.
-- **Component-level splitting**: lazy-load rarely used UI (modals, admin panels).
-- **Interaction-based splitting**: load code on hover or when the button enters the viewport.
+- *Route-level splitting*: each route gets its own chunk.
+- *Component-level splitting*: lazy-load rarely used UI (modals, admin panels).
+- *Interaction-based splitting*: load code on hover or when the button enters the viewport.
 
 ```js
 // Lazy-load a heavy feature only when used
@@ -88,7 +88,7 @@ button.addEventListener('click', async () => {
 
 Even small amounts of work, repeated often, can cause jank.
 
-**Find the hot paths**
+*Find the hot paths*
 
 - Use the Performance tab and identify repeated functions.
 - Add `performance.mark` and `performance.measure` around suspicious code.
@@ -100,11 +100,11 @@ performance.mark('render-end');
 performance.measure('render', 'render-start', 'render-end');
 ```
 
-**Common fixes**
+*Common fixes*
 
-- **Memoize** expensive computations.
-- **Debounce** high-frequency events (scroll, resize, keypress).
-- **Virtualize lists** instead of rendering thousands of rows.
+- *Memoize* expensive computations.
+- *Debounce* high-frequency events (scroll, resize, keypress).
+- *Virtualize lists* instead of rendering thousands of rows.
 
 ---
 
@@ -112,7 +112,7 @@ performance.measure('render', 'render-start', 'render-end');
 
 Not all work must happen immediately.
 
-**Useful primitives**
+*Useful primitives*
 
 - `requestAnimationFrame` for visual updates.
 - `requestIdleCallback` for non-urgent work (with a timeout fallback).
@@ -134,7 +134,7 @@ async function processInChunks(items, chunkSize = 200) {
 
 If you are parsing, compressing, encrypting, image-processing, or doing large transforms, a worker can protect INP.
 
-**Rule of thumb**
+*Rule of thumb*
 
 - If it takes more than a few milliseconds and runs during interaction, consider a worker.
 
@@ -144,11 +144,11 @@ If you are parsing, compressing, encrypting, image-processing, or doing large tr
 
 Third-party code is often the silent performance killer.
 
-**Checklist**
+*Checklist*
 
 - Audit: do you need every analytics and marketing script on every route?
-- Prefer **server-side tracking** where possible.
-- Load third-party scripts **after** the main content is interactive.
+- Prefer *server-side tracking* where possible.
+- Load third-party scripts *after* the main content is interactive.
 - Use `defer` for scripts that do not need to block parsing.
 
 ---
@@ -157,12 +157,12 @@ Third-party code is often the silent performance killer.
 
 JS performance and rendering performance are connected.
 
-**Avoid expensive patterns**
+*Avoid expensive patterns*
 
 - Repeated DOM reads and writes in a loop (layout thrashing).
 - Re-rendering entire trees for small updates.
 
-**Practical tips**
+*Practical tips*
 
 - Batch DOM updates.
 - Prefer CSS for animations, and animate `transform` and `opacity`.
@@ -173,7 +173,7 @@ JS performance and rendering performance are connected.
 
 Caching improves repeat visits and route transitions.
 
-**Where to start**
+*Where to start*
 
 - Set strong cache headers for hashed assets (`app.8c1f3.js`).
 - Use a service worker only if you can own the maintenance and testing.

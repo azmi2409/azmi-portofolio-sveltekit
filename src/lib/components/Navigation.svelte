@@ -5,7 +5,7 @@
 	import { ArrowUpRight } from '@lucide/svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import LocalTime from './LocalTime.svelte';
-	import { workEmailLink } from '$lib/config/socialLinks';
+	import { workEmailLink } from '#lib/config/socialLinks.ts';
 
 	const navItems = [
 		{ name: 'Projects', href: '/projects' },

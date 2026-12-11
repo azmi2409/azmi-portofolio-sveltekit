@@ -1,23 +1,21 @@
 <script lang="ts">
 	import '../app.css';
-	import Navigation from '$lib/components/Navigation.svelte';
-	import GtmScript from '$lib/components/GtmScript.svelte';
-	import Footer from '$lib/components/sections/Footer.svelte';
-	import { personalEmail, sameAsUrls, workEmail } from '$lib/config/socialLinks';
-	import { dev } from '$app/environment';
+	import Navigation from '#lib/components/Navigation.svelte';
+	import GtmScript from '#lib/components/GtmScript.svelte';
+	import Footer from '#lib/components/sections/Footer.svelte';
+	import { personalEmail, sameAsUrls, workEmail } from '#lib/config/socialLinks.ts';
+	import { vercelObservability } from '#lib/vercel.svelte.ts';
 	import { onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { magnetic } from '$lib/magnetic';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
-	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
-	injectAnalytics({ mode: dev ? 'development' : 'production' });
-	injectSpeedInsights();
+	import { magnetic } from '#lib/magnetic.ts';
+	vercelObservability();
 	let { children } = $props();
 	onMount(magnetic);
 	// A navigation parked inside a view transition can otherwise render after a
 	// newer one (e.g. a quick Back), so later navigations wait for its DOM update.
 	let pendingUpdate: Promise<unknown> | null = null;
 	onNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
 		if (pendingUpdate) return pendingUpdate.then(() => undefined);
 		if (
 			!document.startViewTransition ||

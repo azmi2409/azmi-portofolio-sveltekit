@@ -10,10 +10,10 @@
 		personalEmail,
 		workEmail,
 		workEmailLink
-	} from '$lib/config/socialLinks';
+	} from '#lib/config/socialLinks.ts';
 	import { ArrowUp, Mail } from '@lucide/svelte';
-	import LocalTime from '$lib/components/LocalTime.svelte';
-	import SocialIcon from '$lib/components/icons/SocialIcon.svelte';
+	import LocalTime from '#lib/components/LocalTime.svelte';
+	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
 
 	const currentYear = new Date().getFullYear();
 

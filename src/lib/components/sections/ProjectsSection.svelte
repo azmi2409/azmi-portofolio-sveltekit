@@ -2,10 +2,10 @@
 	import { onMount } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { ArrowRight, ArrowUpRight } from '@lucide/svelte';
-	import SocialIcon from '$lib/components/icons/SocialIcon.svelte';
-	import type { Project } from '$lib/types/portfolio';
-	import ProjectPreview from '$lib/components/ProjectPreview.svelte';
-	import GoldenField from '$lib/components/GoldenField.svelte';
+	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
+	import type { Project } from '#lib/types/portfolio.ts';
+	import ProjectPreview from '#lib/components/ProjectPreview.svelte';
+	import GoldenField from '#lib/components/GoldenField.svelte';
 
 	let {
 		projects = [],
@@ -415,7 +415,7 @@
 			box-shadow 240ms ease,
 			transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
-	/* Pointer-following light, positioned by $lib/motion. */
+	/* Pointer-following light, positioned by #lib/motion. */
 	.project-card::after {
 		content: '';
 		position: absolute;

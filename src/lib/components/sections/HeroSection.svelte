@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ArrowDown, ArrowRight, ArrowUpRight } from '@lucide/svelte';
 	import { onMount } from 'svelte';
-	import LocalTime from '$lib/components/LocalTime.svelte';
-	import type { SiteMetric } from '$lib/types/portfolio';
+	import LocalTime from '#lib/components/LocalTime.svelte';
+	import type { SiteMetric } from '#lib/types/portfolio.ts';
 	let { metrics = [] }: { metrics?: SiteMetric[] } = $props();
 	let hero: HTMLElement;
 

@@ -1,4 +1,4 @@
-import type { SiteMetric } from '$lib/types/portfolio';
+import type { SiteMetric } from '#lib/types/portfolio.ts';
 
 export const proofMetrics: SiteMetric[] = [
 	{

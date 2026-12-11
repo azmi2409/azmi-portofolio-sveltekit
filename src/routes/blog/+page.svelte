@@ -1,10 +1,10 @@
 <script lang="ts">
-	import BlogCard from '$lib/components/blog/BlogCard.svelte';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
-	import { Separator } from '$lib/components/ui/separator';
+	import BlogCard from '#lib/components/blog/BlogCard.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import { Rss, BookOpen } from '@lucide/svelte';
-	import type { BlogPost } from '$lib/types/blog';
+	import type { BlogPost } from '#lib/types/blog.ts';
 
 	let { data } = $props();
 	const posts = $derived(data.posts as BlogPost[]);

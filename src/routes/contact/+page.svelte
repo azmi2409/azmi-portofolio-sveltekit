@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
+	import ContactSection from '#lib/components/sections/ContactSection.svelte';
 </script>
 
 <svelte:head>
