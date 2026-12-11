@@ -1,0 +1,74 @@
+---
+name: KilatBot
+published: true
+featured: true
+year: '2026'
+role: Founder & Full-Stack Engineer
+ownership:
+  - Founded KilatBot in 2026 and leads its product and engineering through PT Kilat Inovasi Cerdas.
+  - Built the Rails platform around the agents, the Kilat AI gateway, KilatBot MCP, and KilatBox.
+  - Wrote the open-source QRIS and USDT payment libraries the platform uses.
+type: AI agents for business
+category: Web App
+status: Live
+stack: [Ruby on Rails, Kilat AI, MCP, Telegram, QRIS]
+summary: KilatBot gives businesses AI agents they shape to their work, with memory, schedules, approvals, and tools, on the web or Telegram.
+outcome: An owner starts an agent from a template in minutes, with no server or model key, and keeps approval over anything risky.
+cover: /images/projects/kilatbot.webp
+coverAlt: KilatBot homepage with the headline "Build a business of one. Run it like a team." beside a sample agent chat.
+coverCaption: Captured from kilat.host in December 2026. The chat panel is labeled sample data.
+liveUrl: https://kilat.host
+sortOrder: 0
+---
+
+## The problem
+
+Across Indonesia, many businesses still run on WhatsApp chats, spreadsheets, and notebooks. AI agents can now write reports, keep records, and handle daily admin. Running one still means servers, Docker, API keys, and card-only billing, and that is where most small businesses stop.
+
+## The solution
+
+[KilatBot](https://kilat.host) is an AI agent service for businesses, also known as KilatHost and reachable at [kilatbot.com](https://kilatbot.com). An owner starts an agent from a template, shapes its persona, skills, schedules, and tools, and chats with it in the browser or on Telegram. KilatBot runs everything behind it. It is operated by PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor and a member of the NVIDIA Inception program.
+
+Six templates cover the common jobs: Social Media Planner, Operations Reporter, General Assistant, Sales Follow-up, Chief of Staff, and Coder. Each one starts with a first task for day one, such as three captions for one product or a report from one sales file, and every part of it can be changed later.
+
+## What an agent can do
+
+- **Chat with files and voice.** Send up to 10 pictures, PDFs, Office files, audio, video, or zip files at a time, or a voice note of up to 5 minutes. Replies stream in, show the tools in use, and can be steered or stopped mid-reply. Agents can also read text aloud with Kilat voice.
+- **Remember and run on a schedule.** Agents keep notes across chats and run tasks such as `every day at 07:00` or a cron expression. A sleeping agent wakes when a task is due.
+- **Browse, with the owner in control.** A secure cloud browser opens beside the chat when a task needs one. The owner can take control for a sign-in, a captcha, or a payment, then hand it back. Saved logins and keys are typed in for the agent, which never sees them.
+- **Use the tools a business already has.** Integrations connect Google Drive, Docs, Sheets and Slides, GitHub, Notion, Airtable, Threads, Instagram, and Cloudflare, with a per-agent switch for each. Owners can also add their own app by pasting its address, and limit which apps may connect.
+- **Publish.** With the Publish websites tool on, an agent builds a static site, gives it a private preview link, and publishes it on kilat.bot or a custom domain. Reports, dashboards, and decks open as private artifacts.
+- **Work as a team.** A workspace has an owner, admins, and members, each with their own sign-in. The Business plan includes 5 people.
+
+## KilatBox
+
+KilatBox (in beta) is a Debian computer the agents share, with 4 vCPU, 8 GB of memory, and 20 GB of disk. It has an Xfce desktop with Chromium, Python, Node, Bun, Go, Rust, `git`, `gh`, `ffmpeg`, and coding tools including Claude Code and Codex. Agents build and test code there, make videos, open private preview URLs, and push to GitHub repositories the owner picks. The owner can watch the desktop or use a terminal in the browser. A box sleeps after 30 minutes idle and costs nothing while asleep.
+
+## Behind the solution
+
+The platform is a Ruby on Rails application. The agents themselves are built on the open-source Hermes Agent by Nous Research, according to KilatBot's terms of service. KilatBot runs them as isolated workloads that sleep when idle and usually wake in seconds, with memory, files, and settings kept. New agents and websites run in Jakarta. Memory and files are backed up automatically.
+
+**Kilat AI** is KilatBot's own model gateway. Agents start on it, so no provider key is needed, with a 5-hour and a weekly usage limit in each plan. One provider key can be shared by the whole workspace, and an agent can use its own instead.
+
+**KilatBot MCP** gives agents permission-scoped tools for publishing, artifacts, and boxes. The same endpoint at <https://kilat.host/mcp> lets Claude, ChatGPT, Codex, or Claude Code create agents and check their work. MCP has no tools for purchases, payments, or deletions.
+
+**Approvals** are built into the agent loop. A risky command waits for Allow, Allow for this chat, or Deny. Purchases, public pages, and changes in connected services always ask first, and a risky command inside a scheduled task is blocked because nobody is there to answer.
+
+**Payments** fit local habits. In Indonesia, owners top up a Balance by bank transfer (Virtual Account) or QRIS. Elsewhere, plans are paid by card in US dollars through Polar.
+
+## Before KilatBot: kilat.store
+
+[kilat.store](https://kilat.store) now redirects to kilat.host. In 2024–2025 it was a food-business website generator. AI drafted a menu site from the business type, menu, location, and style. Owners edited it in a Puck-based visual editor and published to a kill.lat subdomain with WhatsApp ordering. The lesson carried into KilatBot: a focused service that gets a business working is worth more than a long feature list owners have to figure out.
+
+### Plans
+
+- **Business:** Rp 99,000 a month in Indonesia, or US$9 a month elsewhere; yearly billing saves 20%. It includes 3 agents, 5 people, 10 GB of storage, and Kilat AI.
+- **Trial:** new accounts can try one agent free for 7 days, without a card, while places last.
+- **Enterprise:** a custom implementation, piloted on one team and then rolled out, with model, integration, and access choices made together.
+
+### Constraints
+
+- There is no self-hosted edition.
+- Agents sleep when idle. Wake times depend on capacity, and the service does not promise an uptime guarantee.
+- KilatBox is in beta, with up to 2 boxes per workspace and a 100-hour monthly cap on box time.
+- KilatBot is not affiliated with CloudKilat, kilat.bio, KiloBot, or kilat-cloud.com.
