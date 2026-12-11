@@ -19,9 +19,6 @@
 	<div class="mx-auto max-w-7xl">
 		<p class="section-index mb-8"><b>(01)</b> How I can help</p>
 		<h2 class="max-w-4xl text-4xl leading-[1.02] font-semibold tracking-[-0.045em] sm:text-6xl">
-			Start with the work that <span class="accent-serif text-muted-foreground"
-				>slows you down.</span
-			>
 		</h2>
 		<div class="service-list mt-14">
 			{#each services as service, index}

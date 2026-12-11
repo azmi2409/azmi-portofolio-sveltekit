@@ -58,7 +58,7 @@ export function getProjectBySlug(slug: string) {
 // Last content change, not the request date: the last commit that changed each case study.
 // Feeds the sitemap and each page's article:modified_time, so they cannot drift apart.
 const projectLastmod: Record<string, string> = {
-	'ai-clipper-video': '2026-09-27',
+	'ai-clipper-video': '2026-12-12',
 	'ai-mentor-matcher': '2026-09-27',
 	'ai-showdown': '2026-09-27',
 	aotavatar: '2026-09-27',

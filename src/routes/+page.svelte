@@ -1,33 +1,20 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
-	import { onMount } from 'svelte';
-	import { portfolioMotion } from '#lib/motion.ts';
-	import HeroSection from '#lib/components/sections/HeroSection.svelte';
-	import WorkingPrinciples from '#lib/components/sections/WorkingPrinciples.svelte';
-	import ProjectsSection from '#lib/components/sections/ProjectsSection.svelte';
-	import ContactSection from '#lib/components/sections/ContactSection.svelte';
-	import CapabilityMarquee from '#lib/components/sections/CapabilityMarquee.svelte';
+	import DotWave from '#lib/components/DotWave.svelte';
+	import OrgLink from '#lib/components/OrgLink.svelte';
 
 	let { data } = $props();
 
 	const ossLibraries = [
-		{ name: 'pocketbase-ruby', url: 'https://github.com/azmi2409/pocketbase-ruby' },
 		{
 			name: 'gopay-merchant-qris-gateway',
 			url: 'https://github.com/azmi2409/gopay-merchant-qris-gateway'
 		},
 		{ name: 'rails-ai-gateway', url: 'https://github.com/azmi2409/rails-ai-gateway' },
 		{ name: 'rails-crypto-payment', url: 'https://github.com/azmi2409/rails-crypto-payment' },
-		{ name: 'rails-gopay-unofficial', url: 'https://github.com/azmi2409/rails-gopay-unofficial' },
 		{ name: 'rails-mailer-sandbox', url: 'https://github.com/azmi2409/rails-mailer-sandbox' },
-		{ name: 'jamboard', url: 'https://github.com/azmi2409/jamboard' },
-		{ name: 'rails-shopee-qris', url: 'https://github.com/azmi2409/rails-shopee-qris' }
+		{ name: 'pocketbase-ruby', url: 'https://github.com/azmi2409/pocketbase-ruby' }
 	];
-
-	onMount(() => {
-		const root = document.getElementById('hero')?.parentElement;
-		if (root) return portfolioMotion(root).destroy;
-	});
 </script>
 
 <svelte:head>
@@ -54,202 +41,433 @@
 
 <ShareImage />
 
-<HeroSection metrics={data.proofMetrics} />
-<section class="px-6 pb-16" aria-labelledby="company-proof-heading">
-	<div class="mx-auto max-w-7xl border-t border-border pt-8">
-		<p
-			id="company-proof-heading"
-			class="text-center font-mono text-[0.65rem] tracking-[0.14em] text-muted-foreground uppercase"
-		>
-			Experience with teams from
-		</p>
-		<div class="logo-row mx-auto mt-6 grid max-w-4xl grid-cols-2 items-center gap-6 sm:grid-cols-4">
-			<img
-				src="/assets/futurelab-logo.webp"
-				alt="FutureLab"
-				class="mx-auto max-h-9 max-w-full rounded bg-white px-2 py-1"
-			/>
-			<img
-				src="/assets/toptal-logo.webp"
-				alt="Toptal"
-				class="mx-auto max-h-8 max-w-full rounded bg-white px-2 py-1"
-			/>
-			<img
-				src="/assets/turing-logo.webp"
-				alt="Turing"
-				class="mx-auto max-h-8 max-w-full rounded bg-white px-2 py-1"
-			/>
-			<img
-				src="/assets/automa8e-wordmark.webp"
-				alt="Automa8e"
-				class="mx-auto max-h-9 max-w-full rounded bg-white px-2 py-1"
-			/>
-		</div>
+<h1 class="hero-name">
+	Azmi <em>Muwahid</em><span class="period">.</span>
+	<span class="sr-only"> AI & automation consultant in Jakarta</span>
+</h1>
+<div class="intro">
+	<p>
+		I build AI tools that give small teams more time for their work. Senior Software Engineer at
+		<OrgLink org="futurelab" />, founder of <OrgLink org="kilatbot" />.
+	</p>
+	<span class="mono">AI & automation consultant<br />Jakarta · Bogor, Indonesia</span>
+</div>
+
+<section id="work" aria-labelledby="work-heading">
+	<div class="sectionhead mono">
+		<h2 id="work-heading" class="mono">Selected work</h2>
+		<span>AI / Infrastructure</span>
 	</div>
-</section>
-<WorkingPrinciples />
-<CapabilityMarquee />
-<section id="work" class="px-6 py-12" aria-labelledby="work-heading">
-	<div class="mx-auto max-w-7xl">
-		<p class="section-index mb-8"><b>(02)</b> Work experience</p>
-		<div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-12">
-			<div class="sm:col-span-2">
-				<h2
-					id="work-heading"
-					class="max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-4xl"
-				>
-					FutureLab and KilatBot
-				</h2>
-			</div>
-			<div>
-				<h3 class="text-xl font-bold">Senior Software Engineer, FutureLab.my</h3>
-				<p class="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-					<span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"></span>February 2023–present
-				</p>
-			</div>
-			<div class="max-w-2xl">
-				<p class="leading-7 text-muted-foreground">
-					I’m currently a Senior Software Engineer at
-					<a
-						href="https://futurelab.my"
-						target="_blank"
-						rel="noreferrer"
-						class="link-sweep text-foreground">FutureLab.my</a
-					>. I own cloud infrastructure and deployment pipelines, maintain the Rails platform, and
-					build AI agents for mentoring-session transcription, summaries, and reporting.
-				</p>
-			</div>
-			<div class="border-t border-border sm:col-span-2" aria-hidden="true"></div>
-			<div>
-				<h3 class="text-xl font-bold">Founder, PT Kilat Inovasi Cerdas</h3>
-				<p class="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-					<span class="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"></span>2026–present
-				</p>
-			</div>
-			<div class="max-w-2xl">
-				<p class="leading-7 text-muted-foreground">
-					I build
-					<a
-						href="https://kilat.host"
-						target="_blank"
-						rel="noreferrer"
-						class="link-sweep text-foreground">KilatBot</a
-					>
-					(also at
-					<a
-						href="https://kilatbot.com"
-						target="_blank"
-						rel="noreferrer"
-						class="link-sweep text-foreground">kilatbot.com</a
-					>): AI agents a business shapes to its own work. Agents start from a template, chat on the
-					web or Telegram, remember the work, run on a schedule, use their own browser and computer,
-					and ask before risky steps.
-					<a href="/projects/kilatbot" class="link-sweep text-foreground">Read the case study</a>.
-				</p>
-			</div>
+
+	<article class="feature">
+		<DotWave class="feature-field" />
+		<div class="feature-copy">
+			<span class="mono">AI agents for small teams</span>
+			<h3>
+				<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+					<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
+						d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
+					/>
+				</svg>KilatBot
+			</h3>
+			<p>From a quick voice note to a brief your team can use.</p>
+			<p class="feature-links">
+				<a class="textbtn" href="/projects/kilatbot">Read the case study</a>
+				<a class="textbtn" href="https://kilat.host" target="_blank" rel="noreferrer">kilat.host</a>
+			</p>
 		</div>
-	</div>
-</section>
-<ProjectsSection projects={data.featuredProjects} compact />
-<section class="px-6 py-24 sm:py-32">
-	<div class="mx-auto max-w-7xl">
-		<p class="section-index mb-12"><b>(04)</b> About Azmi</p>
-		<div class="grid items-center gap-10 md:grid-cols-[0.65fr_1fr] lg:gap-20">
-			<div class="reveal-image about-photo overflow-hidden rounded-2xl">
+		<figure class="chat">
+			<figcaption class="panelhead">
+				<strong>
+					<svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
+						<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
+							d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
+						/>
+					</svg>KilatBot
+				</strong>
+				<span class="mono">Owner chat</span>
+			</figcaption>
+			<img
+				class="chat-light"
+				src="/images/projects/kilatbot-chat-light.webp"
+				alt="A KilatBot chat: the owner asks a question and the agent answers."
+				width="910"
+				height="800"
+				loading="lazy"
+				decoding="async"
+			/>
+			<img
+				class="chat-dark"
+				src="/images/projects/kilatbot-chat-dark.webp"
+				alt=""
+				width="910"
+				height="800"
+				loading="lazy"
+				decoding="async"
+			/>
+		</figure>
+	</article>
+
+	<article class="feature clipper">
+		<DotWave class="feature-field" />
+		<div class="feature-copy">
+			<span class="mono">AI video clipping · MCP</span>
+			<h3>
 				<img
-					src="/assets/profile.webp"
-					alt="Azmi Muwahid in Seattle"
-					width="819"
-					height="1024"
-					loading="lazy"
-					class="max-h-[28rem] w-full object-cover object-[center_35%]"
-				/>
-			</div>
-			<div>
-				<h2 class="text-4xl leading-[1.02] font-semibold tracking-[-0.045em] sm:text-5xl">
-					A partner who understands the problem and <span class="accent-serif text-muted-foreground"
-						>builds the solution.</span
-					>
-				</h2>
-				<p class="mt-6 text-lg leading-8 text-muted-foreground">
-					I’m Azmi, a Senior Software Engineer at
-					<a
-						href="https://futurelab.my"
-						target="_blank"
-						rel="noreferrer"
-						class="link-sweep text-foreground">FutureLab</a
-					>
-					and founder of
-					<a
-						href="https://kilat.host"
-						target="_blank"
-						rel="noreferrer"
-						class="link-sweep text-foreground">KilatBot</a
-					>, also known as KilatHost, through PT Kilat Inovasi Cerdas. KilatBot is AI agents for
-					small business owners. I help teams turn “there must be a better way” into practical
-					changes they can use, from reducing admin work to making online sales easier.
-				</p>
-				<p class="mt-4 text-lg leading-8 text-muted-foreground">
-					Before software, I studied fisheries. It taught me to look at how one change affects the
-					whole picture. In your business, that means considering your people, processes, budget,
-					and customers before recommending a tool.
-				</p>
-				<p class="mt-4 text-sm leading-7 text-muted-foreground/70">
-					I also contribute to open source in my spare time — upstream fixes across Rails, Devise
-					and Sentient, plus a few libraries I maintain:
-				</p>
-				<div class="mt-4 border-t border-border/60 pt-4">
-					<ul class="space-y-2">
-						{#each ossLibraries as lib}
-							<li class="text-sm">
-								<a
-									href={lib.url}
-									target="_blank"
-									rel="noreferrer"
-									class="link-sweep text-foreground">{lib.name}</a
-								>
-							</li>
-						{/each}
-					</ul>
-					<p class="mt-3 text-xs text-muted-foreground/70">
-						<a
-							href="https://github.com/azmi2409"
-							target="_blank"
-							rel="noreferrer"
-							class="link-sweep text-foreground">More on GitHub</a
-						>
-					</p>
-				</div>
-				<a href="/about" class="button-secondary magnetic mt-8">More about me</a>
-			</div>
+					class="mark"
+					src="/assets/marks/aiclipper.webp"
+					alt=""
+					width="64"
+					height="64"
+				/>AIClipper
+			</h3>
+			<p>One long recording in. Ranked, captioned Shorts, Reels and TikToks out.</p>
+			<p class="feature-links">
+				<a class="textbtn" href="/projects/ai-clipper-video">Read the case study</a>
+				<a class="textbtn" href="https://aiclipper.video" target="_blank" rel="noreferrer">
+					aiclipper.video
+				</a>
+			</p>
 		</div>
-	</div>
+		<figure class="shot">
+			<img
+				src="/images/projects/aiclipper-studio.webp"
+				alt="AIClipper.video clip studio: a finished project with three ranked clips scored 94, 91 and 88, beside a vertical preview."
+				width="1160"
+				height="530"
+				loading="lazy"
+				decoding="async"
+			/>
+			<figcaption class="mono">7 layouts · AI moment scoring · agent-ready via MCP</figcaption>
+		</figure>
+	</article>
+
+	<article class="future">
+		<div>
+			<span class="mono">FutureLab / AWS</span>
+			<h3>Cloud costs</h3>
+			<a class="textbtn" href="/projects/futurelab-ai-workflows">Read the case study</a>
+		</div>
+		<div>
+			<p class="figure">−50%</p>
+			<span class="mono">Cloud costs after AWS optimization</span>
+		</div>
+	</article>
+
+	<article class="future">
+		<div>
+			<span class="mono">FutureLab / AI transcription</span>
+			<h3>B2B conversions</h3>
+			<a class="textbtn" href="/projects/futurelab-ai-workflows">Read the case study</a>
+		</div>
+		<div>
+			<p class="figure">+30%</p>
+			<span class="mono">After AI session summaries shipped</span>
+		</div>
+	</article>
+
+	<a class="archive-cta" href="/projects">
+		Explore the work archive <span class="mono">{data.projectCount} projects</span>
+	</a>
 </section>
-<ContactSection />
+
+<section id="about" class="about" aria-labelledby="about-heading">
+	<h2 id="about-heading">About Azmi</h2>
+	<p>
+		I’m a software engineer based in Bogor. At <OrgLink org="futurelab" />, I work on cloud
+		infrastructure and mentoring workflows. With <OrgLink org="kilatbot" />, I’m exploring what a
+		small team can hand over to an AI agent. I also take freelance work through
+		<OrgLink org="toptal" /> and <OrgLink org="turing" />, and earlier built the main app interface
+		at <OrgLink org="automa8e" />.
+	</p>
+	<p class="oss">
+		In my spare time I maintain a few open-source libraries:
+		{#each ossLibraries as lib, index (lib.url)}<a
+				href={lib.url}
+				target="_blank"
+				rel="noreferrer"
+				class="inline"
+			>
+				{lib.name}
+			</a>{index < ossLibraries.length - 1 ? ', ' : '.'}
+		{/each}
+	</p>
+	<a class="textbtn" href="/about">More about Azmi</a>
+</section>
+
+<a class="archive-cta talk" href="/contact">
+	What is taking your team more time or money than it should? <span class="mono">Let’s talk</span>
+</a>
 
 <style>
-	.logo-row img {
-		filter: grayscale(1);
-		opacity: 0.7;
+	.hero-name {
+		margin: clamp(1.5rem, 3vw, 2.2rem) 0 1.5rem;
+		font: 400 clamp(4rem, 12.9vw, 14rem) / 0.99 var(--font-serif);
+		letter-spacing: -0.05em;
+	}
+	.hero-name em {
+		font-style: italic;
+	}
+
+	.intro {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-bottom: 2.4rem;
+	}
+	.intro p {
+		max-width: 31rem;
+		font-size: clamp(1.2rem, 1.75vw, 1.75rem);
+		letter-spacing: -0.035em;
+		line-height: 1.22;
+	}
+	.intro .mono {
+		text-align: right;
+	}
+	.sectionhead h2 {
+		margin: 0;
+	}
+
+	.feature {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: 1fr 1.05fr;
+		align-items: center;
+		gap: 5%;
+		min-height: 22rem;
+		padding: clamp(1.5rem, 3.4vw, 3.5rem) clamp(1.6rem, 4.5vw, 5rem);
+		overflow: hidden;
+		background: var(--blue);
+		color: var(--blue-ink);
+	}
+	.feature :global(.feature-field) {
+		color: var(--blue-soft);
+	}
+	.feature-copy h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.16em;
+		margin: 0.9rem 0;
+		font: 500 clamp(3.4rem, 6.6vw, 6.8rem) / 1 var(--font-sans);
+		letter-spacing: -0.075em;
+	}
+	.feature-copy .mark {
+		flex: none;
+		width: 0.78em;
+		height: 0.78em;
+	}
+	.feature-copy svg.mark {
+		fill: currentColor;
+	}
+	.feature-copy img.mark {
+		border-radius: 0.18em;
+	}
+	.feature-copy p {
+		max-width: 28ch;
+		font-size: 1.2rem;
+		line-height: 1.3;
+	}
+	.feature-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+	}
+
+	/* AIClipper: ink slab (blue is KilatBot's), product screenshot on the right. */
+	.feature.clipper {
+		margin-top: 0.75rem;
+		grid-template-columns: 0.85fr 1.25fr;
+		background: var(--ink);
+		color: var(--paper);
+	}
+	.clipper :global(.feature-field) {
+		color: #8b78ec;
+	}
+	.clipper .textbtn:hover {
+		color: #c7f58b;
+	}
+	.shot {
+		justify-self: end;
+		width: 100%;
+		max-width: 40rem;
+		rotate: 1deg;
+		transition: rotate 500ms var(--ease-out);
+	}
+	.shot img {
+		width: 100%;
+		border: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+		box-shadow: -8px 10px 0 #6951d7;
 		transition:
-			filter 400ms ease,
-			opacity 400ms ease,
-			scale 400ms cubic-bezier(0.16, 1, 0.3, 1);
+			translate 500ms var(--ease-out),
+			box-shadow 500ms var(--ease-out);
 	}
-
-	.logo-row img:hover {
-		filter: none;
-		opacity: 1;
-		scale: 1.06;
-	}
-
-	.about-photo img {
-		transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.about-photo:hover img {
-			scale: 1.04;
+		.clipper:hover .shot {
+			rotate: 0deg;
+		}
+		.clipper:hover .shot img {
+			translate: 4px -6px;
+			box-shadow: -14px 16px 0 #6951d7;
+		}
+	}
+	.shot figcaption {
+		margin-top: 1rem;
+		opacity: 0.7;
+	}
+
+	.chat {
+		justify-self: end;
+		width: 100%;
+		max-width: 30rem;
+		margin: 0;
+		background: #f7f8f2;
+		color: #1b211f;
+		box-shadow: 8px 10px 0 var(--blue-deep);
+		rotate: -1deg;
+		overflow: hidden;
+	}
+	.panelhead {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.9rem 1.25rem;
+		border-bottom: 1px solid #cccec3;
+	}
+	.panelhead strong {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.bolt {
+		width: 1.5rem;
+		height: 1.5rem;
+		fill: currentColor;
+	}
+	.chat img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		object-position: center 30%;
+	}
+	.chat .chat-dark {
+		display: none;
+	}
+	:global(.dark) .chat {
+		background: #0a0a0a;
+		color: #ededed;
+	}
+	:global(.dark) .panelhead {
+		border-color: #2a2a2a;
+	}
+	:global(.dark) .chat .chat-light {
+		display: none;
+	}
+	:global(.dark) .chat .chat-dark {
+		display: block;
+	}
+
+	.future {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		padding: 1.6rem 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.future h3,
+	.about h2 {
+		margin-top: 0.4rem;
+		font: 400 clamp(2rem, 4vw, 3.75rem) / 1.1 var(--font-serif);
+		letter-spacing: -0.05em;
+	}
+	.future .textbtn {
+		margin-top: 0.6rem;
+	}
+	.figure {
+		font: italic 400 clamp(4rem, 9vw, 9rem) / 1 var(--font-serif);
+		letter-spacing: -0.07em;
+	}
+
+	.archive-cta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.4rem 0;
+		border-bottom: 1px solid var(--rule);
+		font-size: 1.25rem;
+		transition: color 160ms ease;
+	}
+	.archive-cta:hover {
+		color: var(--blue);
+	}
+
+	.about {
+		max-width: 40rem;
+		padding: 4.25rem 0;
+	}
+	.about > p {
+		margin-top: 1.1rem;
+		font-size: 1.3rem;
+	}
+	.about .oss {
+		color: var(--ink-soft);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.talk {
+		border-top: 1px solid var(--rule);
+		border-bottom: 0;
+		font: 400 clamp(1.5rem, 2.6vw, 2.4rem) / 1.15 var(--font-serif);
+		letter-spacing: -0.04em;
+	}
+	.talk .mono {
+		flex: none;
+		color: var(--blue);
+	}
+
+	@media (max-width: 720px) {
+		.hero-name {
+			margin: 2rem 0 1.1rem;
+			font-size: 13.7vw;
+		}
+		.intro {
+			flex-direction: column;
+			align-items: start;
+			gap: 0.6rem;
+			padding-bottom: 1.6rem;
+		}
+		.intro .mono {
+			text-align: left;
+		}
+		.feature {
+			grid-template-columns: 1fr;
+			gap: 1.6rem;
+			padding: 1.5rem;
+		}
+		.feature-copy h3 {
+			margin: 0.45rem 0;
+		}
+		.chat,
+		.shot {
+			rotate: none;
+		}
+		.shot {
+			padding: 0;
+		}
+		.feature.clipper {
+			grid-template-columns: 1fr;
+		}
+		.future {
+			gap: 1.1rem;
+		}
+		.about {
+			padding: 2.6rem 0;
 		}
 	}
 </style>

@@ -1,44 +1,35 @@
 <script lang="ts">
 	import { faqItems } from '#lib/data/faq.ts';
-
-	// The dedicated /faq page uses this as its h1. The questions and answers stay the same.
-	let { standalone = false }: { standalone?: boolean } = $props();
 </script>
 
-<section id="faq" class="px-6 py-24 sm:py-32" aria-labelledby="faq-heading">
-	<div class="mx-auto max-w-7xl">
-		<p class="section-index mb-8">Questions</p>
-		<svelte:element
-			this={standalone ? 'h1' : 'h2'}
-			id="faq-heading"
-			class="max-w-3xl text-4xl leading-[1.02] font-semibold tracking-[-0.045em] sm:text-6xl"
-		>
-			Answers, in <span class="accent-serif text-muted-foreground">plain language.</span>
-		</svelte:element>
-		<p class="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-			Who Azmi is, what KilatBot is, who it is for, and how to get in touch.
-		</p>
-		<div class="mt-12 divide-y divide-border border-y border-border">
-			{#each faqItems as item (item.question)}
-				<article class="grid gap-3 py-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
-					<h2 class="text-xl leading-snug font-semibold tracking-[-0.03em]">{item.question}</h2>
-					<p class="leading-7 text-muted-foreground">
-						{#each item.answer as part, index (index)}
-							{#if part.href}
-								{@const external = part.href.startsWith('http')}
-								<a
-									href={part.href}
-									class="link-sweep text-foreground"
-									target={external ? '_blank' : undefined}
-									rel={external ? 'noreferrer' : undefined}>{part.text}</a
-								>
-							{:else}
-								{part.text}
-							{/if}
-						{/each}
-					</p>
-				</article>
-			{/each}
-		</div>
-	</div>
+<section class="mast">
+	<p class="mono">Questions</p>
+	<h1>Plain answers<span class="period">.</span></h1>
+	<p class="deck">Who Azmi is, what KilatBot is, who it is for, and how to get in touch.</p>
 </section>
+
+<!-- Question and answer text must stay identical to the FAQPage JSON-LD built from faqItems. -->
+{#each faqItems as item, index (item.question)}
+	<section class="editorial" data-reveal style="--i: {Math.min(index, 3)}">
+		<h2>{item.question}</h2>
+		<p>
+			{#each item.answer as part, partIndex (partIndex)}
+				{#if part.href}
+					{@const external = part.href.startsWith('http')}
+					<a
+						href={part.href}
+						class="inline"
+						target={external ? '_blank' : undefined}
+						rel={external ? 'noreferrer' : undefined}
+					>
+						{part.text}
+					</a>
+				{:else}
+					{part.text}
+				{/if}
+			{/each}
+		</p>
+	</section>
+{/each}
+
+<div class="endcap"><a href="/contact">Ask something else</a></div>

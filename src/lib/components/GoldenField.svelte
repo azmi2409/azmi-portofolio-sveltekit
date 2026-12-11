@@ -1,11 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	// Decorative three.js scene: points laid out on the golden angle (phyllotaxis),
-	// breathing in slow waves and rippling away from the pointer. It loads lazily,
-	// renders only while visible, follows the active theme, and draws one still
-	// frame for reduced-motion users. Without WebGL the CSS backdrop remains.
-	let { count = 2400, class: className = '' }: { count?: number; class?: string } = $props();
 
 	let host: HTMLDivElement;
 	let ready = $state(false);
@@ -19,9 +14,6 @@
 		varying float vRadius;
 		varying float vDepth;
 		void main() {
-			vec3 p = position;
-			float wave = sin(aRadius * 9.0 - uTime * 0.9) * 0.11
-				+ sin(aRadius * 23.0 + aSeed * 6.2831 + uTime * 0.6) * 0.025;
 			float d = distance(p.xy, uPointer);
 			float ripple = exp(-d * d * 7.0) * 0.32;
 			p.z += wave + ripple;
@@ -43,9 +35,6 @@
 			float d = length(gl_PointCoord - 0.5);
 			if (d > 0.5) discard;
 			float glow = smoothstep(0.5, 0.0, d);
-			vec3 color = mix(uSignal, uInk, smoothstep(0.15, 1.0, vRadius));
-			color += clamp(vDepth, 0.0, 0.4) * 0.9;
-			float fade = 1.0 - smoothstep(0.72, 1.0, vRadius);
 			gl_FragColor = vec4(color, glow * fade * uAlpha);
 		}
 	`;
@@ -58,7 +47,6 @@
 		let disposed = false;
 		let cleanup = () => {};
 
-		void import('three').then((THREE) => {
 			if (disposed) return;
 			const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
 			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -79,8 +67,6 @@
 				positions[i * 3] = Math.cos(i * golden) * r * 1.618;
 				positions[i * 3 + 1] = Math.sin(i * golden) * r * 1.618;
 				radii[i] = r;
-				seeds[i] = (Math.sin(i * 12.9898) * 43758.5453) % 1 || 0.5;
-				seeds[i] = Math.abs(seeds[i]);
 			}
 			const geometry = new THREE.BufferGeometry();
 			geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -103,15 +89,11 @@
 				depthWrite: false
 			});
 			const points = new THREE.Points(geometry, material);
-			points.rotation.set(-0.95, 0, 0.35);
 			scene.add(points);
 
 			function applyTheme() {
 				const style = getComputedStyle(host);
 				const light = document.documentElement.classList.contains('light');
-				uniforms.uSignal.value.set(style.getPropertyValue('--signal').trim() || '#60a5fa');
-				uniforms.uInk.value.set(light ? '#3f3f46' : '#d4d4d8');
-				uniforms.uAlpha.value = light ? 0.8 : 0.9;
 				material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
 				material.needsUpdate = true;
 				if (!running) render();
@@ -161,7 +143,6 @@
 				if (!running) render();
 			}
 
-			const clock = new THREE.Clock();
 			let running = false;
 			let frame = 0;
 			let visible = false;
@@ -170,15 +151,12 @@
 				renderer.render(scene, camera);
 			}
 			function tick() {
-				const delta = Math.min(clock.getDelta(), 0.05);
 				uniforms.uTime.value += delta;
 				pointer.lerp(target, 1 - Math.pow(0.002, delta));
 				uniforms.uPointer.value.copy(pointer);
 				tilt.x += (tilt.tx - tilt.x) * Math.min(1, delta * 3);
 				tilt.y += (tilt.ty - tilt.y) * Math.min(1, delta * 3);
-				points.rotation.x = -0.95 + tilt.x;
 				points.rotation.y = tilt.y;
-				points.rotation.z += delta * 0.04;
 				render();
 				frame = requestAnimationFrame(tick);
 			}
@@ -187,7 +165,6 @@
 				if (shouldRun === running) return;
 				running = shouldRun;
 				if (running) {
-					clock.getDelta();
 					frame = requestAnimationFrame(tick);
 				} else {
 					cancelAnimationFrame(frame);
@@ -231,7 +208,6 @@
 				renderer.dispose();
 				renderer.domElement.remove();
 			};
-		});
 
 		return () => {
 			disposed = true;
@@ -240,7 +216,6 @@
 	});
 </script>
 
-<div bind:this={host} class="golden-field {className}" class:ready aria-hidden="true"></div>
 
 <style>
 	.golden-field {
@@ -248,18 +223,12 @@
 		inset: 0;
 		overflow: hidden;
 		pointer-events: none;
-		background: radial-gradient(
-			circle at 50% 55%,
-			color-mix(in srgb, var(--signal) 16%, transparent),
-			transparent 61.8%
-		);
 	}
 	.golden-field :global(canvas) {
 		display: block;
 		width: 100%;
 		height: 100%;
 		opacity: 0;
-		transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 	.golden-field.ready :global(canvas) {
 		opacity: 1;

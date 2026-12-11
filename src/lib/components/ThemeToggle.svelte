@@ -26,7 +26,7 @@
 		root.style.colorScheme = resolved;
 		document
 			.querySelector('meta[name="theme-color"]')
-			?.setAttribute('content', resolved === 'dark' ? '#09090b' : '#f7f7f5');
+			?.setAttribute('content', resolved === 'dark' ? '#121311' : '#f7f7f1');
 	}
 
 	function setPreference(value: ThemePreference) {
@@ -95,20 +95,14 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.1rem;
-		min-height: 2.15rem;
-		border: 1px solid rgba(255, 255, 255, 0.09);
+		border: 1px solid var(--rule);
 		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.035);
 		padding: 0.16rem;
-		transition:
-			border-color 160ms ease,
-			background-color 160ms ease;
+		transition: border-color 160ms ease;
 	}
-
 	.theme-toggle:hover {
-		border-color: rgba(157, 229, 213, 0.3);
+		border-color: var(--ink);
 	}
-
 	button {
 		display: grid;
 		width: 1.75rem;
@@ -117,51 +111,22 @@
 		border: 0;
 		border-radius: 999px;
 		background: transparent;
-		color: #71717a;
-		cursor: pointer;
+		color: var(--ink-soft);
 		transition:
 			background-color 160ms ease,
-			color 160ms ease,
-			box-shadow 160ms ease;
+			color 160ms ease;
 	}
-
 	button:hover {
-		color: #d4d4d8;
+		color: var(--ink);
 	}
-
 	button.active {
-		background: rgba(157, 229, 213, 0.13);
-		box-shadow: inset 0 0 0 1px rgba(157, 229, 213, 0.16);
-		color: #9be5d5;
+		background: var(--ink);
+		color: var(--paper);
 	}
-
 	@media (pointer: coarse) {
 		button {
-			width: 2.75rem;
-			height: 2.75rem;
+			width: 2.5rem;
+			height: 2.5rem;
 		}
-	}
-
-	:global(html.light) .theme-toggle {
-		border-color: rgba(24, 24, 27, 0.13);
-		background: rgba(24, 24, 27, 0.035);
-	}
-
-	:global(html.light) .theme-toggle:hover {
-		border-color: rgba(42, 115, 100, 0.38);
-	}
-
-	:global(html.light) button {
-		color: #71717a;
-	}
-
-	:global(html.light) button:hover {
-		color: #18181b;
-	}
-
-	:global(html.light) button.active {
-		background: rgba(42, 115, 100, 0.11);
-		box-shadow: inset 0 0 0 1px rgba(42, 115, 100, 0.14);
-		color: #2a7364;
 	}
 </style>

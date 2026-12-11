@@ -5,10 +5,10 @@
 	const format = new Intl.DateTimeFormat('en-GB', {
 		hour: '2-digit',
 		minute: '2-digit',
+		hour12: false,
 		timeZone: 'Asia/Jakarta'
 	});
 	// Client-side only: pages are cached, so a server-rendered time would be stale.
-	// Until it mounts, the label reads "Bogor, ID · GMT+7" with no placeholder.
 	let time = $state('');
 
 	onMount(() => {
@@ -20,6 +20,6 @@
 </script>
 
 <span class={className}>
-	Bogor, ID <span aria-hidden="true">·</span>
-	{#if time}<time class="tabular-nums">{time}</time>{/if} GMT+7
+	Bogor, ID <span aria-hidden="true">&nbsp;/&nbsp;</span>
+	{#if time}<time class="tabular-nums">{time}</time>{/if} WIB
 </span>

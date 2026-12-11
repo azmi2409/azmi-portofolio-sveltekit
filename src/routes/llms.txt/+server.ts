@@ -1,4 +1,5 @@
 import { getProjects } from '#lib/server/projects.ts';
+import { getPublishedPosts } from '#lib/server/blog.ts';
 import { isrHeaders } from '#lib/server/isr.ts';
 
 export async function GET() {
@@ -55,11 +56,20 @@ He also works as a freelance full-stack developer through Toptal and Turing, and
 
 ${projectList || 'No projects published yet.'}
 
+## Writing
+
+${
+	getPublishedPosts()
+		.map((p) => `- [${p.title}](${base}/blog/${p.slug}): ${p.excerpt}`)
+		.join('\n') || 'No posts yet.'
+}
+
 ## Pages
 
 - [Home](${base})
 - [Projects](${base}/projects)
 - [About](${base}/about)
+- [Writing](${base}/blog)
 - [Questions](${base}/faq)
 - [Contact](${base}/contact)
 `;
