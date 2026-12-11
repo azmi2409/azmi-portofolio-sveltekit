@@ -46,7 +46,7 @@ KilatBox (in beta) is a Debian computer the agents share, with 4 vCPU, 8 GB of m
 
 ## Behind the solution
 
-The platform is a Ruby on Rails application. The agents themselves are built on the open-source Hermes Agent by Nous Research, according to KilatBot's terms of service. KilatBot runs them as isolated workloads that sleep when idle and usually wake in seconds, with memory, files, and settings kept. New agents and websites run in Jakarta. Memory and files are backed up automatically.
+The platform is a Ruby on Rails application. Each agent's core loop, the module that plans, calls tools, and reads the results, is the open-source Hermes Agent by Nous Research. KilatBot builds around it: memory, schedules, approvals, the browser, integrations, and billing. It runs agents as isolated workloads that sleep when idle and usually wake in seconds, with memory, files, and settings kept. New agents and websites run in Jakarta. Memory and files are backed up automatically.
 
 **Kilat AI** is KilatBot's own model gateway. Agents start on it, so no provider key is needed, with a 5-hour and a weekly usage limit in each plan. One provider key can be shared by the whole workspace, and an agent can use its own instead.
 
