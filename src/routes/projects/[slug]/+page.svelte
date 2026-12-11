@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import SocialIcon from '$lib/components/icons/SocialIcon.svelte';
+	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
 	import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/svelte';
-	import ProjectPreview from '$lib/components/ProjectPreview.svelte';
-	import GoldenField from '$lib/components/GoldenField.svelte';
+	import ProjectPreview from '#lib/components/ProjectPreview.svelte';
+	import GoldenField from '#lib/components/GoldenField.svelte';
 
 	let { data } = $props();
 	const { project, Content, previous, next } = $derived(data);

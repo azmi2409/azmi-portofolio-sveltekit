@@ -625,7 +625,7 @@ html.light body::after {
 	background-size: 100% 1px;
 }
 
-/* Magnetic elements are nudged toward the pointer by $lib/magnetic. */
+/* Magnetic elements are nudged toward the pointer by #lib/magnetic. */
 .button-primary,
 .button-secondary,
 .magnetic {

@@ -3,7 +3,7 @@
  * Update URLs here — they propagate to Hero, Contact, Footer, and SEO structured data.
  */
 
-import type { SocialIconName } from '$lib/components/icons/SocialIcon.svelte';
+import type { SocialIconName } from '#lib/components/icons/SocialIcon.svelte';
 
 export interface SocialLink {
 	icon: SocialIconName;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { faqItems } from '$lib/data/faq';
+	import { faqItems } from '#lib/data/faq.ts';
 
 	// The dedicated /faq page uses this as its h1. The questions and answers stay the same.
 	let { standalone = false }: { standalone?: boolean } = $props();

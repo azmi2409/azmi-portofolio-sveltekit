@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { portfolioMotion } from '$lib/motion';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
-	import WorkingPrinciples from '$lib/components/sections/WorkingPrinciples.svelte';
-	import ProjectsSection from '$lib/components/sections/ProjectsSection.svelte';
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
-	import CapabilityMarquee from '$lib/components/sections/CapabilityMarquee.svelte';
+	import { portfolioMotion } from '#lib/motion.ts';
+	import HeroSection from '#lib/components/sections/HeroSection.svelte';
+	import WorkingPrinciples from '#lib/components/sections/WorkingPrinciples.svelte';
+	import ProjectsSection from '#lib/components/sections/ProjectsSection.svelte';
+	import ContactSection from '#lib/components/sections/ContactSection.svelte';
+	import CapabilityMarquee from '#lib/components/sections/CapabilityMarquee.svelte';
 
 	let { data } = $props();
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Calendar, Clock, ArrowRight } from '@lucide/svelte';
 	import { format } from 'date-fns';
-	import type { BlogPost } from '$lib/types/blog';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Card, CardContent } from '$lib/components/ui/card';
+	import type { BlogPost } from '#lib/types/blog.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Card, CardContent } from '#lib/components/ui/card/index.ts';
 
 	let { post }: { post: BlogPost } = $props();
 

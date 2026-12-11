@@ -1,4 +1,4 @@
-import type { Project } from '$lib/types/portfolio';
+import type { Project } from '#lib/types/portfolio.ts';
 
 const files = import.meta.glob<Record<string, unknown>>('/src/content/projects/*.mdx', {
 	eager: true,

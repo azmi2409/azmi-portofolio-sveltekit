@@ -1,4 +1,5 @@
-import { redirect, type Handle } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 /** The one host every canonical, sitemap entry, and internal link uses. */
 const CANONICAL_HOST = 'azmi.web.id';

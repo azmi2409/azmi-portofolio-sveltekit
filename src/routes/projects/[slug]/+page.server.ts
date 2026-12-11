@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getProjectBySlug, getProjects } from '$lib/server/projects';
-import { setIsrHeaders } from '$lib/server/isr';
+import { getProjectBySlug, getProjects } from '#lib/server/projects.ts';
+import { setIsrHeaders } from '#lib/server/isr.ts';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	setIsrHeaders(setHeaders);
 	const project = getProjectBySlug(params.slug);
-	if (!project) throw error(404, { message: 'Project not found' });
+	if (!project) throw error(404, 'Project not found');
 	const projects = getProjects();
 	const index = projects.findIndex((item) => item.slug === project.slug);
 	const neighbour = (offset: number) => {

@@ -1,5 +1,5 @@
-import { getProjects } from '$lib/server/projects';
-import { isrHeaders } from '$lib/server/isr';
+import { getProjects } from '#lib/server/projects.ts';
+import { isrHeaders } from '#lib/server/isr.ts';
 
 export async function GET() {
 	const base = 'https://azmi.web.id';

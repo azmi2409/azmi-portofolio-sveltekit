@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_GTM_ID } from '$env/static/public';
+	import { PUBLIC_GTM_ID } from '$app/env/public';
 
 	const gtmEnabled = !!PUBLIC_GTM_ID && PUBLIC_GTM_ID.trim().length > 0;
 	const gtmId = PUBLIC_GTM_ID?.trim() ?? '';

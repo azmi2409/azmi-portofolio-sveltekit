@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowUpRight, Check, Copy, Mail } from '@lucide/svelte';
-	import { personalEmail, workEmail } from '$lib/config/socialLinks';
+	import { personalEmail, workEmail } from '#lib/config/socialLinks.ts';
 
 	// Standalone /contact page renders the heading as its h1 and drops the home-page index.
 	let { standalone = false }: { standalone?: boolean } = $props();

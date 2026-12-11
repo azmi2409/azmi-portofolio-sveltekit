@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FaqSection from '$lib/components/sections/FaqSection.svelte';
-	import { faqPageSchema } from '$lib/data/faq';
+	import FaqSection from '#lib/components/sections/FaqSection.svelte';
+	import { faqPageSchema } from '#lib/data/faq.ts';
 </script>
 
 <svelte:head>

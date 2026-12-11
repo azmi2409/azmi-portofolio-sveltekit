@@ -1,4 +1,4 @@
-import type { BlogPost } from '$lib/types/blog';
+import type { BlogPost } from '#lib/types/blog.ts';
 
 const metadata = import.meta.glob<Record<string, unknown>>('/src/content/blog/*.mdx', {
 	eager: true,
