@@ -54,3 +54,27 @@ export function getFeaturedProjects() {
 export function getProjectBySlug(slug: string) {
 	return getProjects().find((project) => project.slug === slug) ?? null;
 }
+
+// Last content change, not the request date: the last commit that changed each case study.
+// Feeds the sitemap and each page's article:modified_time, so they cannot drift apart.
+const projectLastmod: Record<string, string> = {
+	'ai-clipper-video': '2026-09-27',
+	'ai-mentor-matcher': '2026-09-27',
+	'ai-showdown': '2026-09-27',
+	aotavatar: '2026-09-27',
+	'codexia-live': '2026-09-27',
+	'diy-visa': '2026-09-27',
+	'gopay-merchant-qris-gateway': '2026-09-27',
+	'iscylla-store': '2026-09-27',
+	kilatbot: '2026-12-11',
+	'portfolio-content-system': '2026-11-18',
+	'rails-ai-gateway': '2026-09-27',
+	'rails-crypto-payment': '2026-09-27',
+	'rails-mailer-sandbox': '2026-09-27'
+};
+
+export function getProjectLastmod(slug: string) {
+	const lastmod = projectLastmod[slug];
+	if (!lastmod) throw new Error(`Missing lastmod for project: ${slug}`);
+	return lastmod;
+}

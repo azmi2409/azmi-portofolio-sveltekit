@@ -4,30 +4,28 @@
 	import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/svelte';
 	import ProjectPreview from '#lib/components/ProjectPreview.svelte';
 	import GoldenField from '#lib/components/GoldenField.svelte';
+	import ShareImage from '#lib/components/ShareImage.svelte';
+	import { SITE, personRef } from '#lib/seo.ts';
 
 	let { data } = $props();
 	const { project, Content, previous, next } = $derived(data);
 
 	// Live products are SoftwareApplication, open-source libraries are SoftwareSourceCode,
 	// and everything else (retired or private work) stays a CreativeWork.
-	const projectUrl = $derived(`https://azmi.web.id/projects/${project.slug}`);
+	const projectUrl = $derived(`${SITE}/projects/${project.slug}`);
+	const projectImage = $derived(new URL(project.cover ?? '/og.jpg', SITE).href);
 	const projectSchema = $derived.by(() => {
-		const author = {
-			'@type': 'Person',
-			'@id': 'https://azmi.web.id/#person',
-			name: 'Azmi Muwahid',
-			url: 'https://azmi.web.id'
-		};
 		const base = {
 			'@context': 'https://schema.org',
 			name: project.name,
 			description: project.summary,
 			url: projectUrl,
 			mainEntityOfPage: projectUrl,
-			image: new URL(project.cover ?? '/assets/profile.webp', 'https://azmi.web.id').href,
-			author,
-			creator: author,
+			image: projectImage,
+			author: personRef,
+			creator: personRef,
 			dateCreated: project.year,
+			dateModified: project.lastmod,
 			keywords: project.stack.join(', ')
 		};
 		const sameAs = [project.liveUrl, project.githubUrl].filter(Boolean);
@@ -89,24 +87,25 @@
 	<meta property="og:title" content={`${project.name} — Case Study`} />
 	<meta property="og:description" content={project.summary} />
 	<meta property="og:type" content="article" />
-	<meta property="og:url" content={`https://azmi.web.id/projects/${project.slug}`} />
-	<meta
-		property="og:image"
-		content={new URL(project.cover ?? '/assets/profile.webp', 'https://azmi.web.id').href}
-	/>
+	<meta property="og:url" content={projectUrl} />
+	<meta property="article:author" content={SITE} />
+	<meta property="article:modified_time" content={project.lastmod} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={`${project.name} — Case Study`} />
 	<meta name="twitter:description" content={project.summary} />
-	<meta
-		name="twitter:image"
-		content={new URL(project.cover ?? '/assets/profile.webp', 'https://azmi.web.id').href}
-	/>
-	<link rel="canonical" href={`https://azmi.web.id/projects/${project.slug}`} />
+	<link rel="canonical" href={projectUrl} />
 
 	<!-- JSON-LD: project (SoftwareApplication / SoftwareSourceCode / CreativeWork) + BreadcrumbList -->
 	{@html `<script type="application/ld+json">${JSON.stringify(projectSchema)}<\/script>`}
 	{@html `<script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}<\/script>`}
 </svelte:head>
+
+<ShareImage
+	url={projectImage}
+	width={project.cover ? 0 : 1200}
+	height={project.cover ? 0 : 630}
+	alt={project.coverAlt ?? `${project.name}, a case study by Azmi Muwahid`}
+/>
 
 <article class="case">
 	<header class="case-hero" data-field-host>

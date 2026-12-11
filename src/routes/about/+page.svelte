@@ -1,3 +1,7 @@
+<script lang="ts">
+	import ShareImage from '#lib/components/ShareImage.svelte';
+</script>
+
 <svelte:head>
 	<title>About Azmi Muwahid — AI & Automation Consultant</title>
 	<meta
@@ -12,14 +16,12 @@
 	/>
 	<meta property="og:url" content="https://azmi.web.id/about" />
 	<meta property="og:type" content="profile" />
-	<meta property="og:image" content="https://azmi.web.id/assets/profile.webp" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="About Azmi Muwahid — AI & Automation Consultant" />
 	<meta
 		name="twitter:description"
 		content="Senior Software Engineer at FutureLab and founder of KilatBot, AI agents for small business owners."
 	/>
-	<meta name="twitter:image" content="https://azmi.web.id/assets/profile.webp" />
 
 	<!-- JSON-LD: ProfilePage + BreadcrumbList -->
 	{@html `<script type="application/ld+json">${JSON.stringify({
@@ -29,11 +31,7 @@
 		url: 'https://azmi.web.id/about',
 		description:
 			'Senior Software Engineer at FutureLab.my (February 2023–present) and founder of KilatBot, which he leads through PT Kilat Inovasi Cerdas.',
-		mainEntity: {
-			'@type': 'Person',
-			name: 'Azmi Muwahid',
-			url: 'https://azmi.web.id'
-		},
+		mainEntity: { '@id': 'https://azmi.web.id/#person' },
 		breadcrumb: {
 			'@type': 'BreadcrumbList',
 			itemListElement: [
@@ -43,6 +41,8 @@
 		}
 	})}<\/script>`}
 </svelte:head>
+
+<ShareImage />
 
 <section class="px-6 py-32">
 	<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -77,19 +77,21 @@
 				>
 				(February 2023–present) and founder of
 				<a
-					href="https://kilatbot.com"
+					href="https://kilat.host"
 					target="_blank"
 					rel="noreferrer"
 					class="link-sweep text-foreground">KilatBot</a
 				>. I founded KilatBot in 2026 and lead its development through PT Kilat Inovasi Cerdas, an
-				Indonesian PT Perseorangan based in Bogor. KilatBot, also known as
+				Indonesian PT Perseorangan based in Bogor. KilatBot (also at
 				<a
-					href="https://kilat.host"
+					href="https://kilatbot.com"
 					target="_blank"
 					rel="noreferrer"
-					class="link-sweep text-foreground">KilatHost</a
-				>, gives small business owners AI agents they can shape to their own work, on the web or
-				Telegram, without running the servers themselves.
+					class="link-sweep text-foreground">kilatbot.com</a
+				>) gives businesses AI agents they shape to their own work, with memory, schedules, a
+				browser and computer of their own, and approval over anything risky. I wrote the
+				<a href="/projects/kilatbot" class="link-sweep text-foreground">KilatBot case study</a> for the
+				full picture.
 			</p>
 			<p>
 				My background is in senior software engineering. That means I can help you choose what to

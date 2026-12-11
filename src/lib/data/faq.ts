@@ -26,13 +26,15 @@ export const faqItems: FaqItem[] = [
 		question: 'What does Azmi Muwahid build?',
 		answer: [
 			{ text: 'He builds ' },
-			{ text: 'KilatBot', href: 'https://kilatbot.com' },
+			{ text: 'KilatBot', href: 'https://kilat.host' },
+			{ text: ' (also at ' },
+			{ text: 'kilatbot.com', href: 'https://kilatbot.com' },
 			{
-				text: ', also published at '
+				text: '). A business starts an agent from a template for reports, content, sales follow-up, planning, code, or everyday help, then changes its persona, skills, schedules, and tools. People chat with the agent in the browser or on Telegram. The '
 			},
-			{ text: 'kilat.host', href: 'https://kilat.host' },
+			{ text: 'KilatBot case study', href: '/projects/kilatbot' },
 			{
-				text: '. A business starts from a template for reports, content, code, or everyday help, then changes the agent’s role, skills, schedules, and tools. People chat with the agent in the browser or on Telegram. He is a Senior Software Engineer at FutureLab, where he owns cloud infrastructure and deployment pipelines, maintains the Rails platform, and builds AI agents for mentoring-session transcription, summaries, and reporting.'
+				text: ' covers how it works. He is a Senior Software Engineer at FutureLab, where he owns cloud infrastructure and deployment pipelines, maintains the Rails platform, and builds AI agents for mentoring-session transcription, summaries, and reporting.'
 			}
 		]
 	},
@@ -40,7 +42,7 @@ export const faqItems: FaqItem[] = [
 		question: 'What is KilatBot?',
 		answer: [
 			{
-				text: 'KilatBot is a managed service for AI agents shaped to a business. It is also known as KilatHost. Agents remember the work, run schedules, and ask before risky steps. They start on Kilat AI, so a separate model API key is not required, and an owner can add their own provider key instead. There is no self-hosted edition.'
+				text: 'KilatBot is an AI agent service for businesses, also known as KilatHost. Agents remember the work, run schedules, browse with a secure browser the owner can take over, connect to Google Workspace, GitHub, Notion, Airtable, and other apps, publish websites, and use KilatBox, a shared Linux computer for code and video. They ask before risky steps. Agents start on Kilat AI, so a separate model API key is not required, and an owner can add their own provider key instead. There is no self-hosted edition.'
 			}
 		]
 	},
@@ -48,25 +50,25 @@ export const faqItems: FaqItem[] = [
 		question: 'Who is KilatBot for?',
 		answer: [
 			{
-				text: 'KilatBot is for small business owners who want agents for day-to-day work without running servers or hiring an engineering team. The Business workspace includes 3 agents and up to 5 people.'
+				text: 'KilatBot is for business owners and small teams who want agents for day-to-day work without running servers or hiring an engineering team. The Business plan includes 3 agents and up to 5 people, each with their own sign-in. Larger companies can ask for an Enterprise implementation, piloted on one team before it rolls out.'
 			}
 		]
 	},
 	{
 		question: 'Are KilatBot and KilatHost the same product?',
 		answer: [
-			{ text: 'Yes. KilatBot is also known as KilatHost. The same product is published at ' },
-			{ text: 'kilatbot.com', href: 'https://kilatbot.com' },
-			{ text: ' and ' },
+			{ text: 'Yes. KilatBot is also known as KilatHost. Its home is ' },
 			{ text: 'kilat.host', href: 'https://kilat.host' },
-			{ text: '. It is operated by PT Kilat Inovasi Cerdas.' }
+			{ text: ', and ' },
+			{ text: 'kilatbot.com', href: 'https://kilatbot.com' },
+			{ text: ' leads to the same product. It is operated by PT Kilat Inovasi Cerdas.' }
 		]
 	},
 	{
 		question: 'What company operates KilatBot?',
 		answer: [
 			{
-				text: 'PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor. Azmi Muwahid founded KilatBot in 2026 and leads its development through that company. Its NIB is 1910260001491. It is a member of the NVIDIA Inception program, and it is not affiliated with CloudKilat or PT Infinys System Indonesia.'
+				text: 'PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor. Azmi Muwahid founded KilatBot in 2026 and leads its development through that company. Its NIB is 1910260001491. It is a member of the NVIDIA Inception program, and it is not affiliated with CloudKilat, kilat.bio, KiloBot, or kilat-cloud.com.'
 			}
 		]
 	},
@@ -74,7 +76,7 @@ export const faqItems: FaqItem[] = [
 		question: 'How much does KilatBot cost?',
 		answer: [
 			{
-				text: 'Business is US$9 a month, or US$86 a year, which saves 20%. The plan includes 3 agents, up to 5 people, and monthly Kilat AI usage. Prices can show in rupiah in Indonesia and in US dollars elsewhere. On the KilatBot pricing and FAQ pages, payments were not open yet (FAQ last checked 13 November 2026). Invited people can use a code for Business free for a set time.'
+				text: 'Business is Rp 99,000 a month in Indonesia, or US$9 a month elsewhere, and yearly billing saves 20% (Rp 950,000 or US$86 a year). The plan includes 3 agents, up to 5 people, 10 GB of storage, and monthly Kilat AI usage. New accounts can try one agent free for 7 days without a card, while places last. In Indonesia, owners top up by bank transfer or QRIS; elsewhere, plans are paid by card.'
 			}
 		]
 	},
@@ -82,7 +84,7 @@ export const faqItems: FaqItem[] = [
 		question: 'Does KilatBot replace ChatGPT?',
 		answer: [
 			{
-				text: 'No. KilatBot works beside an assistant you already use, such as ChatGPT, Claude, or Gemini. The assistant helps you think and write. KilatBot agents keep business work going: they remember it, run schedules, and reply on Telegram.'
+				text: 'No. KilatBot works beside an assistant you already use, such as ChatGPT, Claude, or Gemini. The assistant helps you think and write. KilatBot agents keep business work going: they remember it, run schedules, and reply on Telegram. Through KilatBot MCP, Claude, ChatGPT, Codex, or Claude Code can create agents and check their work.'
 			}
 		]
 	},

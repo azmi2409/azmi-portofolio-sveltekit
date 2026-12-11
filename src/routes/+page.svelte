@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ShareImage from '#lib/components/ShareImage.svelte';
 	import { onMount } from 'svelte';
 	import { portfolioMotion } from '#lib/motion.ts';
 	import HeroSection from '#lib/components/sections/HeroSection.svelte';
@@ -33,7 +34,7 @@
 	<title>Azmi Muwahid — AI & Automation Consultant in Jakarta</title>
 	<meta
 		name="description"
-		content="AI and automation consultant in Jakarta. Azmi Muwahid is a Senior Software Engineer at FutureLab and founder of KilatBot (kilat.host), AI agents that take busywork off small business owners."
+		content="AI and automation consultant in Jakarta. Senior Software Engineer at FutureLab and founder of KilatBot, AI agents that take busywork off small business owners."
 	/>
 	<link rel="canonical" href="https://azmi.web.id" />
 	<meta property="og:title" content="Azmi Muwahid — AI & Automation Consultant in Jakarta" />
@@ -43,15 +44,15 @@
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://azmi.web.id" />
-	<meta property="og:image" content="https://azmi.web.id/assets/profile.webp" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Azmi Muwahid — AI & Automation Consultant in Jakarta" />
 	<meta
 		name="twitter:description"
 		content="AI and automation consultant in Jakarta. Senior Software Engineer at FutureLab and founder of KilatBot (kilat.host), AI agents for small business owners."
 	/>
-	<meta name="twitter:image" content="https://azmi.web.id/assets/profile.webp" />
 </svelte:head>
+
+<ShareImage />
 
 <HeroSection metrics={data.proofMetrics} />
 <section class="px-6 pb-16" aria-labelledby="company-proof-heading">
@@ -129,19 +130,21 @@
 				<p class="leading-7 text-muted-foreground">
 					I build
 					<a
-						href="https://kilatbot.com"
-						target="_blank"
-						rel="noreferrer"
-						class="link-sweep text-foreground">KilatBot</a
-					>, also known as
-					<a
 						href="https://kilat.host"
 						target="_blank"
 						rel="noreferrer"
-						class="link-sweep text-foreground">KilatHost</a
-					>: AI agents for small business owners. The company is an Indonesian PT Perseorangan based
-					in Bogor. Agents start from a template, chat on the web or Telegram, and ask before risky
-					steps.
+						class="link-sweep text-foreground">KilatBot</a
+					>
+					(also at
+					<a
+						href="https://kilatbot.com"
+						target="_blank"
+						rel="noreferrer"
+						class="link-sweep text-foreground">kilatbot.com</a
+					>): AI agents a business shapes to its own work. Agents start from a template, chat on the
+					web or Telegram, remember the work, run on a schedule, use their own browser and computer,
+					and ask before risky steps.
+					<a href="/projects/kilatbot" class="link-sweep text-foreground">Read the case study</a>.
 				</p>
 			</div>
 		</div>
@@ -178,7 +181,7 @@
 					>
 					and founder of
 					<a
-						href="https://kilatbot.com"
+						href="https://kilat.host"
 						target="_blank"
 						rel="noreferrer"
 						class="link-sweep text-foreground">KilatBot</a
