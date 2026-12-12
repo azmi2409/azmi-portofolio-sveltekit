@@ -4,7 +4,8 @@
 </script>
 
 <script lang="ts">
-	import { Monitor, Moon, Sun } from '@lucide/svelte';
+	// Icons are inline SVG (Lucide's monitor, sun, moon paths). The Lucide components cost about
+	// 40 ms of hydration on a throttled phone for six static icons.
 	import { onMount } from 'svelte';
 
 	function isThemePreference(value: string | null): value is ThemePreference {
@@ -66,7 +67,9 @@
 		title="System theme"
 		onclick={() => setPreference('system')}
 	>
-		<Monitor class="h-3.5 w-3.5" aria-hidden="true" />
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+			<rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8M12 17v4" />
+		</svg>
 	</button>
 	<button
 		type="button"
@@ -76,7 +79,11 @@
 		title="Light theme"
 		onclick={() => setPreference('light')}
 	>
-		<Sun class="h-3.5 w-3.5" aria-hidden="true" />
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+			<circle cx="12" cy="12" r="4" /><path
+				d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+			/>
+		</svg>
 	</button>
 	<button
 		type="button"
@@ -86,11 +93,24 @@
 		title="Dark theme"
 		onclick={() => setPreference('dark')}
 	>
-		<Moon class="h-3.5 w-3.5" aria-hidden="true" />
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+			<path
+				d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+			/>
+		</svg>
 	</button>
 </div>
 
 <style>
+	.icon {
+		width: 0.875rem;
+		height: 0.875rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
 	.theme-toggle {
 		display: inline-flex;
 		align-items: center;
