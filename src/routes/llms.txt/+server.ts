@@ -37,6 +37,13 @@ He also works as a freelance full-stack developer through Toptal and Turing, and
 - Brand accounts: https://x.com/kilatbot, https://www.linkedin.com/company/kilatbot, https://www.instagram.com/kilatbot/
 - Support: support@kilat.host
 
+## AIClipper.video
+
+- Product: https://aiclipper.video
+- Case study: ${base}/projects/ai-clipper-video
+- Turns long recordings a creator owns into ranked, captioned clips for TikTok, YouTube Shorts, Instagram Reels, LinkedIn and X, from the web app or any MCP agent (Claude, Cursor, Codex)
+- Role: Full Stack Engineer (creator workspace, processing pipeline, remote MCP server)
+
 ## Skills
 
 - Full-stack development: Ruby on Rails, SvelteKit, TypeScript, React, PostgreSQL

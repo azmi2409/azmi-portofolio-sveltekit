@@ -128,6 +128,11 @@
 			browser and computer of their own, and approval over anything risky. The
 			<a class="inline" href="/projects/kilatbot">KilatBot case study</a> has the full picture.
 		</p>
+		<p>
+			I also build <OrgLink org="aiclipper" />, which turns a long recording into ranked, captioned
+			short clips, from the web app or from an AI agent over MCP. See the
+			<a class="inline" href="/projects/ai-clipper-video">AIClipper case study</a>.
+		</p>
 	</div>
 </section>
 

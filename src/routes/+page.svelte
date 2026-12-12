@@ -10,9 +10,23 @@
 		{ name: 'Forge', url: '/projects/forge-suite' },
 		{ name: 'Kilat Artifact', url: '/projects/kilat-artifact' },
 		{ name: 'pocketbase-ruby', url: '/projects/pocketbase-ruby' },
-		{ name: 'rails-ai-gateway', url: '/projects/rails-ai-gateway' },
-		{ name: 'rails-mailer-sandbox', url: '/projects/rails-mailer-sandbox' },
 		{ name: 'QRIS gems', url: '/projects/indonesian-qris-gems' }
+	];
+
+	// Condensed from "How I work" on /about.
+	const steps = [
+		{
+			title: 'Follow one task',
+			text: 'See how the work gets done today and where time or money is lost. Sometimes AI helps; sometimes connecting tools or simplifying the process is the better answer.'
+		},
+		{
+			title: 'Agree what to measure',
+			text: 'Time per task, cost per order, missed follow-ups or response time, agreed before anything is built.'
+		},
+		{
+			title: 'Test, then expand',
+			text: 'Ship a focused improvement with the people who will use it, then roll it out. One partner from first call to rollout.'
+		}
 	];
 </script>
 
@@ -55,7 +69,7 @@
 <section id="work" aria-labelledby="work-heading">
 	<div class="sectionhead mono">
 		<h2 id="work-heading" class="mono">Selected work</h2>
-		<span>AI / Infrastructure</span>
+		<span>Products I build and run</span>
 	</div>
 
 	<article class="feature">
@@ -77,14 +91,12 @@
 		</div>
 		<figure class="chat">
 			<figcaption class="panelhead">
-				<strong>
-					<svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
-						<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
-							d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
-						/>
-					</svg>KilatBot
-				</strong>
-				<span class="mono">Owner chat</span>
+				<svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
+					<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
+						d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
+					/>
+				</svg>
+				<span class="mono">Owner chat on kilat.host</span>
 			</figcaption>
 			<img
 				class="chat-light"
@@ -143,26 +155,20 @@
 
 	<article class="future">
 		<div>
-			<span class="mono">FutureLab / AWS</span>
-			<h3>Cloud costs</h3>
+			<span class="mono">FutureLab · Senior Software Engineer since 2023</span>
+			<h3>Cloud and AI at FutureLab</h3>
 			<a class="textbtn" href="/about#today">More on FutureLab</a>
 		</div>
-		<div>
-			<p class="figure">−50%</p>
-			<span class="mono">Cloud costs after AWS optimization</span>
-		</div>
-	</article>
-
-	<article class="future">
-		<div>
-			<span class="mono">FutureLab / AI transcription</span>
-			<h3>B2B conversions</h3>
-			<a class="textbtn" href="/about#today">More on FutureLab</a>
-		</div>
-		<div>
-			<p class="figure">+30%</p>
-			<span class="mono">After AI session summaries shipped</span>
-		</div>
+		<dl class="figures">
+			<div>
+				<dt class="mono">Cloud costs after AWS optimization</dt>
+				<dd class="figure">−50%</dd>
+			</div>
+			<div>
+				<dt class="mono">B2B conversions after AI session summaries</dt>
+				<dd class="figure">+30%</dd>
+			</div>
+		</dl>
 	</article>
 
 	<a class="archive-cta" href="/projects">
@@ -170,33 +176,44 @@
 	</a>
 </section>
 
+<section id="approach" class="approach" aria-labelledby="approach-heading">
+	<div class="sectionhead mono">
+		<h2 id="approach-heading" class="mono">How I work with teams</h2>
+		<span>6+ years remote · Malaysia, Singapore and beyond</span>
+	</div>
+	<ol>
+		{#each steps as step, index (step.title)}
+			<li>
+				<span class="mono">0{index + 1}</span>
+				<h3>{step.title}</h3>
+				<p>{step.text}</p>
+			</li>
+		{/each}
+	</ol>
+</section>
+
 <section id="about" class="about" aria-labelledby="about-heading">
 	<h2 id="about-heading">About Azmi</h2>
 	<p>
-		I’m a software engineer based in Bogor. At <OrgLink org="futurelab" />, I work on cloud
-		infrastructure and mentoring workflows. With <OrgLink org="kilatbot" />, I’m exploring what a
-		small team can hand over to an AI agent. I also take freelance work through
-		<OrgLink org="toptal" /> and <OrgLink org="turing" />, and earlier built the main app interface
-		at <OrgLink org="automa8e" />.
+		A full-stack engineer in Bogor, working mostly in Rails, TypeScript and Go. Alongside FutureLab
+		and KilatBot, I take freelance work through <OrgLink org="toptal" /> and
+		<OrgLink org="turing" />, and earlier built the main app interface at
+		<OrgLink org="automa8e" />.
 	</p>
 	<p class="oss">
-		In my spare time I build open-source tools:
+		Open source:
 		{#each ossLibraries as lib, index (lib.url)}<a href={lib.url} class="inline">
 				{lib.name}
-			</a>{index < ossLibraries.length - 1 ? ', ' : '.'}
-		{/each}
-	</p>
-	<p class="oss upstream">
-		Upstream fixes to
-		{#each upstream as project, index (project.href)}<a
+			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. Fixes upstream to
+		{#each upstream.slice(0, 4) as project, index (project.href)}<a
 				href={project.href}
 				target="_blank"
 				rel="noreferrer"
 				class="inline"
 			>
 				{project.name}
-			</a>{index < upstream.length - 1 ? ' · ' : ''}{/each}.
-		<a class="inline" href="/about#open-source">More</a>
+			</a>{index < 3 ? ', ' : ''}{/each}
+		and <a class="inline" href="/about#open-source">{upstream.length - 4} more</a>.
 	</p>
 	<a class="textbtn" href="/about">More about Azmi</a>
 </section>
@@ -342,11 +359,6 @@
 		padding: 0.9rem 1.25rem;
 		border-bottom: 1px solid #cccec3;
 	}
-	.panelhead strong {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
 	.bolt {
 		width: 1.5rem;
 		height: 1.5rem;
@@ -393,9 +405,51 @@
 	.future .textbtn {
 		margin-top: 0.6rem;
 	}
+	.figures {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+		margin: 0;
+	}
+	.figures div {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 0.4rem;
+	}
+	.figures dd {
+		margin: 0;
+	}
 	.figure {
-		font: italic 400 clamp(4rem, 9vw, 9rem) / 1 var(--font-serif);
+		font: italic 400 clamp(3.4rem, 6.5vw, 7rem) / 1 var(--font-serif);
 		letter-spacing: -0.07em;
+	}
+
+	.approach {
+		padding-top: 4.25rem;
+	}
+	.approach ol {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(1.25rem, 3vw, 3rem);
+		margin: 0;
+		padding: 1.6rem 0 0;
+		list-style: none;
+	}
+	.approach li {
+		padding-top: 1rem;
+		border-top: 2px solid var(--ink);
+	}
+	.approach li .mono {
+		color: var(--blue);
+	}
+	.approach h3 {
+		margin: 0.6rem 0 0.5rem;
+		font: 400 clamp(1.6rem, 2.4vw, 2.2rem) / 1.1 var(--font-serif);
+		letter-spacing: -0.04em;
+	}
+	.approach p {
+		color: var(--ink-soft);
+		line-height: 1.5;
 	}
 
 	.archive-cta {
@@ -468,6 +522,14 @@
 		}
 		.feature.clipper {
 			grid-template-columns: 1fr;
+		}
+		.future,
+		.figures,
+		.approach ol {
+			grid-template-columns: 1fr;
+		}
+		.approach {
+			padding-top: 2.6rem;
 		}
 		.future {
 			gap: 1.1rem;

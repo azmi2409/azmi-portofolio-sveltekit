@@ -12,14 +12,8 @@
 			<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
 				d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
 			/>
-		</svg>{:else if item.mark}<img
-			src={item.mark}
-			alt=""
-			width="64"
-			height="64"
-			loading="lazy"
-			decoding="async"
-		/>{/if}{label ?? item.name}
+		</svg>{:else if item.mark}<img src={item.mark} alt="" width="64" height="64" />{/if}{label ??
+		item.name}
 </a>
 
 <style>
@@ -46,6 +40,11 @@
 	}
 	.org svg {
 		fill: var(--blue);
+	}
+	/* Dark logos (Turing, Automa8e) vanish on the dark page; give image marks a light chip. */
+	:global(.dark) .org img {
+		padding: 0.06em;
+		background: #f4f4ee;
 	}
 	.org:hover img,
 	.org:hover svg {
