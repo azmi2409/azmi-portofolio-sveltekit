@@ -3,15 +3,23 @@
 	import Navigation from '#lib/components/Navigation.svelte';
 	import GtmScript from '#lib/components/GtmScript.svelte';
 	import Footer from '#lib/components/sections/Footer.svelte';
+	import EasterEggs from '#lib/components/EasterEggs.svelte';
 	import { personalEmail, sameAsUrls, workEmail } from '#lib/config/socialLinks.ts';
 	import { vercelObservability } from '#lib/vercel.svelte.ts';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { magnetic } from '#lib/magnetic.ts';
+	import { reveal } from '#lib/reveal.ts';
 	import { KILAT_ORG_ID, PERSON_ID, SITE, WEBSITE_ID, personRef } from '#lib/seo.ts';
 	vercelObservability();
 	let { children } = $props();
-	onMount(magnetic);
+	// Each page's [data-reveal] nodes are new after navigation, so observe them again.
+	let main: HTMLElement;
+	let stopReveal = () => {};
+	afterNavigate(() => {
+		stopReveal();
+		stopReveal = reveal(main);
+	});
+	onMount(() => () => stopReveal());
 	// A navigation parked inside a view transition can otherwise render after a
 	// newer one (e.g. a quick Back), so later navigations wait for its DOM update.
 	let pendingUpdate: Promise<unknown> | null = null;
@@ -56,7 +64,9 @@
 			{
 				'@type': 'Organization',
 				name: 'FutureLab',
-				url: 'https://futurelab.my'
+				url: 'https://futurelab.my',
+				description:
+					'Corporate mentoring and coaching platform for HR and L&D teams, based in Kuala Lumpur, Malaysia.'
 			},
 			{ '@id': KILAT_ORG_ID }
 		],
@@ -85,7 +95,10 @@
 			'SvelteKit',
 			'TypeScript',
 			'AI consulting',
-			'Software delivery'
+			'Software delivery',
+			'Model Context Protocol (MCP)',
+			'Open-source software',
+			'Go'
 		],
 		knowsLanguage: ['en', 'id']
 	};
@@ -137,9 +150,10 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href="/favicon.webp" type="image/webp" />
-	<link rel="shortcut icon" href="/favicon.webp" />
-	<meta name="theme-color" content="#09090b" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="icon" href="/favicon.ico" sizes="48x48" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta name="theme-color" content="#f7f7f1" />
 	<meta name="author" content="Azmi Muwahid" />
 	<meta property="og:site_name" content="Azmi Muwahid" />
 	<meta property="og:locale" content="en_US" />
@@ -153,5 +167,6 @@
 <GtmScript />
 <a href="#main-content" class="skip-link">Skip to content</a>
 <Navigation />
-<main id="main-content" tabindex="-1" class="overflow-x-clip">{@render children?.()}</main>
+<main bind:this={main} id="main-content" tabindex="-1" class="wrap">{@render children?.()}</main>
 <Footer />
+<EasterEggs />

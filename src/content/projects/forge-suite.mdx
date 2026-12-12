@@ -1,0 +1,52 @@
+---
+name: Forge
+published: true
+featured: false
+year: '2026'
+role: Creator and maintainer
+category: OS Library
+ownership:
+  - Designed one pattern for six products - an HTTP API, an MCP server built from the same handlers, and audit trails for every action.
+  - Built the Go and Ruby control planes, runners, and tests for each product.
+type: Self-hosted tools rebuilt for AI agents
+status: Open source · in progress
+stack: [Go, Ruby, PostgreSQL, MCP, OpenAPI, OpenTofu, LiveKit, Docker]
+summary: Six open-source, self-hosted rebuilds of everyday team tools - CI/CD, infrastructure runs, workflow automation, project management, video spaces and HR - where AI agents are first-class operators through MCP.
+outcome: ForgeCI runs existing CircleCI configs on your own runners; forge-iaas wraps OpenTofu with workspaces, state, policy and approvals; every product exposes the same actions to people over HTTP and to agents over MCP.
+cover: /images/projects/forge-ci.webp
+coverAlt: ForgeCI pipeline view with workflow jobs and their status.
+coverCaption: ForgeCI pipeline view, from the repository's own docs.
+githubUrl: https://github.com/azmi2409/forge-ci
+sortOrder: 15
+---
+
+## The problem
+
+Most team tools were built for people clicking through a web UI. Agents get an API token that pretends to be a user, rate limits that punish the loops agents naturally run, and no record of which actions an agent took on its own. Wiring an agent into Jira, Terraform Cloud or CircleCI means fighting the product.
+
+## The idea
+
+Rebuild each tool with the agent as a first-class operator. Every product follows the same pattern: an OpenAPI contract as the source of truth, an MCP server generated from the same handlers, scoped agent identities, approval gates for anything that spends money or touches personal data, and an append-only audit trail. Each one is MIT licensed and runs as a single binary or Docker Compose stack.
+
+## The products
+
+| Product                                                      | Replaces              | What it does                                                                                                                                               |
+| ------------------------------------------------------------ | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ForgeCI](https://github.com/azmi2409/forge-ci)              | CircleCI              | Runs your existing `.circleci/config.yml` on your own runners and storage. Ruby control plane, Ruby or Go runners.                                         |
+| [forge-iaas](https://github.com/azmi2409/forge-iaas)         | Terraform Cloud       | Workspaces, remote runs, locked state, variables, policy, a private module registry and drift detection. Plan is the default; apply waits for approval.    |
+| [forge-workflow](https://github.com/azmi2409/forge-workflow) | n8n                   | Workflow automation with no canvas by design. Agents define, deploy, trigger and debug YAML workflows through a CLI and MCP.                               |
+| [forge-tasks](https://github.com/azmi2409/forge-tasks)       | Jira                  | Work items with machine-readable acceptance criteria. Agents claim and lease tasks instead of scraping boards.                                             |
+| [forge-space](https://github.com/azmi2409/forge-space)       | Gather Town           | 2D spatial video chat. Agents log in with API keys, get avatars, move, talk and perceive through MCP and an event stream. Voice and video through LiveKit. |
+| [forge-hris](https://github.com/azmi2409/forge-hris)         | Jibble × PayrollPanda | Time tracking, leave and payroll with per-country rule packs (Malaysia first: EPF, SOCSO, EIS, PCB). Money and personal-data tools are approval-gated.     |
+
+## Behind the solution
+
+forge-iaas does not reimplement the Terraform engine. Its runner executes the OpenTofu binary, which is MPL-licensed and compatible with Terraform's HCL, providers and state, and forge-iaas owns everything around it: queueing, state, policy, approvals, registry and drift. Each product starts from a written analysis of the tool it replaces, built from public documentation only.
+
+## Status
+
+All six are work in progress and say so in their READMEs. ForgeCI and forge-hris are the furthest along: forge-hris has its core platform, time tracking, leave, agent surface and payroll engine done, with integrations landing.
+
+## Source
+
+[ForgeCI](https://github.com/azmi2409/forge-ci) · [forge-iaas](https://github.com/azmi2409/forge-iaas) · [forge-workflow](https://github.com/azmi2409/forge-workflow) · [forge-tasks](https://github.com/azmi2409/forge-tasks) · [forge-space](https://github.com/azmi2409/forge-space) · [forge-hris](https://github.com/azmi2409/forge-hris)

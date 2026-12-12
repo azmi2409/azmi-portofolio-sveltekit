@@ -1,0 +1,40 @@
+---
+name: Indonesian QRIS Gems
+published: true
+featured: false
+year: '2026'
+role: Open-Source Developer
+category: OS Library
+ownership:
+  - Built unofficial Ruby clients for GoPay/GoBiz and ShopeePay merchant QRIS.
+type: Dynamic QRIS and payment checks for Rails
+status: Open source · on RubyGems
+stack: [Ruby, Rails, QRIS, EMVCo, GoBiz, ShopeePay]
+summary: Two unofficial Ruby gems that turn a merchant's static QRIS into dynamic QRIS with an exact amount, sign in to GoBiz or ShopeePay with OTP, and check settled payments.
+outcome: rails-gopay-unofficial and rails-shopee-qris have 6,900+ RubyGems downloads combined, with no runtime dependencies beyond the standard library.
+githubUrl: https://github.com/azmi2409/rails-gopay-unofficial
+sortOrder: 17
+---
+
+## The problem
+
+Small Indonesian merchants already have a static QRIS from GoPay or ShopeePay. Turning it into a payment gateway usually means a payment aggregator, a contract, and fees on every transaction.
+
+## The solution
+
+Both gems rewrite a static QRIS string into a dynamic one carrying an exact amount, recalculating the EMVCo checksum, so each order gets its own code. The GoPay gem automates merchant sign-in with OTP and polls settled transactions, so a Rails app can confirm a payment by matching its amount and time window. The ShopeePay gem works from a merchant session token, with an experimental OTP flow.
+
+- [rails-gopay-unofficial](https://github.com/azmi2409/rails-gopay-unofficial) for GoPay / GoBiz merchants
+- [rails-shopee-qris](https://github.com/azmi2409/rails-shopee-qris) for ShopeePay Partner merchants
+
+## Boundaries
+
+Both are unofficial and talk to merchant web APIs that can change without notice. They are meant for use with the merchant's own authorization. Amount-only matching cannot tell apart two open invoices for the same amount, so each open order needs a distinct amount.
+
+## Related
+
+The [GoPay Merchant QRIS Gateway](/projects/gopay-merchant-qris-gateway) wraps the same idea as a REST API.
+
+## Source
+
+[rails-gopay-unofficial](https://github.com/azmi2409/rails-gopay-unofficial) · [rails-shopee-qris](https://github.com/azmi2409/rails-shopee-qris)

@@ -34,7 +34,7 @@ export const faqItems: FaqItem[] = [
 			},
 			{ text: 'KilatBot case study', href: '/projects/kilatbot' },
 			{
-				text: ' covers how it works. He is a Senior Software Engineer at FutureLab, where he owns cloud infrastructure and deployment pipelines, maintains the Rails platform, and builds AI agents for mentoring-session transcription, summaries, and reporting.'
+				text: ' covers how it works. He is a Senior Software Engineer at FutureLab, a corporate mentoring and coaching platform for HR and L&D teams in Kuala Lumpur, where he owns cloud infrastructure and deployment pipelines, maintains the Rails platform, and builds AI agents for mentoring-session transcription, summaries, and reporting.'
 			}
 		]
 	},

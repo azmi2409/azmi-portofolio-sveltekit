@@ -1,0 +1,40 @@
+---
+name: PocketBase Ruby SDK
+published: true
+featured: false
+year: '2026'
+role: Open-Source Developer
+category: OS Library
+ownership:
+  - Ported the official PocketBase JavaScript SDK to idiomatic Ruby with zero runtime dependencies.
+type: Ruby client for PocketBase
+status: Open source · on RubyGems
+stack: [Ruby, PocketBase, Server-Sent Events, OAuth2]
+summary: A Ruby port of the official PocketBase JavaScript SDK - auth, records, realtime, files and batch requests - with no runtime dependencies.
+outcome: Published to RubyGems as `pocketbase`, with 1,200+ downloads.
+githubUrl: https://github.com/azmi2409/pocketbase-ruby
+sortOrder: 16
+---
+
+## The problem
+
+PocketBase is a single-binary backend with auth, a database, files and realtime, but its official SDKs are JavaScript and Dart. Ruby apps had to call its REST API by hand.
+
+## The solution
+
+A full port of the JavaScript SDK's client API in idiomatic Ruby. It covers collections and records, password, OTP and OAuth2 auth, realtime subscriptions over Server-Sent Events, file URLs, batch requests, and a filter builder that escapes values safely.
+
+```ruby
+pb = PocketBase.new("http://127.0.0.1:8090")
+pb.collection("users").auth_with_password("test@example.com", "1234567890")
+list = pb.collection("posts").get_list(1, 30, filter: pb.filter("title ~ {:t}", t: "Hello"))
+unsub = pb.realtime.subscribe("posts/*") { |e| p e["action"] }
+```
+
+## Behind the solution
+
+Zero runtime dependencies: HTTP, JSON and Server-Sent Events use the Ruby standard library, so the gem drops into any app without version conflicts. It needs Ruby 2.7 or later. API design credit goes to the PocketBase team; the port keeps their method names so their docs apply.
+
+## Source
+
+[Explore repository](https://github.com/azmi2409/pocketbase-ruby) · [RubyGems](https://rubygems.org/gems/pocketbase)

@@ -5,53 +5,60 @@ featured: true
 year: '2026'
 role: Full Stack Engineer
 ownership:
-  - Built the workflow from YouTube source to downloadable clips and captions.
-  - Connected Gemini transcription and clip scoring to background rendering.
-  - Added visual face tracking, podcast layouts, and channel imports.
-type: Repurpose video with less manual editing
+  - Built the creator workspace, from upload to ranked, captioned, downloadable clips.
+  - Built the processing pipeline that transcribes, scores, reframes, captions, and renders each moment.
+  - Built the remote MCP server and agent skill so Claude, Cursor, Codex, and VS Code can clip on a user's behalf.
+type: Turn long videos into captioned short clips
 category: Web App
-status: MVP
-stack: [Ruby on Rails 8.1, Gemini, Solid Queue, FFmpeg, Tailwind CSS, Active Storage]
-summary: Turn long YouTube videos into captioned clips with AI-assisted moment selection, visual templates, and face-aware framing. Visit https://aiclipper.video/.
-outcome: A complete preparation and rendering workflow produces downloadable MP4 clips and SRT captions, with repeatable channel imports.
+status: Live
+stack: [Ruby on Rails, Gemini, Solid Queue, FFmpeg, MCP, Tailwind CSS]
+summary: AIClipper.video turns long recordings a creator owns into ranked, captioned clips for TikTok, YouTube Shorts, Instagram Reels, LinkedIn, and X, from the web app or any MCP agent.
+outcome: One upload becomes scored clips in up to seven layouts, with captions, hook covers, and social copy, and an agent can run the whole job from one sentence.
 cover: /images/projects/aiclipper.webp
-coverAlt: Screenshot of AIClipper's live homepage showing its video clipping hero and navigation.
-coverCaption: Live homepage screenshot captured directly from https://aiclipper.video/.
+coverAlt: AIClipper.video homepage with the headline "AI Video Clipper – Turn Long Videos into Short Clips" beside a vertical sample clip.
+coverCaption: Captured from aiclipper.video in December 2026.
 liveUrl: https://aiclipper.video
-sortOrder: 5
+sortOrder: 1
 ---
+
+## The problem
+
+Podcasts, webinars, interviews, and tutorials hold good short moments, but finding them means scrubbing through hours of footage, then cropping, captioning, and writing a post for every platform. Most creators skip it, and the recording reaches one audience instead of five.
 
 ## The solution
 
-Creators submit a video or connect a channel, choose a template and editorial goal, then let background workers transcribe, score, caption, and render candidate moments.
+[AIClipper.video](https://aiclipper.video) reads the whole transcript, ranks every moment, and renders the strongest ones while the creator gets back to work. A creator uploads an original recording, picks a goal (virality, education, or storytelling), a clip length, and the formats they need, and gets back clips that are ready to post.
 
-## What changed
+Each clip is scored on four editorial signals: the hook in its first three seconds, how well it stands on its own, the payoff, and how shareable it is. The scores are editorial estimates, not predicted views, and the product says so.
 
-The current Rails MVP connects video download, Gemini-assisted transcription, bounded clip selection, FFmpeg rendering, and downloadable MP4/SRT output. Seven visual formats include Face Track and Speaker Split. Editorial scores describe content potential, not predicted views.
+## What a creator gets
+
+- **Seven layouts across four aspect ratios.** 9:16 Punch keeps the speaker centred in a full-bleed crop, 9:16 Studio fits several people with an ambient blur, plus 4:5, 1:1, and 16:9 for feeds, LinkedIn, X, and YouTube. Another format can be added later from the same source and transcript.
+- **Captions that can be fixed.** Correct the transcript and original-audio clips re-render for free, with burned captions or a selectable subtitle track.
+- **Hook covers and social copy.** A cover made from a real frame of the clip with its headline, and a description ready to paste.
+- **Publishing.** Clips can be published or scheduled to YouTube Shorts, TikTok, and Instagram Reels from a connected account.
+- **Everything downloadable.** Source video, transcript, clips, subtitles, and covers. The original source is kept 14 days after processing, then deleted.
+
+## Clip from any agent
+
+AIClipper.video is a remote MCP server at `https://aiclipper.video/mcp`. Claude, ChatGPT, Cursor, Codex, VS Code, and other clients connect with OAuth or a personal token the user can revoke. An agent can price a job, upload a file, create the project, poll progress, recut a clip, and publish it, using the same workspace and credits as the web app. A plain `SKILL.md` teaches agents the workflow, so "clip this video for Shorts" is enough.
+
+## Pricing that fits occasional use
+
+There is no subscription. A free workspace includes demo projects, and confirming an email adds 61 trial credits for watermarked clips from the creator's own video. One-time packs cost $9 for 300 credits, $25 for 1,000, or $60 for 3,000, and credits never expire.
 
 ## Behind the solution
 
-Rails 8.1 handles accounts and the creator workspace. Solid Queue runs the processing pipeline; Active Storage holds source media and finished clips. Gemini calls are isolated behind a dedicated client. FFmpeg and yt-dlp handle media processing.
+Rails handles accounts, the workspace, and the MCP server. Solid Queue runs the slow work outside HTTP requests: transcription, moment selection, rendering, translation, and dubbing. Gemini handles transcription and candidate selection behind one client.
 
 ### Technical decisions
 
-- Validate timestamps and model candidates before rendering.
-- Bound source duration and size, scope media to its owner, and limit concurrent jobs.
-- Run face detection locally on reduced-size frames; use FFmpeg to crop the full-resolution video.
-- Deduplicate channel imports by YouTube ID.
-- Keep a real FFmpeg demo flow available without an AI provider.
-
-### Key features
-
-- Goal-weighted clip scoring and seven rendering formats.
-- Burned captions, branding, MP4 downloads, and SRT exports.
-- Face tracking and two-face podcast layouts with one-person fallback.
-- Hourly channel polling with duplicate protection.
+- Validate model timestamps and candidate boundaries before anything reaches FFmpeg.
+- Price a job before it starts and check the balance up front, so a project never fails halfway for lack of credits.
+- Keep existing clips live until replacement renders succeed, so a recut or reselection never leaves a gap.
+- Accept original uploads by default. Public links are allowed only for single recorded videos the user confirms they own or may repurpose.
+- Scope every agent tool to the account that authorised it, and keep account deletion in the web app.
 
 ## Lessons learned
 
-Validate model output before it reaches media tools, and keep each processing stage observable and recoverable. Visual face tracking is not audio speaker identification; full-frame layouts remain useful for difficult footage.
-
-## AI system implementation
-
-Gemini handles transcription and candidate clip selection through a dedicated client. Solid Queue coordinates slow processing outside HTTP requests. Model timestamps and candidate boundaries are validated before FFmpeg renders MP4 clips and SRT captions. Local face detection guides crops; it does not identify speakers from audio. Editorial scores express content potential, not predicted views.
+Validate model output before it reaches media tools, and keep each processing stage observable and recoverable. Treat an AI agent as a first-class user: clear tool descriptions, honest failure reasons with next steps, and prices before work starts make agents far more reliable than a bigger model does.

@@ -38,6 +38,4 @@
 
 <ShareImage />
 
-<div class="pt-16">
-	<FaqSection standalone />
-</div>
+<FaqSection />

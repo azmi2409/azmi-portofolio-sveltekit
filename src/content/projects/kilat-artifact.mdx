@@ -1,0 +1,52 @@
+---
+name: Kilat Artifact
+published: true
+featured: false
+year: '2026'
+role: Founder, KilatBot
+category: Web App
+ownership:
+  - Built the Rails app - versioned Markdown, HTML, rich-text and file artifacts with private and public links.
+  - Built the MCP server with OAuth and revocable personal tokens, scoped read, write and publish.
+type: A shared scratchpad for you and your AI agents
+status: Open source · early release
+stack: [Ruby 3.3, Rails 8.1, PostgreSQL, Hotwire, MCP, OAuth, Docker Compose]
+summary: An open-source, self-hostable workspace where people and AI agents create, version and publish Markdown, HTML pages and files, with one link that always shows the latest version.
+outcome: Claude.ai, Claude Code, MCP Inspector and MCPorter connect over OAuth; CI runs the test suite and a Docker Compose check covering sign-up, publish, PDF, file round trip, restart, backup and restore.
+cover: /images/projects/kilat-artifact.webp
+coverAlt: Kilat Artifact workspace listing Markdown, HTML, sheet and file artifacts.
+coverCaption: Kilat Artifact workspace with fictional sample data, from the repository's screenshots.
+githubUrl: https://github.com/KilatBot/artifact
+sortOrder: 5
+---
+
+## The problem
+
+Agents produce reports, pages and documents, but the output ends up stuck in one chat app. Claude Artifacts, ChatGPT Canvas and similar features keep the work inside the vendor's product, without version history, a stable link, or a way for a second agent to pick it up.
+
+## The solution
+
+Kilat Artifact is a place agents write to on purpose. People create and edit in the browser; agents use MCP tools. Every save creates an immutable version, a public link always shows the latest one, and stale writes fail instead of overwriting newer work.
+
+## What it handles
+
+| Capability         | Behavior                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| Markdown           | GitHub-flavoured, stored as written and rendered on view; raw HTML is dropped                   |
+| HTML               | Full pages or fragments; scripts run in a sandbox with no access to the app                     |
+| Doc, Sheet, Slides | Structured JSON sources rendered locally in Ruby                                                |
+| Files              | Upload and version original files up to 20 MiB                                                  |
+| Sharing            | Private until made public; deleting ends public access at once, with 7 days to restore          |
+| Design kits        | Workspace font and color tokens shared with agents; each version keeps the kit it was made with |
+
+## Connect an agent
+
+Any Streamable HTTP MCP client points at `/mcp` and authorizes with OAuth, or with a revocable personal token. Scopes are independent: `read`, `write`, and an opt-in `publish`, so an agent can draft without being able to put anything on the public web.
+
+## Behind the solution
+
+Rails 8.1 and PostgreSQL with Hotwire, with no Node build step or Redis. It self-hosts on any Linux host with Docker Compose. There is no built-in AI chat: your AI client supplies the model and pays for it. The same application is intended to power Kilat Cloud.
+
+## Source
+
+[Explore repository](https://github.com/KilatBot/artifact) (Apache-2.0).

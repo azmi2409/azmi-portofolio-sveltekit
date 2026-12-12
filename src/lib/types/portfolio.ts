@@ -20,9 +20,3 @@ export interface Project {
 	githubUrl?: string;
 	sortOrder: number;
 }
-
-export interface SiteMetric {
-	value: string;
-	label: string;
-	detail: string;
-}
