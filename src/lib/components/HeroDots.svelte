@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fx } from '#lib/fx.svelte.ts';
+	import { inTurn, whenEngaged } from '#lib/engaged.ts';
 
 	// Flat field of pixel dots behind the hero (three.js). Dots breathe in a slow diagonal wave and
 	// part around a fine pointer like a magnet, then settle back. Colour follows the host's `color`.
@@ -43,17 +44,19 @@
 
 	onMount(() => {
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const probe = document.createElement('canvas');
-		if (!(probe.getContext('webgl2') ?? probe.getContext('webgl'))) return;
 
 		let disposed = false;
 		let cleanup = () => {};
-		const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 150));
-		idle(() => void import('three').then((THREE) => !disposed && start(THREE)));
+		// The CSS dot pattern shows until the visitor interacts; see engaged.ts.
+		void whenEngaged()
+			.then(() => import('three'))
+			.then((THREE) => inTurn(() => !disposed && start(THREE)));
 
 		function start(THREE: typeof import('three')) {
+			const probe = document.createElement('canvas');
+			if (!(probe.getContext('webgl2') ?? probe.getContext('webgl'))) return;
 			const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
-			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 			renderer.domElement.setAttribute('aria-hidden', 'true');
 			host.append(renderer.domElement);
 
@@ -202,12 +205,23 @@
 <div bind:this={host} class="hero-dots {className}" class:ready aria-hidden="true"></div>
 
 <style>
+	/* CSS dot grid shown from the first paint until three.js takes over (and the only layer
+	   without WebGL). It costs no script. */
 	.hero-dots {
 		position: absolute;
 		inset: 0;
 		z-index: -1;
 		overflow: hidden;
 		pointer-events: none;
+		background: radial-gradient(
+				circle,
+				color-mix(in srgb, currentColor 18%, transparent) 1px,
+				transparent 1.5px
+			)
+			0 0 / 14px 14px;
+	}
+	.hero-dots.ready {
+		background: none;
 	}
 	.hero-dots :global(canvas) {
 		display: block;

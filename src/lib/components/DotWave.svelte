@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fx } from '#lib/fx.svelte.ts';
+	import { inTurn, whenEngaged } from '#lib/engaged.ts';
 
 	// Monochrome pixel-dot terrain (three.js). A grid of square dots seen in perspective, lifted by
 	// slow travelling waves and a ripple under a fine pointer. It renders at a fraction of the CSS
@@ -72,23 +73,25 @@
 
 	onMount(() => {
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const probe = document.createElement('canvas');
-		if (!(probe.getContext('webgl2') ?? probe.getContext('webgl'))) return;
 
 		let disposed = false;
 		let cleanup = () => {};
+		// Load once the field is near the viewport and the visitor has interacted; see engaged.ts.
 		const near = new IntersectionObserver(
 			([entry]) => {
 				if (!entry.isIntersecting) return;
 				near.disconnect();
-				const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 150));
-				idle(() => void import('three').then((THREE) => !disposed && start(THREE)));
+				void whenEngaged()
+					.then(() => import('three'))
+					.then((THREE) => inTurn(() => !disposed && start(THREE)));
 			},
 			{ rootMargin: '40% 0px' }
 		);
 		near.observe(host);
 
 		function start(THREE: typeof import('three')) {
+			const probe = document.createElement('canvas');
+			if (!(probe.getContext('webgl2') ?? probe.getContext('webgl'))) return;
 			const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
 			renderer.setPixelRatio(1 / pixel);
 			renderer.domElement.setAttribute('aria-hidden', 'true');
