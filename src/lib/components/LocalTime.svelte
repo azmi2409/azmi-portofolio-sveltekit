@@ -3,19 +3,16 @@
 	import { fx } from '#lib/fx.svelte.ts';
 
 	let { class: className = '' }: { class?: string } = $props();
-	const format = new Intl.DateTimeFormat('en-GB', {
-		hour: '2-digit',
-		minute: '2-digit',
-		hour12: false,
-		timeZone: 'Asia/Jakarta'
-	});
 	// Client-side only: pages are cached, so a server-rendered time would be stale.
 	let time = $state('');
 
 	onMount(() => {
+		// WIB is a fixed UTC+7 with no daylight saving, so plain arithmetic is exact. Building an
+		// Intl.DateTimeFormat with a time zone cost about 180 ms of main thread on a throttled phone.
 		const tick = () => {
-			time = format.format(new Date());
-			const hour = Number(time.slice(0, 2));
+			const now = new Date();
+			const hour = (now.getUTCHours() + 7) % 24;
+			time = `${String(hour).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')}`;
 			fx.night = hour >= 22 || hour < 6;
 		};
 		tick();
