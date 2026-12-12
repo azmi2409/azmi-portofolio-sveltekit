@@ -93,7 +93,10 @@
 			'SvelteKit',
 			'TypeScript',
 			'AI consulting',
-			'Software delivery'
+			'Software delivery',
+			'Model Context Protocol (MCP)',
+			'Open-source software',
+			'Go'
 		],
 		knowsLanguage: ['en', 'id']
 	};

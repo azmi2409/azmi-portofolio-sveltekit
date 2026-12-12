@@ -33,7 +33,7 @@
 		};
 		const sameAs = [project.liveUrl, project.githubUrl].filter(Boolean);
 		if (
-			(project.category === 'OS Library' || project.status === 'Open source') &&
+			(project.category === 'OS Library' || project.status.startsWith('Open source')) &&
 			project.githubUrl
 		)
 			return {

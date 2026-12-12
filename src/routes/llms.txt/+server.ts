@@ -1,6 +1,7 @@
 import { getProjects } from '#lib/server/projects.ts';
 import { getPublishedPosts } from '#lib/server/blog.ts';
 import { isrHeaders } from '#lib/server/isr.ts';
+import { upstream } from '#lib/data/upstream.ts';
 
 export async function GET() {
 	const base = 'https://azmi.web.id';
@@ -51,6 +52,12 @@ He also works as a freelance full-stack developer through Toptal and Turing, and
 - X: https://x.com/azmikaze
 - Work email: azmi@kilat.host
 - Email: azmimuwahid@gmail.com
+
+## Open source
+
+- GitHub: https://github.com/azmi2409
+- Own projects: Forge (self-hosted team tools rebuilt for AI agents: CI/CD, infrastructure runs, workflows, tasks, spatial video, HR), Kilat Artifact, pocketbase-ruby, rails-gopay-unofficial, rails-shopee-qris, rails-ai-gateway, rails-crypto-payment, rails-mailer-sandbox, gopay-merchant-qris-gateway
+- Upstream contributions: ${upstream.map((p) => `${p.name} (${p.href})`).join(', ')}
 
 ## Projects
 

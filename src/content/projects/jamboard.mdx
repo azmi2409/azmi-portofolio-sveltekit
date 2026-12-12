@@ -1,0 +1,37 @@
+---
+name: Jamboard
+published: true
+featured: false
+year: '2026'
+role: Creator
+category: Web App
+ownership:
+  - Built the canvas editor, real-time sync, offline save, and AI shape generation.
+type: Collaborative AI whiteboard
+status: Open source · live demo
+stack: [TypeScript, React, HTML5 Canvas, Yjs, y-websocket, IndexedDB]
+summary: An open-source infinite whiteboard with real-time multiplayer editing, offline-first auto-save, and shapes and layouts generated from a text prompt.
+outcome: Live at jamboard-ts.vercel.app, with drawing tools, live cursors, undo history and AI generation on Cmd/Ctrl+K.
+cover: /images/projects/jamboard.webp
+coverAlt: Jamboard canvas with rectangles, an ellipse, arrows and a freehand stroke, and the drawing toolbar.
+coverCaption: Jamboard live demo.
+liveUrl: https://jamboard-ts.vercel.app
+githubUrl: https://github.com/azmi2409/jamboard
+sortOrder: 8
+---
+
+## The problem
+
+Google retired Jamboard. Most whiteboards that replaced it are closed products, and few let you sketch, collaborate and ask an AI for a starting layout in the same canvas.
+
+## The solution
+
+A canvas you can open in a browser and share. Draw rectangles, ellipses, lines, arrows, freehand strokes and text, switch between smooth and hand-drawn styles, and press Cmd/Ctrl+K to generate shapes or a layout from a prompt.
+
+## Behind the solution
+
+Yjs CRDTs over y-websocket keep every participant's board in sync, with live cursors. IndexedDB saves the board locally, so work survives a refresh or a dropped connection. Rendering is plain HTML5 Canvas with zoom, pan and pinch support, and a full undo and redo history.
+
+## Source
+
+[Live demo](https://jamboard-ts.vercel.app) · [Explore repository](https://github.com/azmi2409/jamboard)

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
+	import { upstream } from '#lib/data/upstream.ts';
 	import type { OrgKey } from '#lib/data/orgs.ts';
 
 	const history: { org: OrgKey; role: string; when: string; note: string }[] = [
@@ -177,6 +178,40 @@
 			</p>
 		</li>
 	</ol>
+</section>
+
+<section class="editorial">
+	<h2 id="open-source">Open source</h2>
+	<div>
+		<p>
+			I build open-source tools in Ruby, Go and TypeScript:
+			<a class="inline" href="/projects/forge-suite">Forge</a>, a set of self-hosted team tools
+			rebuilt for AI agents;
+			<a class="inline" href="/projects/kilat-artifact">Kilat Artifact</a>;
+			<a class="inline" href="/projects/pocketbase-ruby">pocketbase-ruby</a>;
+			<a class="inline" href="/projects/indonesian-qris-gems">Indonesian QRIS gems</a>; and the
+			Rails libraries in the <a class="inline" href="/projects">work archive</a>.
+		</p>
+		<p>
+			I also send fixes upstream to the projects I depend on:
+			{#each upstream as project, index (project.href)}<a
+					class="inline"
+					href={project.href}
+					target="_blank"
+					rel="noreferrer"
+				>
+					{project.name}
+				</a>{index < upstream.length - 2
+					? ', '
+					: index === upstream.length - 2
+						? ' and '
+						: '.'}{/each}
+			Everything is on
+			<a class="inline" href="https://github.com/azmi2409" target="_blank" rel="noreferrer me">
+				GitHub
+			</a>.
+		</p>
+	</div>
 </section>
 
 <section class="editorial">

@@ -2,18 +2,17 @@
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
+	import { upstream } from '#lib/data/upstream.ts';
 
 	let { data } = $props();
 
 	const ossLibraries = [
-		{
-			name: 'gopay-merchant-qris-gateway',
-			url: 'https://github.com/azmi2409/gopay-merchant-qris-gateway'
-		},
-		{ name: 'rails-ai-gateway', url: 'https://github.com/azmi2409/rails-ai-gateway' },
-		{ name: 'rails-crypto-payment', url: 'https://github.com/azmi2409/rails-crypto-payment' },
-		{ name: 'rails-mailer-sandbox', url: 'https://github.com/azmi2409/rails-mailer-sandbox' },
-		{ name: 'pocketbase-ruby', url: 'https://github.com/azmi2409/pocketbase-ruby' }
+		{ name: 'Forge', url: '/projects/forge-suite' },
+		{ name: 'Kilat Artifact', url: '/projects/kilat-artifact' },
+		{ name: 'pocketbase-ruby', url: '/projects/pocketbase-ruby' },
+		{ name: 'rails-ai-gateway', url: '/projects/rails-ai-gateway' },
+		{ name: 'rails-mailer-sandbox', url: '/projects/rails-mailer-sandbox' },
+		{ name: 'QRIS gems', url: '/projects/indonesian-qris-gems' }
 	];
 </script>
 
@@ -181,16 +180,23 @@
 		at <OrgLink org="automa8e" />.
 	</p>
 	<p class="oss">
-		In my spare time I maintain a few open-source libraries:
-		{#each ossLibraries as lib, index (lib.url)}<a
-				href={lib.url}
+		In my spare time I build open-source tools:
+		{#each ossLibraries as lib, index (lib.url)}<a href={lib.url} class="inline">
+				{lib.name}
+			</a>{index < ossLibraries.length - 1 ? ', ' : '.'}
+		{/each}
+	</p>
+	<p class="oss upstream">
+		Upstream fixes to
+		{#each upstream as project, index (project.href)}<a
+				href={project.href}
 				target="_blank"
 				rel="noreferrer"
 				class="inline"
 			>
-				{lib.name}
-			</a>{index < ossLibraries.length - 1 ? ', ' : '.'}
-		{/each}
+				{project.name}
+			</a>{index < upstream.length - 1 ? ' · ' : ''}{/each}.
+		<a class="inline" href="/about#open-source">More</a>
 	</p>
 	<a class="textbtn" href="/about">More about Azmi</a>
 </section>
