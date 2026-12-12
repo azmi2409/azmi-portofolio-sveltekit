@@ -7,19 +7,37 @@ export interface Org {
 	name: string;
 	href: string;
 	mark?: string | 'kilat';
+	/** Hover card: a homepage screenshot (480×300) and one line about the company. */
+	preview?: { image: string; line: string };
 }
 
 export const orgs = {
 	futurelab: {
 		name: 'FutureLab',
 		href: 'https://futurelab.my',
-		mark: '/assets/marks/futurelab.webp'
+		mark: '/assets/marks/futurelab.webp',
+		preview: {
+			image: '/assets/previews/futurelab.webp',
+			line: 'Corporate mentoring and coaching platform for HR and L&D teams. Kuala Lumpur.'
+		}
 	},
-	kilatbot: { name: 'KilatBot', href: 'https://kilat.host', mark: 'kilat' },
+	kilatbot: {
+		name: 'KilatBot',
+		href: 'https://kilat.host',
+		mark: 'kilat',
+		preview: {
+			image: '/assets/previews/kilatbot.webp',
+			line: 'AI agents for small business owners. Founded 2026.'
+		}
+	},
 	aiclipper: {
 		name: 'AIClipper.video',
 		href: 'https://aiclipper.video',
-		mark: '/assets/marks/aiclipper.webp'
+		mark: '/assets/marks/aiclipper.webp',
+		preview: {
+			image: '/assets/previews/aiclipper.webp',
+			line: 'Long recordings in, captioned short clips out.'
+		}
 	},
 	kilatinovasi: { name: 'PT Kilat Inovasi Cerdas', href: 'https://kilat.host', mark: 'kilat' },
 	automa8e: {

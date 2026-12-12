@@ -1,10 +1,34 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
+	import HeroDots from '#lib/components/HeroDots.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
 	import { upstream } from '#lib/data/upstream.ts';
 
 	let { data } = $props();
+
+	// The name is split into letter spans for the hover effect. The spans are plain inline text, so
+	// the H1 still reads "Azmi Muwahid." for search engines and screen readers.
+	const nameWords = [
+		{ text: 'Azmi', italic: false },
+		{ text: 'Muwahid', italic: true }
+	];
+	let nameEl: HTMLElement;
+	function onNameMove(event: PointerEvent) {
+		if (event.pointerType === 'touch') return;
+		for (const letter of nameEl.querySelectorAll<HTMLElement>('.l')) {
+			const box = letter.getBoundingClientRect();
+			const dx = event.clientX - (box.left + box.width / 2);
+			const dy = event.clientY - (box.top + box.height / 2);
+			const pull = Math.max(0, 1 - Math.hypot(dx, dy) / (box.height * 1.6));
+			letter.style.setProperty('--pull', pull.toFixed(3));
+			letter.style.setProperty('--dir', Math.sign(dx || 1).toString());
+		}
+	}
+	function onNameLeave() {
+		for (const letter of nameEl.querySelectorAll<HTMLElement>('.l'))
+			letter.style.setProperty('--pull', '0');
+	}
 
 	const ossLibraries = [
 		{ name: 'Forge', url: '/projects/forge-suite' },
@@ -54,17 +78,34 @@
 
 <ShareImage />
 
-<h1 class="hero-name">
-	Azmi <em>Muwahid</em><span class="period">.</span>
-	<span class="sr-only"> AI & automation consultant in Jakarta</span>
-</h1>
-<div class="intro">
-	<p>
-		I build AI tools that give small teams more time for their work. Senior Software Engineer at
-		<OrgLink org="futurelab" />, founder of <OrgLink org="kilatbot" />.
-	</p>
-	<span class="mono">AI & automation consultant<br />Jakarta · Bogor, Indonesia</span>
-</div>
+<section class="hero" aria-labelledby="hero-name">
+	<HeroDots class="hero-field" />
+	<h1
+		id="hero-name"
+		class="hero-name"
+		bind:this={nameEl}
+		onpointermove={onNameMove}
+		onpointerleave={onNameLeave}
+	>
+		<span class="name">
+			{#each nameWords as word, w (word.text)}{w ? ' ' : ''}<span
+					class="word"
+					class:italic={word.italic}
+				>
+					{#each word.text as letter, index (index)}<span class="l">{letter}</span>{/each}
+				</span>{/each}<span class="l period">.</span>
+		</span>
+		<span class="sr-only">AI & automation consultant in Jakarta</span>
+	</h1>
+	<div class="intro">
+		<p>
+			I build AI tools that give small teams more time for their work. Senior Software Engineer at
+			<OrgLink org="futurelab" />, founder of <OrgLink org="kilatbot" />, builder of
+			<OrgLink org="aiclipper" label="AIClipper" />.
+		</p>
+		<span class="mono">AI & automation consultant<br />Jakarta · Bogor, Indonesia</span>
+	</div>
+</section>
 
 <section id="work" aria-labelledby="work-heading">
 	<div class="sectionhead mono">
@@ -156,7 +197,7 @@
 	<article class="future">
 		<div>
 			<span class="mono">FutureLab · Senior Software Engineer since 2023</span>
-			<h3>Cloud and AI at FutureLab</h3>
+			<h3>Cloud and AI for a mentoring platform</h3>
 			<a class="textbtn" href="/about#today">More on FutureLab</a>
 		</div>
 		<dl class="figures">
@@ -204,7 +245,7 @@
 		Open source:
 		{#each ossLibraries as lib, index (lib.url)}<a href={lib.url} class="inline">
 				{lib.name}
-			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. Fixes upstream to
+			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. Contributed to
 		{#each upstream.slice(0, 4) as project, index (project.href)}<a
 				href={project.href}
 				target="_blank"
@@ -223,13 +264,56 @@
 </a>
 
 <style>
+	/* Hero: full-bleed dot field behind the name, about 80% of the first screen. */
+	.hero {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		justify-content: end;
+		min-height: clamp(30rem, calc(88svh - 4.3rem), 56rem);
+		padding-bottom: 1.25rem;
+	}
+	.hero :global(.hero-field) {
+		inset: 0 calc(50% - 50vw);
+		color: var(--ink);
+		mask-image: linear-gradient(to bottom, #000 70%, transparent);
+	}
 	.hero-name {
-		margin: clamp(1.5rem, 3vw, 2.2rem) 0 1.5rem;
+		margin: 0 0 1.5rem;
 		font: 400 clamp(4rem, 12.9vw, 14rem) / 0.99 var(--font-serif);
 		letter-spacing: -0.05em;
 	}
-	.hero-name em {
+	.name {
+		display: inline-block;
+	}
+	.word.italic {
 		font-style: italic;
+	}
+	/* Letters lean away from the pointer and grow a little; the period follows in blue. */
+	.l {
+		--pull: 0;
+		--dir: 1;
+		display: inline-block;
+		translate: 0 calc(var(--pull) * -0.09em);
+		rotate: calc(var(--dir) * var(--pull) * -6deg);
+		scale: calc(1 + var(--pull) * 0.06);
+		color: color-mix(in srgb, var(--blue) calc(var(--pull) * 100%), var(--ink));
+		transition:
+			translate 380ms var(--ease-out),
+			rotate 380ms var(--ease-out),
+			scale 380ms var(--ease-out),
+			color 300ms ease;
+	}
+	.l.period {
+		color: var(--blue);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.l {
+			translate: none;
+			rotate: none;
+			scale: none;
+		}
 	}
 
 	.intro {
@@ -492,8 +576,11 @@
 	}
 
 	@media (max-width: 720px) {
+		.hero {
+			min-height: clamp(22rem, calc(64svh - 3.5rem), 34rem);
+		}
 		.hero-name {
-			margin: 2rem 0 1.1rem;
+			margin: 0 0 1.1rem;
 			font-size: 13.7vw;
 		}
 		.intro {

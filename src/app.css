@@ -85,6 +85,7 @@ html {
 body {
 	margin: 0;
 	min-width: 320px;
+	overflow-x: clip;
 	background: var(--paper);
 	color: var(--ink);
 	font: 400 1rem/1.45 var(--font-sans);

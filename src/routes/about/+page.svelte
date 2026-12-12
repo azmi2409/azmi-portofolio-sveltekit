@@ -117,6 +117,13 @@
 			through PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor.
 		</p>
 		<p>
+			FutureLab is a corporate mentoring and coaching platform in Kuala Lumpur. HR and L&D teams use
+			it to design programmes, match mentors and mentees, run sessions and measure outcomes, from
+			one cohort to a whole organisation. I own its cloud and deployment pipeline, keep the Rails
+			platform running, and build the AI that turns mentoring sessions into notes, reports and
+			follow-ups.
+		</p>
+		<p>
 			KilatBot (also at <a
 				class="inline"
 				href="https://kilatbot.com"
@@ -198,7 +205,7 @@
 			Rails libraries in the <a class="inline" href="/projects">work archive</a>.
 		</p>
 		<p>
-			I also send fixes upstream to the projects I depend on:
+			I’ve also contributed to
 			{#each upstream as project, index (project.href)}<a
 					class="inline"
 					href={project.href}

@@ -64,7 +64,9 @@
 			{
 				'@type': 'Organization',
 				name: 'FutureLab',
-				url: 'https://futurelab.my'
+				url: 'https://futurelab.my',
+				description:
+					'Corporate mentoring and coaching platform for HR and L&D teams, based in Kuala Lumpur, Malaysia.'
 			},
 			{ '@id': KILAT_ORG_ID }
 		],

@@ -1,4 +1,4 @@
-/** Open-source projects Azmi has sent fixes to (verified on GitHub). Names only; no PR counts. */
+/** Open-source projects Azmi has contributed to (verified on GitHub). Names only; no PR counts. */
 export const upstream = [
 	{ name: 'Ruby on Rails', href: 'https://github.com/rails/rails' },
 	{ name: 'LiteLLM', href: 'https://github.com/BerriAI/litellm' },
