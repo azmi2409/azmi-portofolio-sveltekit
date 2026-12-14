@@ -1,15 +1,19 @@
 <script lang="ts">
 	import { faqItems } from '#lib/data/faq.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { href } from '#lib/i18n.ts';
+
+	const items = faqItems();
 </script>
 
 <section class="mast">
-	<p class="mono">Questions</p>
-	<h1>Plain answers<span class="period">.</span></h1>
-	<p class="deck">My engineering work, founding KilatBot and how to work with me.</p>
+	<p class="mono">{m.shared_questions()}</p>
+	<h1>{m.shared_faq_heading()}<span class="period">.</span></h1>
+	<p class="deck">{m.shared_faq_deck()}</p>
 </section>
 
 <!-- Question and answer text must stay identical to the FAQPage JSON-LD built from faqItems. -->
-{#each faqItems as item, index (item.question)}
+{#each items as item, index (item.question)}
 	<section class="editorial" data-reveal style="--i: {Math.min(index, 3)}">
 		<h2>{item.question}</h2>
 		<p>
@@ -32,4 +36,4 @@
 	</section>
 {/each}
 
-<div class="endcap"><a href="/contact">Ask something else</a></div>
+<div class="endcap"><a href={href('/contact')}>{m.shared_faq_more()}</a></div>

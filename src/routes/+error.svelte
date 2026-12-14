@@ -1,37 +1,39 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import DotWave from '#lib/components/DotWave.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { href } from '#lib/i18n.ts';
 
 	const notFound = $derived(page.status === 404);
 </script>
 
 <svelte:head>
-	<title>{notFound ? 'Page not found' : 'Error'} — Azmi Muwahid</title>
+	<title>{notFound ? m.profile_error_page_not_found() : m.profile_error()} — Azmi Muwahid</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <section class="mast">
-	<p class="mono">{page.status} · {notFound ? 'Not found' : 'Error'}</p>
-	<h1>{notFound ? 'This page got clipped' : 'Something broke'}<span class="period">.</span></h1>
+	<p class="mono">{page.status} · {notFound ? m.profile_not_found() : m.profile_error()}</p>
+	<h1>
+		{notFound ? m.profile_error_clipped() : m.profile_error_broken()}<span class="period">.</span>
+	</h1>
 	<p class="deck">
-		{notFound
-			? 'The link may be old, or the page moved. These are good places to start.'
-			: 'Try again in a moment, or go back to a page that works.'}
+		{notFound ? m.profile_error_not_found_description() : m.profile_error_description()}
 	</p>
 </section>
 
 {#if notFound}
 	<div class="bolt-field">
 		<DotWave rows={80} cols={180} shape="bolt" class="bolt-dots" />
-		<span class="mono hint">Move the pointer over the bolt</span>
+		<span class="mono hint">{m.profile_error_bolt_hint()}</span>
 	</div>
 {/if}
 
-<nav class="endcap links" aria-label="Start here">
-	<a href="/">Home</a>
-	<a href="/projects">Work</a>
-	<a href="/about">About</a>
-	<a href="/contact">Contact</a>
+<nav class="endcap links" aria-label={m.profile_error_start_here()}>
+	<a href={href('/')}>{m.profile_home()}</a>
+	<a href={href('/projects')}>{m.profile_work()}</a>
+	<a href={href('/about')}>{m.profile_about()}</a>
+	<a href={href('/contact')}>{m.profile_contact()}</a>
 </nav>
 
 <style>

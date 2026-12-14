@@ -8,3 +8,5 @@ bun.lockb
 # Miscellaneous
 /static/
 /.taste-skill/
+/src/lib/paraglide/
+/project.inlang/cache/

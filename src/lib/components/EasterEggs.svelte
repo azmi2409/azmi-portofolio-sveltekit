@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fx, charge } from '#lib/fx.svelte.ts';
 	import { workEmail } from '#lib/config/socialLinks.ts';
+	import { m } from '#lib/paraglide/messages.js';
 
 	// Konami code or typing "kilat" (outside form fields) strikes lightning across the page.
 	const konami = [
@@ -20,9 +21,7 @@
 
 	onMount(() => {
 		console.log(
-			'%cam.%c\n\nReading the source? We should talk.\n' +
-				workEmail +
-				'\n\n(try the Konami code, or type "kilat")',
+			`%cam.%c\n\n${m.shared_easter_console()}\n${workEmail}\n\n${m.shared_easter_hint()}`,
 			'font: 900 42px/1 system-ui, sans-serif; letter-spacing: -0.08em; color: #243bd9',
 			'font: 13px/1.5 ui-monospace, monospace'
 		);
@@ -60,7 +59,11 @@
 		{#key fx.note.id}
 			<p class="toast mono">
 				{fx.note.text}
-				{#if fx.note.href}<a href={fx.note.href}>Say hi →</a>{/if}
+				{#if fx.note.href}
+					<a href={fx.note.href}>
+						{m.shared_easter_hello()}
+					</a>
+				{/if}
 			</p>
 		{/key}
 	{/if}

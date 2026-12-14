@@ -1,16 +1,19 @@
 <script lang="ts">
 	import { personRef, SITE, shareCard, WEBSITE_ID } from '#lib/seo.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { href } from '#lib/i18n.ts';
 
 	let { data } = $props();
 	const { post, Content } = $derived(data);
-	const date = new Intl.DateTimeFormat('en-GB', {
+	const date = new Intl.DateTimeFormat(getLocale() === 'id' ? 'id-ID' : 'en-GB', {
 		day: 'numeric',
 		month: 'long',
 		year: 'numeric',
 		timeZone: 'UTC'
 	});
 	const published = $derived(date.format(new Date(post.publishedAt ?? post.createdAt)));
-	const canonical = $derived(`${SITE}/blog/${post.slug}`);
+	const canonical = $derived(`${SITE}${href(`/blog/${post.slug}`)}`);
 	const documentTitle = $derived(post.seoTitle ?? `${post.title} — Azmi Muwahid`);
 	const description = $derived(post.seoDescription ?? post.excerpt);
 	const image = $derived(
@@ -23,11 +26,12 @@
 		post.featuredImage ? (post.featuredImageHeight ?? 630) : shareCard.height
 	);
 	const imageAlt = $derived(
-		post.featuredImage ? (post.featuredImageAlt ?? post.title) : shareCard.alt
+		post.featuredImage ? (post.featuredImageAlt ?? post.title) : m.templates_share_image_alt()
 	);
 	const posting = $derived({
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
+		inLanguage: getLocale(),
 		headline: post.title,
 		description,
 		image,
@@ -44,8 +48,13 @@
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
-			{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+			{ '@type': 'ListItem', position: 1, name: m.templates_home(), item: `${SITE}${href('/')}` },
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: m.templates_blog(),
+				item: `${SITE}${href('/blog')}`
+			},
 			{ '@type': 'ListItem', position: 3, name: post.title, item: canonical }
 		]
 	});
@@ -73,7 +82,7 @@
 	{#each post.tags as tag}
 		<meta property="article:tag" content={tag} />
 	{/each}
-	<meta property="article:author" content={`${SITE}/about`} />
+	<meta property="article:author" content={`${SITE}${href('/about')}`} />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={documentTitle} />
@@ -88,7 +97,8 @@
 <article>
 	<section class="mast">
 		<p class="mono">
-			<a class="inline" href="/blog">Writing</a> / {post.categories[0] ?? 'Notes'}
+			<a class="inline" href={href('/blog')}>{m.templates_writing()}</a> / {post.categories[0] ??
+				m.templates_notes()}
 		</p>
 		<h1>{post.title}<span class="period">.</span></h1>
 		{#if post.excerpt}<p class="deck">{post.excerpt}</p>{/if}
@@ -96,13 +106,14 @@
 
 	<div class="sectionhead mono">
 		<span>
-			By <a class="inline" href="/about">Azmi Muwahid</a> ·
+			{m.templates_by()} <a class="inline" href={href('/about')}>Azmi Muwahid</a> ·
 			<time datetime={post.publishedAt}>{published}</time>
 			{#if post.updatedAt !== post.publishedAt}
-				· Updated <time datetime={post.updatedAt}>{date.format(new Date(post.updatedAt))}</time>
+				· {m.templates_updated()}
+				<time datetime={post.updatedAt}>{date.format(new Date(post.updatedAt))}</time>
 			{/if}
 		</span>
-		<span>{post.readingTime} min read</span>
+		<span>{m.templates_reading_time({ count: post.readingTime })}</span>
 	</div>
 
 	{#if post.featuredImage}
@@ -122,7 +133,7 @@
 
 	<div class="endcap tags">
 		{#each post.tags as tag (tag)}<span class="mono">{tag}</span>{/each}
-		<a href="/blog" class="back">All writing</a>
+		<a href={href('/blog')} class="back">{m.templates_all_writing()}</a>
 	</div>
 </article>
 

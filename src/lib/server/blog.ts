@@ -1,14 +1,25 @@
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { translations } from './translations.ts';
 import type { BlogPost } from '#lib/types/blog.ts';
 
 const metadata = import.meta.glob<Record<string, unknown>>('/src/content/blog/*.mdx', {
 	eager: true,
 	import: 'metadata'
 });
-const sources = import.meta.glob<string>('/src/content/blog/*.mdx', {
-	eager: true,
-	query: '?raw',
-	import: 'default'
-});
+const sources = import.meta.glob<string>(
+	['/src/content/blog/*.mdx', '/src/content/blog/id/*.mdx'],
+	{
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	}
+);
+
+function readingTime(path: string) {
+	const body = sources[path].replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '');
+	if (!body.trim()) throw new Error('Missing article body: ' + path);
+	return Math.max(1, Math.ceil((body.match(/\S+/g)?.length ?? 0) / 200));
+}
 
 const posts: BlogPost[] = Object.entries(metadata)
 	.map(([path, meta]) => {
@@ -45,7 +56,6 @@ const posts: BlogPost[] = Object.entries(metadata)
 		) {
 			throw new Error(`Invalid blog frontmatter: ${path}`);
 		}
-		const body = sources[path].replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '');
 		return {
 			id: slug,
 			slug,
@@ -63,15 +73,24 @@ const posts: BlogPost[] = Object.entries(metadata)
 			featuredImageAlt: meta.featuredImageAlt as string | undefined,
 			featuredImageWidth: meta.featuredImageWidth as number | undefined,
 			featuredImageHeight: meta.featuredImageHeight as number | undefined,
-			readingTime: Math.max(1, Math.ceil((body.match(/\S+/g)?.length ?? 0) / 200))
+			readingTime: readingTime(path)
 		};
 	})
 	.sort((a, b) => Date.parse(b.publishedAt!) - Date.parse(a.publishedAt!));
 
-export function getPublishedPosts() {
-	return posts.filter((post) => post.status === 'published');
-}
+const localized = translations(
+	posts,
+	import.meta.glob<Record<string, unknown>>('/src/content/blog/id/*.mdx', {
+		eager: true,
+		import: 'metadata'
+	}),
+	['title', 'excerpt', 'categories', 'tags', 'featuredImageAlt', 'seoTitle', 'seoDescription']
+);
+const published = posts.filter((post) => post.status === 'published');
+const indonesian = published.flatMap((post) => localized.get(post.slug) ?? []);
+for (const post of indonesian)
+	post.readingTime = readingTime('/src/content/blog/id/' + post.slug + '.mdx');
 
-export function getPostBySlug(slug: string) {
-	return getPublishedPosts().find((post) => post.slug === slug) ?? null;
+export function getPublishedPosts(locale = getLocale()) {
+	return locale === 'id' ? indonesian : published;
 }

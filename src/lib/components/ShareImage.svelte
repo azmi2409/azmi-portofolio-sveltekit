@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { m } from '#lib/paraglide/messages.js';
 	import { shareCard } from '#lib/seo.ts';
 
 	let {
 		url = shareCard.url,
 		width = shareCard.width,
 		height = shareCard.height,
-		alt = shareCard.alt
+		alt = m.templates_share_image_alt()
 	}: { url?: string; width?: number; height?: number; alt?: string } = $props();
 </script>
 

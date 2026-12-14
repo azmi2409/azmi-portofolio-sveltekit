@@ -3,11 +3,14 @@
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
 	import { SITE, personRef, WEBSITE_ID } from '#lib/seo.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { href } from '#lib/i18n.ts';
 
 	const categoryLabel: Record<string, string> = {
-		'Web App': 'Products',
-		'OS Library': 'Libraries',
-		'API / Gateway': 'APIs'
+		'Web App': m.templates_products(),
+		'OS Library': m.templates_libraries(),
+		'API / Gateway': m.templates_apis()
 	};
 
 	let { data } = $props();
@@ -15,11 +18,12 @@
 
 	// Live products are SoftwareApplication, open-source libraries are SoftwareSourceCode,
 	// and everything else (retired or private work) stays a CreativeWork.
-	const projectUrl = $derived(`${SITE}/projects/${project.slug}`);
+	const projectUrl = $derived(`${SITE}${href(`/projects/${project.slug}`)}`);
 	const projectImage = $derived(new URL(project.cover ?? '/og.jpg', SITE).href);
 	const projectSchema = $derived.by(() => {
 		const base = {
 			'@context': 'https://schema.org',
+			inLanguage: getLocale(),
 			name: project.name,
 			description: project.summary,
 			url: projectUrl,
@@ -34,7 +38,7 @@
 		};
 		const sameAs = [project.liveUrl, project.githubUrl].filter(Boolean);
 		if (
-			(project.category === 'OS Library' || project.status.startsWith('Open source')) &&
+			(project.category === 'OS Library' || project.originalStatus.startsWith('Open source')) &&
 			project.githubUrl
 		)
 			return {
@@ -43,7 +47,7 @@
 				codeRepository: project.githubUrl,
 				sameAs
 			};
-		if (project.liveUrl && ['Live', 'Production'].includes(project.status))
+		if (project.liveUrl && ['Live', 'Production'].includes(project.originalStatus))
 			return {
 				...base,
 				'@type': 'SoftwareApplication',
@@ -58,8 +62,13 @@
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://azmi.web.id' },
-			{ '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://azmi.web.id/projects' },
+			{ '@type': 'ListItem', position: 1, name: m.templates_home(), item: `${SITE}${href('/')}` },
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: m.templates_projects(),
+				item: `${SITE}${href('/projects')}`
+			},
 			{ '@type': 'ListItem', position: 3, name: project.name, item: projectUrl }
 		]
 	});
@@ -86,16 +95,19 @@
 </script>
 
 <svelte:head>
-	<title>{project.name} — Case Study — Azmi Muwahid</title>
+	<title>{m.templates_case_study_title({ name: project.name })}</title>
 	<meta name="description" content={project.summary} />
-	<meta property="og:title" content={`${project.name} — Case Study`} />
+	<meta property="og:title" content={m.templates_case_study_social_title({ name: project.name })} />
 	<meta property="og:description" content={project.summary} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={projectUrl} />
-	<meta property="article:author" content={`${SITE}/about`} />
+	<meta property="article:author" content={`${SITE}${href('/about')}`} />
 	<meta property="article:modified_time" content={project.lastmod} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={`${project.name} — Case Study`} />
+	<meta
+		name="twitter:title"
+		content={m.templates_case_study_social_title({ name: project.name })}
+	/>
 	<meta name="twitter:description" content={project.summary} />
 	<link rel="canonical" href={projectUrl} />
 
@@ -108,14 +120,15 @@
 	url={projectImage}
 	width={project.cover ? 0 : 1200}
 	height={project.cover ? 0 : 630}
-	alt={project.coverAlt ?? `${project.name}, a case study by Azmi Muwahid`}
+	alt={project.coverAlt ?? m.templates_case_study_image_alt({ name: project.name })}
 />
 
 <article class="case">
 	<section class="mast">
 		<p class="mono">
-			<a class="inline" href="/projects">Work archive</a> / {categoryLabel[project.category] ??
-				project.category}
+			<a class="inline" href={href('/projects')}>{m.templates_work_archive()}</a> / {categoryLabel[
+				project.category
+			] ?? project.category}
 		</p>
 		<h1>{project.name}<span class="period">.</span></h1>
 		<p class="deck">{project.summary}</p>
@@ -138,7 +151,7 @@
 		<figure class="cover">
 			<img
 				src={project.cover}
-				alt={project.coverAlt ?? `${project.name} product interface`}
+				alt={project.coverAlt ?? m.templates_product_image_alt({ name: project.name })}
 				width="1440"
 				height="900"
 				fetchpriority="high"
@@ -149,13 +162,13 @@
 	{/if}
 
 	<section class="editorial">
-		<h2>Outcome</h2>
+		<h2>{m.templates_outcome()}</h2>
 		<p>{project.outcome}</p>
 	</section>
 
 	{#if project.ownership.length}
 		<section class="editorial">
-			<h2>How I helped</h2>
+			<h2>{m.templates_how_i_helped()}</h2>
 			<div>
 				<p class="mono role">{project.role}</p>
 				<ul class="ownership">
@@ -166,18 +179,20 @@
 	{/if}
 
 	<section class="editorial">
-		<h2>Technologies</h2>
+		<h2>{m.templates_technologies()}</h2>
 		<div>
 			<p>{project.stack.join(' / ')}</p>
 			{#if project.liveUrl || project.githubUrl}
 				<p class="links">
 					{#if project.liveUrl}<a
 							class="textbtn"
-							href={project.liveUrl}
+							href={project.liveUrl === SITE ? href('/') : project.liveUrl}
 							target="_blank"
 							rel="noreferrer"
 						>
-							Visit {new URL(project.liveUrl).hostname.replace(/^www\./, '')}
+							{m.templates_visit_site({
+								hostname: new URL(project.liveUrl).hostname.replace(/^www\./, '')
+							})}
 						</a>{/if}
 					{#if project.githubUrl}<a
 							class="textbtn"
@@ -185,7 +200,7 @@
 							target="_blank"
 							rel="noreferrer"
 						>
-							Code on GitHub
+							{m.templates_code_github()}
 						</a>{/if}
 				</p>
 			{/if}
@@ -193,9 +208,9 @@
 	</section>
 
 	<div class="study">
-		<nav class="study-nav" aria-label="Case study sections">
+		<nav class="study-nav" aria-label={m.templates_case_study_sections()}>
 			{#if toc.length}
-				<p class="mono">On this page</p>
+				<p class="mono">{m.templates_on_this_page()}</p>
 				<ol>
 					{#each toc as item (item.id)}
 						<li><a href={`#${item.id}`}>{item.label}</a></li>
@@ -207,22 +222,24 @@
 	</div>
 
 	<section class="editorial ask">
-		<h2>Could a similar approach help your business?</h2>
+		<h2>{m.templates_business_question()}</h2>
 		<div>
 			<p>
-				See <a class="inline" href="/services">how I scope an automation project</a>, from mapping
-				the work to testing a change with your team.
+				{m.templates_scope_intro()}
+				<a class="inline" href={href('/services')}>
+					{m.templates_scope_link()}
+				</a>{m.templates_scope_detail()}
 			</p>
-			<a class="textbtn" href="/contact">Discuss your challenge</a>
+			<a class="textbtn" href={href('/contact')}>{m.templates_discuss_challenge()}</a>
 		</div>
 	</section>
 
-	<nav class="endcap pager" aria-label="More projects">
-		<a href="/projects/{previous.slug}">
-			<span class="mono">Previous</span><strong>{previous.name}</strong>
+	<nav class="endcap pager" aria-label={m.templates_more_projects()}>
+		<a href={href(`/projects/${previous.slug}`)}>
+			<span class="mono">{m.templates_previous()}</span><strong>{previous.name}</strong>
 		</a>
-		<a href="/projects/{next.slug}" class="next">
-			<span class="mono">Next project</span><strong>{next.name}</strong>
+		<a href={href(`/projects/${next.slug}`)} class="next">
+			<span class="mono">{m.templates_next_project()}</span><strong>{next.name}</strong>
 		</a>
 	</nav>
 </article>

@@ -20,7 +20,7 @@
 </script>
 
 <!-- prettier-ignore -->
-<a href={item.href} target="_blank" rel="noreferrer" class="org" class:flip onpointerenter={item.preview ? arm : undefined} onfocus={item.preview ? arm : undefined}>{#if item.mark === 'kilat'}<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z" /></svg>{:else if item.mark}<img src={item.mark} alt="" width="64" height="64" />{/if}{label ?? item.name}{#if item.preview}<span class="preview" aria-hidden="true">{#if armed}<img src={item.preview.image} alt="" width="480" height="300" />{:else}<span class="preview-img"></span>{/if}<span class="preview-text"><span class="preview-host">{host}</span><span>{item.preview.line}</span></span></span>{/if}</a>
+<a href={item.href} target="_blank" rel="noreferrer" class="org" class:flip onpointerenter={item.preview ? arm : undefined} onfocus={item.preview ? arm : undefined}>{#if item.mark === 'kilat'}<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z" /></svg>{:else if item.mark}<img src={item.mark} alt="" width="64" height="64" />{/if}{label ?? item.name}{#if item.preview}<span class="preview" aria-hidden="true">{#if armed}<img src={item.preview.image} alt="" width="480" height="300" />{:else}<span class="preview-img"></span>{/if}<span class="preview-text"><span class="preview-host">{host}</span><span>{item.preview.line()}</span></span></span>{/if}</a>
 
 <style>
 	.org {

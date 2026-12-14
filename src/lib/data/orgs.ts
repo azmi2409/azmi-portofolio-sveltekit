@@ -1,3 +1,5 @@
+import { m } from '#lib/paraglide/messages.js';
+
 /**
  * Every organisation the site names, with its link and small mark. Mention one with
  * `<OrgLink org="futurelab" />` so the logo and link are always the same everywhere.
@@ -8,7 +10,7 @@ export interface Org {
 	href: string;
 	mark?: string | 'kilat';
 	/** Hover card: a homepage screenshot (480×300) and one line about the company. */
-	preview?: { image: string; line: string };
+	preview?: { image: string; line: () => string };
 }
 
 export const orgs = {
@@ -18,7 +20,7 @@ export const orgs = {
 		mark: '/assets/marks/futurelab.webp',
 		preview: {
 			image: '/assets/previews/futurelab.webp',
-			line: 'Corporate mentoring and coaching platform for HR and L&D teams. Kuala Lumpur.'
+			line: () => m.shared_org_futurelab()
 		}
 	},
 	kilatbot: {
@@ -27,7 +29,7 @@ export const orgs = {
 		mark: 'kilat',
 		preview: {
 			image: '/assets/previews/kilatbot.webp',
-			line: 'AI agents for small business owners. Founded 2026.'
+			line: () => m.shared_org_kilatbot()
 		}
 	},
 	aiclipper: {
@@ -36,7 +38,7 @@ export const orgs = {
 		mark: '/assets/marks/aiclipper.webp',
 		preview: {
 			image: '/assets/previews/aiclipper.webp',
-			line: 'Long recordings in, captioned short clips out.'
+			line: () => m.shared_org_aiclipper()
 		}
 	},
 	kilatinovasi: { name: 'PT Kilat Inovasi Cerdas', href: 'https://kilat.host', mark: 'kilat' },

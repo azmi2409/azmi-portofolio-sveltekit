@@ -11,11 +11,12 @@
 	import { onMount } from 'svelte';
 	import { reveal } from '#lib/reveal.ts';
 	import { KILAT_ORG_ID, PERSON_ID, SITE, WEBSITE_ID, personRef } from '#lib/seo.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { href } from '#lib/i18n.ts';
 	vercelObservability();
-	const indonesian = $derived(page.route.id === '/id/layanan');
-	$effect(() => {
-		document.documentElement.lang = indonesian ? 'id' : 'en';
-	});
+	const indonesian = getLocale() === 'id';
+	const englishUrl = $derived(SITE + href(page.url.pathname, 'en'));
 	let { children } = $props();
 	// Each page's [data-reveal] nodes are new after navigation, so observe them again.
 	let main: HTMLElement;
@@ -56,14 +57,8 @@
 		name: 'Azmi Muwahid',
 		url: SITE,
 		image: `${SITE}/assets/profile.webp`,
-		jobTitle: [
-			'AI Engineer',
-			'Automation Consultant',
-			'Senior Software Engineer at FutureLab',
-			'Founder of KilatBot'
-		],
-		description:
-			'Senior Software Engineer at FutureLab (February 2023–present) and founder of KilatBot (also known as KilatHost), AI agents for small business owners, through PT Kilat Inovasi Cerdas. Full-stack engineer based in Indonesia.',
+		jobTitle: ['AI Engineer', m.entity_consultant(), m.entity_engineer(), m.entity_founder()],
+		description: m.entity_bio(),
 		email: [workEmail, personalEmail],
 		sameAs: [...sameAsUrls, 'https://rubygems.org/profiles/azmimuwahid'],
 		worksFor: [
@@ -71,8 +66,7 @@
 				'@type': 'Organization',
 				name: 'FutureLab',
 				url: 'https://futurelab.my',
-				description:
-					'Corporate mentoring and coaching platform for HR and L&D teams, based in Kuala Lumpur, Malaysia.'
+				description: m.entity_futurelab()
 			},
 			{ '@id': KILAT_ORG_ID }
 		],
@@ -110,8 +104,7 @@
 		'@id': WEBSITE_ID,
 		name: 'Azmi Muwahid',
 		url: SITE,
-		description:
-			'Portfolio of Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot.',
+		description: m.entity_site(),
 		author: personRef,
 		publisher: personRef,
 		inLanguage: ['en', 'id']
@@ -125,8 +118,7 @@
 		url: 'https://kilat.host',
 		email: 'support@kilat.host',
 		foundingDate: '2026',
-		description:
-			'Indonesian PT Perseorangan based in Bogor. Operates KilatBot, also known as KilatHost: AI agents for small business owners.',
+		description: m.entity_org(),
 		founder: personRef,
 		address: {
 			'@type': 'PostalAddress',
@@ -149,6 +141,11 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<meta name="theme-color" content="#f7f7f1" />
 	<meta name="author" content="Azmi Muwahid" />
+	{#if page.status === 200 && page.data.translated !== false}
+		<link rel="alternate" hreflang="en" href={englishUrl} />
+		<link rel="alternate" hreflang="id" href={SITE + href(page.url.pathname, 'id')} />
+		<link rel="alternate" hreflang="x-default" href={englishUrl} />
+	{/if}
 	<meta property="og:site_name" content="Azmi Muwahid" />
 	<meta property="og:locale" content={indonesian ? 'id_ID' : 'en_US'} />
 	<meta name="twitter:site" content="@azmikaze" />
@@ -159,7 +156,7 @@
 </svelte:head>
 
 <GtmScript />
-<a href="#main-content" class="skip-link">{indonesian ? 'Lewati ke konten' : 'Skip to content'}</a>
+<a href="#main-content" class="skip-link">{m.nav_skip()}</a>
 <Navigation />
 <main bind:this={main} id="main-content" tabindex="-1" class="wrap">{@render children?.()}</main>
 <Footer />

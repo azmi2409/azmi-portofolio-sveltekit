@@ -2,6 +2,7 @@ import { getProjects } from '#lib/server/projects.ts';
 import { getPublishedPosts } from '#lib/server/blog.ts';
 import { isrHeaders } from '#lib/server/isr.ts';
 import { upstream } from '#lib/data/upstream.ts';
+import { href } from '#lib/i18n.ts';
 
 export async function GET() {
 	const base = 'https://azmi.web.id';
@@ -21,7 +22,6 @@ This is Azmi’s engineering portfolio, not KilatBot’s product documentation. 
 
 - [Home](${base}): Engineering and consulting overview.
 - [Services](${base}/services): AI workflow automation and integration consulting.
-- [Layanan](${base}/id/layanan): Konsultasi AI dan otomasi dalam bahasa Indonesia.
 - [Projects](${base}/projects): Public case studies and engineering work.
 - [About](${base}/about): Background and experience.
 - [Writing](${base}/blog): Published articles.
@@ -39,6 +39,22 @@ ${
 		.map((p) => `- [${p.title}](${base}/blog/${p.slug}): ${p.excerpt}`)
 		.join('\n') || 'No posts yet.'
 }
+
+## Bahasa Indonesia
+
+- [Beranda](${base}/id): Portofolio Azmi Muwahid.
+- [Tentang](${base}/id/tentang): Pengalaman dan kontribusi sumber terbuka.
+- [Layanan](${base}/id/layanan): Konsultasi AI dan otomasi.
+- [Tanya jawab](${base}/id/faq): Pekerjaan dan kerja sama.
+- [Kontak](${base}/id/kontak): Diskusikan proyek.
+- [Proyek](${base}/id/proyek): Studi kasus.
+${getProjects('id')
+	.map((p) => `- [${p.name}](${base}${href('/projects/' + p.slug, 'id')}): ${p.summary}`)
+	.join('\n')}
+- [Tulisan](${base}/id/blog): Artikel teknis.
+${getPublishedPosts('id')
+	.map((p) => `- [${p.title}](${base}${href('/blog/' + p.slug, 'id')}): ${p.excerpt}`)
+	.join('\n')}
 
 ## Public evidence and profiles
 
