@@ -51,7 +51,12 @@ const localized = translations(
 		eager: true,
 		import: 'metadata'
 	}),
-	['role', 'ownership', 'type', 'status', 'summary', 'outcome', 'coverAlt', 'coverCaption']
+	['role', 'ownership', 'type', 'status', 'summary', 'outcome', 'coverAlt', 'coverCaption'],
+	import.meta.glob<string>('/src/content/projects/*.mdx', {
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	})
 );
 const published = projects.filter((project) => project.published);
 const indonesian = published.flatMap((project) => localized.get(project.slug) ?? []);

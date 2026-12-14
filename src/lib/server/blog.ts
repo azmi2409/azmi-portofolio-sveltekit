@@ -84,7 +84,8 @@ const localized = translations(
 		eager: true,
 		import: 'metadata'
 	}),
-	['title', 'excerpt', 'categories', 'tags', 'featuredImageAlt', 'seoTitle', 'seoDescription']
+	['title', 'excerpt', 'categories', 'tags', 'featuredImageAlt', 'seoTitle', 'seoDescription'],
+	sources
 );
 const published = posts.filter((post) => post.status === 'published');
 const indonesian = published.flatMap((post) => localized.get(post.slug) ?? []);

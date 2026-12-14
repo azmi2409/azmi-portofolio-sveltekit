@@ -24,8 +24,8 @@ export function GET() {
 			}))
 		];
 		return entries.map(({ path, lastmod }) => {
-			// English revision dates do not describe the translated copy.
-			const date = locale === 'en' && lastmod ? `<lastmod>${lastmod}</lastmod>` : '';
+			// sourceHash keeps each translation current with its English revision, so dates match.
+			const date = lastmod ? `<lastmod>${lastmod}</lastmod>` : '';
 			return `<url><loc>${SITE}${href(path, locale)}</loc>${date}</url>`;
 		});
 	});

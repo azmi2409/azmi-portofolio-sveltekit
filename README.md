@@ -15,7 +15,7 @@ Project and blog filenames under `src/content/{projects,blog}` become slugs. Kee
 
 English URLs stay unprefixed. `/id` uses Indonesian, with translated section paths defined in `project.inlang/paraglide.config.ts`. The header switch reloads the corresponding URL; no cookies, IP redirects or runtime translation requests. Paraglide generates `src/lib/paraglide` from `messages/en.json` and `messages/id.json` on dev, check and build. Edit the catalogs together, not the generated files.
 
-For an Indonesian article or project, add `id/<same-slug>.mdx` under the original's content folder. Translate the entire body and all editorial fields from the corresponding example. Keep links localized. Dates, publication status, repository URLs and assets come from the English original. Until the translation exists, the English entry has no language switch or alternate and is absent from Indonesian listings. Leave unfinished translations outside the `id/` glob.
+For an Indonesian article or project, add `id/<same-slug>.mdx` under the original's content folder. Translate the entire body and all editorial fields from the corresponding example. Keep links localized. Dates, publication status, repository URLs and assets come from the English original. Each translation's `sourceHash` names the English revision it was made from; editing the English file fails the build with the new hash until the translation is updated to match. Until the translation exists, the English entry has no language switch or alternate and is absent from Indonesian listings. Leave unfinished translations outside the `id/` glob.
 
 ## Release
 
