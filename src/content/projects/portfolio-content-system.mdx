@@ -11,12 +11,12 @@ ownership:
 type: Simpler website publishing
 category: Web App
 status: Live
-stack: [SvelteKit, mdsvex, Motion, three.js, Tailwind CSS, Vercel]
+stack: [SvelteKit, mdsvex, CSS, three.js, Tailwind CSS, Vercel]
 summary: A portfolio with case studies maintained as local content alongside the application.
 outcome: Project content can be reviewed in Git and published with the site, without runtime CMS calls.
 cover: /images/projects/portfolio.webp
-coverAlt: Current Azmi Muwahid project archive with a golden-spiral WebGL panel, category filters, and a project spotlight card.
-coverCaption: Screenshot of the current local implementation of the project archive, captured in October 2026.
+coverAlt: Earlier Azmi Muwahid project archive with a golden-spiral WebGL panel, category filters, and a project spotlight card.
+coverCaption: Historical screenshot of the project archive from October 2026, before the current redesign.
 liveUrl: https://azmi.web.id
 githubUrl: https://github.com/azmi2409/azmi-portofolio-sveltekit
 sortOrder: 9
@@ -34,7 +34,7 @@ The site compiles local project files with mdsvex, validates metadata, and loads
 
 - Keep content trusted and version-controlled; compile it during the application build.
 - Use server loaders for metadata and route-split components for article bodies.
-- Use Motion’s small native-animation API for entrances and CSS for portrait depth.
+- Use IntersectionObserver to trigger CSS entrance transitions without an animation-library dependency.
 - Respect reduced-motion preferences and preserve readable server-rendered content without JavaScript.
 
 ## Lessons learned

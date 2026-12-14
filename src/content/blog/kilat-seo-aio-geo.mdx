@@ -10,19 +10,23 @@ featuredImageAlt: Magnifying glass over search results with AI answer bubbles
 featuredImageWidth: 1280
 featuredImageHeight: 720
 updatedAt: '2026-12-14'
-seoTitle: "SEO, AEO & GEO for KilatBot: What I've Learned"
-seoDescription: "SEO, AI Overviews (AEO) and GEO for KilatBot: what I track, what I fixed on the site, and what I've learned. Real numbers only, and they're still small."
+seoTitle: 'KilatBot SEO & AI Overviews: Observations and Limits'
+seoDescription: "KilatBot's SEO and Google AI Overviews tracking as of 14 December 2026: small-sample observations, site fixes, methodology and limits, not proven growth."
 ---
 
-I'm Azmi, a full-stack engineer in Jakarta. I'm building [KilatBot](https://kilatbot.com), AI agents for small Indonesian businesses. It's a Rails app with English and Indonesian versions.
+I'm Azmi, a software engineer in Bogor, Indonesia, and founder of [KilatBot](https://kilat.host). It's a Rails app with English and Indonesian versions.
 
-This post is about how I work on SEO, AIO (Google AI Overviews) and GEO (getting named or cited in AI answers) for it. It's early, and the numbers are small.
+This post is about how I work on SEO, AIO (Google AI Overviews) and GEO (getting named or cited in AI answers) for it. AEO means answer engine optimization, not AI Overviews. It's early, and the numbers are small.
+
+**Scope, as of 14 December 2026:** this is my own working log, not an independent audit or a controlled experiment. The Search Console exports and weekly prompt logs behind the counts below aren't published here. Treat them as my reported observations, not independently reproducible results. For the product and engineering context, see the [KilatBot case study](/projects/kilatbot).
 
 After launching KilatBot, I realized SEO is the king. It's the most important part of marketing, and of getting people to know what I build. So I started taking it seriously.
 
 ## Start with a baseline
 
-The first thing I did was pull Search Console. From 15 October to 4 November: 3 clicks and 756 impressions. Most of those impressions came from "kilatdomain", another brand, not us. The next export, through 21 November, had 6 clicks and 792 impressions. No clear buyer query to chase.
+The first thing I did was pull Search Console. From 15 October to 4 November 2026: 3 clicks and 756 impressions. Most of those impressions came from "kilatdomain", another brand, not us. The next export, through 21 November 2026, had 6 clicks and 792 impressions. No clear buyer query to chase.
+
+I haven't included the second export's start date or the property, search-type and country filters here. Those totals aren't a like-for-like growth comparison. They don't establish a traffic lift, let alone leads or revenue.
 
 My day-to-day tools are simple: Google Search Console, Google Analytics, ad pixels, the X Pixel and Semrush. On top of that I have AI agents running regular SEO and AEO checks, mostly LLM-based tracking.
 
@@ -30,7 +34,7 @@ My day-to-day tools are simple: Google Search Console, Google Analytics, ad pixe
 
 Since November those agents run the same 32 buyer-style prompts every Monday, mostly in Indonesian. For each one they check Google AI Overviews and note two things separately: did the answer mention Kilat, and did it link to our site. A mention with no link is not a citation, and the two numbers move differently.
 
-Here's where it stands as of 14 December:
+Here's what my log reports as of 14 December 2026. The denominator is all 32 tracked prompts, not all searches, all buyers or only prompts that produced an AI Overview:
 
 - AI Overviews mention Kilat on 11 of 32 prompts (34.4%).
 - They link to our site on 2 of 32 (6.3%). Both cite the FAQ page.
@@ -42,13 +46,21 @@ The pattern I care about most: every mention so far is on a prompt that already 
 
 ChatGPT, Perplexity, Gemini and Copilot haven't been checked yet. So when I say "AI answers" here, I mean Google AI Overviews.
 
+### What this method can and can't tell me
+
+The repeated prompt set is useful for spotting changes in this small sample. It isn't a visibility estimate for the whole market. Brand prompts test recognition; non-brand prompts test discovery. Combining them hides that difference, so I look at them separately before drawing a conclusion.
+
+For a reproducible check, I'd need to publish the exact prompt list, brand/non-brand split, run times, country, language, device and signed-in state, plus saved answers and destination URLs. I haven't supplied those records here. I also haven't documented how absent AI Overviews, retries or ambiguous names were scored. Search results can change between runs, and an LLM judging another answer can make mistakes. A one-prompt movement isn't evidence that a site change worked.
+
 ## The name problem
 
 KilatBot shares part of its name with other things. Over the weeks, AI Overviews have mixed it up with Kilobot, KilatBet, Kilat Boy, Kilobat and a generic "Kilat Bot". There are also unrelated companies with "Kilat" in the name, like kilat.bio and CloudKilat. We're not affiliated with either.
 
 This week three brand prompts got worse. One answer called KilatBot unverified, one described it as generic bot tools, and one said it was "likely a slight misspelling of Kilobot".
 
-Our FAQ, About page and llms.txt files say plainly who runs KilatBot and that it's a separate company. That helps on some prompts, not all. I think the rest has to come from other sites describing KilatBot correctly.
+Our FAQ, About page and llms.txt files say plainly who runs KilatBot and that it's a separate company. Some prompts describe it correctly, others don't. I can't attribute the difference to those edits. My hypothesis is that accurate independent descriptions could reduce the confusion; this log doesn't test it.
+
+There's an important limit here: [Google's own guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says Google Search doesn't use llms.txt, and that no special AI markup is needed. I maintain those files for systems that may use them, not as a proven Google ranking or citation lever.
 
 ## Fix what the site says wrong
 
@@ -59,7 +71,7 @@ Stale copy is a real problem when AI answers repeat your pages. In early Decembe
 - A guide titled "Pay ... with QRIS" said in its first lines that QRIS wasn't available yet.
 - Three old Indonesian URLs returned 404, and some www addresses took two redirects to land.
 
-Two pull requests fixed these. One rewrote the old plan docs, fixed the payments line in the llms files, retitled the QRIS guides and added redirects for the old Indonesian pages. The other made the www redirects a single hop and added internal links from guides to the right pages. Both were merged on 5 December, and a check the next day found the fixes live.
+Two pull requests addressed these, according to my change log. One rewrote the old plan docs, fixed the payments line in the llms files, retitled the QRIS guides and added redirects for the old Indonesian pages. The other made the www redirects a single hop and added internal links from guides to the right pages. Both were merged on 5 December 2026, and my check the next day found the fixes live. That verifies the implementation in my log, not an effect on rankings or AI citations; the pull requests and check records aren't linked publicly here.
 
 Earlier, many guides didn't link to the product or pricing pages in their text. By 5 December all 69 guides did.
 
@@ -67,20 +79,17 @@ Earlier, many guides didn't link to the product or pricing pages in their text. 
 
 We published the first 28 guides, English and Indonesian, on 17 November. Some open with "The short answer." and then explain. They carry my name as the author.
 
-For new briefs I use a simple structure: an "In short" opening, a keyword-first title, proof the top results don't have, a real named author, an FAQ, and schema with no reviews of ourselves. Comparison tables don't put us at number one.
+For new briefs I use a simple structure: an "In short" opening, a clear topic-first title, first-hand evidence where I have it, a real named author, and an FAQ where it helps readers. Structured data should match visible content, with no reviews of ourselves. Comparison tables don't put us at number one. That's an editorial checklist, not a tested formula for citations. Google's guidance puts useful, original content ahead of special formatting or schema for AI search.
 
 One thing I'd do differently: publishing in bursts. 28 guides went out on one day, and 22 more on 26 November, some of them generic AI glossary pages. The plan now is a steady pace and topics closer to what buyers ask.
 
-## Off-site: get listed where AI tools look
+## Off-site: listings are a distribution experiment
 
-The most useful places to be listed, from what I've learned, aren't classic startup directories. They're the places built around AI tools. Here's where we put KilatBot:
+I've also worked on MCP directories and Claude and OpenAI-related listings. My notes call these community plugin, plugin and business-directory listings, but I haven't linked the individual entries or verified their current names here. They aren't evidence of an official partnership, endorsement or inclusion in an answer engine's retrieval sources.
 
-- **MCP directories.** If your product has an MCP server, list it on MCP directories. Each listing is a backlink from a site that developers and AI tools actually read.
-- **Claude.** KilatBot is listed as a Claude community plugin, which puts it in front of people who already use AI agents.
-- **OpenAI plugins.** KilatBot is also listed as a plugin on OpenAI's side.
-- **OpenAI business directory.** We listed KilatBot in OpenAI's business directory too. Together with the plugin listing, I think this helps the most with AEO in ChatGPT answers, since that's OpenAI's own data.
+The idea is to help relevant people find KilatBot and describe it accurately. That's a distribution hypothesis, not a measured GEO result. I haven't checked ChatGPT answers, so I can't say an OpenAI-related listing improved them. A directory entry also isn't automatically an indexed backlink.
 
-The general startup and AI directories are a different story. Last week I checked a list of 50 of them and didn't find KilatBot on any. There's also a backlink kit with profile drafts for places like GitHub Pages, DEV and Crunchbase that I haven't published yet.
+The general startup and AI directories are a different story. Last week I checked a list of 50 of them and didn't find KilatBot on any. That only describes the list I checked, not the whole web. There's also a backlink kit with profile drafts for places like GitHub Pages, DEV and Crunchbase that I haven't published yet.
 
 ## What I've learned so far
 
@@ -94,10 +103,16 @@ The general startup and AI directories are a different story. Last week I checke
 
 **Old copy comes back.** Pages we had set to noindex became indexable again with old prices. Checking the live site beats trusting that a fix stuck.
 
-**List where the AI tools are.** MCP directories, the Claude community plugins and OpenAI's plugin and business listings help with backlinks, and the OpenAI listings help with showing up in ChatGPT answers.
+**Don't confuse distribution with proof.** A relevant listing may help people discover the product. I haven't measured whether these listings cause more backlinks, search traffic or AI citations.
 
 **Small numbers need patience.** A few days of Search Console data after a launch tells you almost nothing. I don't have a result yet that I'd call a win.
 
 I can't tell you how many hours I've put into this. I feel like I've learned a lot, mostly by doing it and by reading what people share on X. But my honest take: SEO and GEO still feel like a mystery to me.
 
-If you're doing SEO for a small product with a confusing name, I'd like to hear what worked for you.
+If you're doing SEO for a small product with a confusing name, I'd like to hear what worked for you. If you need help with the engineering side, my [services](/services) cover the work I can take on, not a promise of rankings or AI citations.
+
+## Sources and evidence
+
+- [KilatBot](https://kilat.host): the product discussed here. Current pages aren't proof of what an AI answer said on a past date.
+- [Google Search Central: optimizing for generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), checked 14 December 2026: foundational SEO still applies; llms.txt and special AI schema aren't required or visibility shortcuts.
+- Search Console exports, weekly prompt logs and implementation checks: my private records, summarized above. Raw exports, prompts, screenshots and pull-request links aren't published with this post; independent replication and causal attribution remain out of scope.
