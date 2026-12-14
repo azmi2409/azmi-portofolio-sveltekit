@@ -1,0 +1,43 @@
+---
+role: 'Pembuat dan pengelola'
+ownership:
+  - 'Merancang satu pola untuk enam produk: HTTP API, server MCP yang dibangun dari penangan yang sama, dan jejak audit untuk setiap tindakan.'
+  - 'Membangun bidang kendali Go dan Ruby, pelaksana tugas, serta pengujian untuk setiap produk.'
+type: 'Alat yang dihosting sendiri, dibangun ulang untuk agen AI'
+status: 'Sumber terbuka · dalam pengembangan'
+summary: 'Enam versi sumber terbuka yang dihosting sendiri dari alat kerja tim sehari-hari—CI/CD, proses infrastruktur, otomatisasi alur kerja, manajemen proyek, ruang video, dan SDM—dengan agen AI sebagai operator utama melalui MCP.'
+outcome: 'ForgeCI menjalankan konfigurasi CircleCI yang sudah ada pada pelaksana tugas milik sendiri; forge-iaas melengkapi OpenTofu dengan ruang kerja, status, kebijakan, dan persetujuan; setiap produk menyediakan tindakan yang sama bagi manusia melalui HTTP dan agen melalui MCP.'
+coverAlt: 'Tampilan pipeline ForgeCI dengan pekerjaan alur kerja dan statusnya.'
+coverCaption: 'Tampilan pipeline ForgeCI dari dokumentasi repositorinya sendiri.'
+---
+
+## Masalah
+
+Sebagian besar alat kerja tim dibangun untuk manusia yang mengeklik antarmuka web. Agen mendapat token API yang menyamar sebagai pengguna, batas permintaan yang menghambat perulangan alami agen, dan tidak ada catatan tentang tindakan yang dilakukan agen secara mandiri. Menghubungkan agen ke Jira, Terraform Cloud, atau CircleCI berarti harus melawan cara kerja produknya.
+
+## Gagasan
+
+Membangun ulang setiap alat dengan agen sebagai operator utama. Setiap produk mengikuti pola yang sama: kontrak OpenAPI sebagai acuan utama, server MCP yang dihasilkan dari penangan yang sama, identitas agen dengan cakupan terbatas, gerbang persetujuan untuk apa pun yang mengeluarkan uang atau menyentuh data pribadi, serta jejak audit yang hanya dapat ditambahi. Masing-masing berlisensi MIT dan berjalan sebagai satu biner atau rangkaian layanan Docker Compose.
+
+## Produk
+
+| Produk                                                       | Menggantikan          | Fungsinya                                                                                                                                                                                     |
+| ------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ForgeCI](https://github.com/azmi2409/forge-ci)              | CircleCI              | Menjalankan `.circleci/config.yml` yang sudah ada pada pelaksana tugas dan penyimpanan milik sendiri. Bidang kendali Ruby, dengan pelaksana tugas Ruby atau Go.                               |
+| [forge-iaas](https://github.com/azmi2409/forge-iaas)         | Terraform Cloud       | Ruang kerja, eksekusi jarak jauh, status terkunci, variabel, kebijakan, registri modul privat, dan deteksi penyimpangan. Plan menjadi tindakan bawaan; apply menunggu persetujuan.            |
+| [forge-workflow](https://github.com/azmi2409/forge-workflow) | n8n                   | Otomatisasi alur kerja yang sengaja dirancang tanpa kanvas. Agen mendefinisikan, menerapkan, memicu, dan menelusuri masalah alur kerja YAML melalui CLI dan MCP.                              |
+| [forge-tasks](https://github.com/azmi2409/forge-tasks)       | Jira                  | Butir pekerjaan dengan kriteria penerimaan yang dapat dibaca mesin. Agen mengambil dan menyewa tugas alih-alih mengekstrak data dari papan kerja.                                             |
+| [forge-space](https://github.com/azmi2409/forge-space)       | Gather Town           | Obrolan video spasial 2D. Agen masuk dengan kunci API, mendapat avatar, bergerak, berbicara, dan memahami lingkungan melalui MCP serta aliran peristiwa. Suara dan video menggunakan LiveKit. |
+| [forge-hris](https://github.com/azmi2409/forge-hris)         | Jibble × PayrollPanda | Pencatatan waktu, cuti, dan penggajian dengan paket aturan per negara (Malaysia lebih dahulu: EPF, SOCSO, EIS, PCB). Alat yang menangani uang dan data pribadi dibatasi gerbang persetujuan.  |
+
+## Di balik solusi
+
+forge-iaas tidak membuat ulang mesin Terraform. Pelaksana tugasnya menjalankan biner OpenTofu, yang berlisensi MPL dan kompatibel dengan HCL, penyedia, serta status Terraform. forge-iaas menangani semua hal di sekelilingnya: antrean, status, kebijakan, persetujuan, registri, dan penyimpangan. Setiap produk dimulai dari analisis tertulis terhadap alat yang digantikannya, yang disusun hanya dari dokumentasi publik.
+
+## Status
+
+Keenamnya masih dalam pengembangan dan menyatakannya di README masing-masing. ForgeCI dan forge-hris memiliki kemajuan paling jauh: platform inti, pencatatan waktu, cuti, antarmuka agen, dan mesin penggajian forge-hris sudah selesai, sementara integrasi sedang ditambahkan.
+
+## Sumber
+
+[ForgeCI](https://github.com/azmi2409/forge-ci) · [forge-iaas](https://github.com/azmi2409/forge-iaas) · [forge-workflow](https://github.com/azmi2409/forge-workflow) · [forge-tasks](https://github.com/azmi2409/forge-tasks) · [forge-space](https://github.com/azmi2409/forge-space) · [forge-hris](https://github.com/azmi2409/forge-hris)

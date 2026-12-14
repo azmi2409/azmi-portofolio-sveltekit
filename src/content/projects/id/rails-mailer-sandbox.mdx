@@ -1,0 +1,27 @@
+---
+role: Pengembang Sumber Terbuka
+ownership:
+  - Membangun dan menerbitkan proyek sumber terbuka ini.
+type: Gem pengujian email
+status: Sumber terbuka
+summary: Meninjau email pelanggan dan lampirannya secara lokal di dalam Rails tanpa layanan pengujian email terpisah.
+outcome: Menyimpan pesan MIME secara persisten dengan pratinjau yang dapat dicari, unduhan lampiran, dan perenderan HTML dalam sandbox.
+coverAlt: Visualisasi buatan Rails Mailer Sandbox yang menampilkan pratinjau email dan metadata pengiriman.
+coverCaption: Visualisasi produk yang dibuat secara sintetis, bukan tangkapan layar aplikasi aktif.
+---
+
+## Solusi
+
+Meninjau email pelanggan dan lampirannya secara lokal di dalam Rails tanpa layanan pengujian email terpisah.
+
+## Perubahan yang dihasilkan
+
+Menyimpan pesan MIME secara persisten dengan pratinjau yang dapat dicari, unduhan lampiran, dan perenderan HTML dalam sandbox.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/azmi2409/rails-mailer-sandbox).
+
+## Implementasi sistem AI
+
+Tidak ada AI yang digunakan saat aplikasi berjalan. Pesan Action Mailer ditangkap sebagai berkas MIME dan dirender dalam kotak masuk lokal. Penguncian sistem berkas dan penulisan atomik melindungi pengiriman yang berlangsung bersamaan; pratinjau HTML dalam sandbox memblokir skrip dan sumber daya jarak jauh. Ini merupakan alat pengembangan deterministik, bukan pembuat email berbasis AI.

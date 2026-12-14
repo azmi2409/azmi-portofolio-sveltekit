@@ -1,0 +1,53 @@
+---
+role: 'Pemimpin Pengembangan / Arsitek Sistem AI'
+ownership:
+  - 'Membangun komunikasi langsung antara pelajar dan pembimbing.'
+  - 'Merancang bimbingan yang dimulai dari petunjuk kecil dan menjadi lebih terperinci saat dibutuhkan.'
+  - 'Membuat riwayat aktivitas pembimbingan yang mudah dibaca.'
+type: 'Membantu pelajar saat menemui jalan buntu'
+status: 'MVP telah dirilis'
+summary: 'Membangun pembimbing pemrograman yang menawarkan petunjuk kecil saat pelajar kesulitan, alih-alih langsung memberikan jawaban.'
+outcome: 'Menghasilkan produk awal yang berfungsi, memberikan bimbingan bertahap, dan memungkinkan tim meninjau kapan serta mengapa bantuan muncul.'
+coverAlt: 'Visualisasi produk Codexia Live yang dibuat untuk menggambarkan ruang kerja pemrograman, petunjuk bertahap, dan linimasa sesi.'
+coverCaption: 'Visualisasi produk yang dibuat berdasarkan alur kerja Codexia Live yang terdokumentasi.'
+---
+
+## Solusi
+
+Mencari tanda bahwa pelajar mungkin menemui jalan buntu, menawarkan dorongan ringan, dan memungkinkan tim menelaah riwayat pembimbingan untuk meningkatkan pengalaman belajar.
+
+## Yang berubah
+
+Produk awal yang berfungsi menunjukkan pembimbingan bertahap pada waktu yang tepat. Dampak pada pelajar dan tolok ukur waktu respons belum dipublikasikan.
+
+## Pelajaran yang didapat
+
+Bantuan yang baik membantu orang mengambil langkah berikutnya tanpa mengambil alih tugasnya.
+
+## Di balik solusi
+
+Sebagian besar tutor pemrograman menunggu perintah atau mengungkapkan terlalu banyak jawaban. Produk ini perlu mendeteksi kapan pelajar menemui jalan buntu dan turun tangan dengan petunjuk berguna yang sesedikit mungkin.
+
+Antarmuka SvelteKit mengalirkan peristiwa aktivitas pelajar ke layanan Cloud Run melalui WebSockets. Lapisan orkestrasi menilai sinyal kesulitan, mengambil konteks latihan yang relevan, memanggil alat saat diperlukan, dan mengirim respons pembimbingan kembali ke antarmuka.
+
+### Batasan
+
+- Menjaga latensi yang dirasakan cukup rendah untuk sesi belajar langsung.
+- Menangani konteks parsial, keheningan, dan jeda mengetik tanpa terlalu sering memicu bantuan.
+- Menjaga alur kerja tetap dapat dijelaskan kepada tim produk dan kurikulum.
+
+### Keputusan teknis
+
+- Menggunakan WebSockets untuk status sesi dua arah, bukan pemeriksaan berkala.
+- Menempatkan kebijakan intervensi di luar antarmuka agar aturan produk dapat berkembang secara mandiri.
+- Merancang prompt dengan pengungkapan bertahap untuk mengurangi kebocoran jawaban.
+
+### Fitur utama
+
+- Deteksi sinyal kesulitan dari jeda mengetik dan keheningan.
+- Petunjuk bertahap dengan jalur peningkatan bantuan.
+- Linimasa sesi untuk menelusuri perilaku agen.
+
+## Implementasi sistem AI
+
+Peristiwa aktivitas pelajar dikirim melalui WebSockets ke Cloud Run. Orkestrasi menilai sinyal kesulitan, mengambil konteks latihan, dan memanggil alat LLM sebelum mengembalikan respons pembimbingan. Kebijakan intervensi berada di luar antarmuka; prompt bertahap dimulai dengan petunjuk kecil, bukan jawaban lengkap. Riwayat sesi memperlihatkan keputusan pembimbingan agar dapat ditinjau. Tidak ada klaim tolok ukur dampak pada pelajar atau latensi yang telah dipublikasikan.

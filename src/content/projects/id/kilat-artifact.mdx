@@ -1,0 +1,43 @@
+---
+role: Pendiri, KilatBot
+ownership:
+  - Membangun aplikasi Rails untuk artefak Markdown, HTML, teks kaya, dan berkas berversi dengan tautan privat maupun publik.
+  - Membangun server MCP dengan OAuth dan token pribadi yang dapat dicabut, serta cakupan izin baca, tulis, dan publikasi.
+type: Ruang kerja bersama untuk Anda dan agen AI
+status: Sumber terbuka · rilis awal
+summary: Ruang kerja bersumber terbuka yang dapat dihosting sendiri, tempat manusia dan agen AI membuat, menyimpan versi, serta memublikasikan Markdown, halaman HTML, dan berkas melalui satu tautan yang selalu menampilkan versi terbaru.
+outcome: Claude.ai, Claude Code, MCP Inspector, dan MCPorter terhubung melalui OAuth; CI menjalankan rangkaian pengujian dan pemeriksaan Docker Compose yang mencakup pendaftaran, publikasi, PDF, unggah-unduh berkas, mulai ulang, pencadangan, dan pemulihan.
+coverAlt: Ruang kerja Kilat Artifact yang menampilkan daftar artefak Markdown, HTML, lembar kerja, dan berkas.
+coverCaption: Ruang kerja Kilat Artifact dengan data contoh fiktif, diambil dari tangkapan layar repositori.
+---
+
+## Masalah
+
+Agen menghasilkan laporan, halaman, dan dokumen, tetapi hasilnya terjebak dalam satu aplikasi percakapan. Claude Artifacts, ChatGPT Canvas, dan fitur sejenis menyimpan pekerjaan di dalam produk penyedianya, tanpa riwayat versi, tautan yang stabil, atau cara bagi agen lain untuk melanjutkannya.
+
+## Solusi
+
+Kilat Artifact adalah tempat yang dirancang sebagai tujuan penulisan agen. Pengguna membuat dan menyunting di peramban; agen menggunakan alat MCP. Setiap penyimpanan menghasilkan versi yang tidak dapat diubah, tautan publik selalu menampilkan versi terbaru, dan upaya menyimpan berdasarkan versi lama akan ditolak alih-alih menimpa pekerjaan yang lebih baru.
+
+## Kemampuan yang tersedia
+
+| Kemampuan          | Perilaku                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Markdown           | Mengikuti format GitHub, disimpan sebagaimana ditulis dan dirender saat dilihat; HTML mentah dibuang          |
+| HTML               | Halaman lengkap atau fragmen; skrip berjalan dalam sandbox tanpa akses ke aplikasi                            |
+| Doc, Sheet, Slides | Sumber JSON terstruktur yang dirender secara lokal dengan Ruby                                                |
+| Berkas             | Mengunggah dan menyimpan versi berkas asli hingga 20 MiB                                                      |
+| Berbagi            | Privat sampai dipublikasikan; penghapusan langsung menghentikan akses publik, dengan waktu pemulihan 7 hari   |
+| Kit desain         | Token font dan warna ruang kerja dibagikan kepada agen; setiap versi menyimpan kit yang digunakan saat dibuat |
+
+## Menghubungkan agen
+
+Klien MCP apa pun yang mendukung Streamable HTTP diarahkan ke `/mcp` dan melakukan otorisasi melalui OAuth atau token pribadi yang dapat dicabut. Cakupan izin berdiri sendiri: `read`, `write`, dan `publish` yang harus diaktifkan secara eksplisit, sehingga agen dapat menyusun draf tanpa memiliki izin memublikasikan apa pun ke web.
+
+## Di balik solusi
+
+Rails 8.1 dan PostgreSQL dengan Hotwire, tanpa tahap build Node maupun Redis. Aplikasi dapat dihosting sendiri di host Linux mana pun dengan Docker Compose. Tidak ada percakapan AI bawaan: klien AI Anda menyediakan model dan menanggung biayanya. Aplikasi yang sama direncanakan untuk menjalankan Kilat Cloud.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/KilatBot/artifact) (Apache-2.0).

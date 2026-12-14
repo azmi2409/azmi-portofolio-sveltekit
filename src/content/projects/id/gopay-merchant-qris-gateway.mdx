@@ -1,0 +1,29 @@
+---
+role: 'Pengembang Sumber Terbuka'
+ownership:
+  - 'Membangun dan menerbitkan proyek sumber terbuka.'
+type: 'API pembayaran dan administrasi'
+status: 'Sumber terbuka'
+summary: 'Menghubungkan permintaan pembayaran QRIS, pencocokan pembayaran, dan pembaruan pesanan. Tidak resmi serta tidak berafiliasi dengan atau didukung oleh GoPay.'
+outcome: 'Menggabungkan pembayaran QRIS dinamis, pencocokan transaksi, webhook bertanda tangan, dan layanan administrasi terpisah.'
+coverAlt: 'Visualisasi yang dibuat untuk menggambarkan pembayaran QRIS, pencocokan transaksi, dan dasbor status pesanan.'
+coverCaption: 'Visualisasi produk yang dibuat, bukan tangkapan layar aplikasi aktif.'
+---
+
+## Solusi
+
+Menghubungkan permintaan pembayaran QRIS, pencocokan pembayaran, dan pembaruan pesanan. Tidak resmi serta tidak berafiliasi dengan atau didukung oleh GoPay.
+
+## Yang berubah
+
+Menggabungkan pembayaran QRIS dinamis, pencocokan transaksi, webhook bertanda tangan, dan layanan administrasi terpisah.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/azmi2409/gopay-merchant-qris-gateway).
+
+Proyek ini menggunakan API privat tidak resmi. Akun berisiko ditangguhkan; gunakan penyedia pembayaran resmi untuk beban kerja produksi yang kritis.
+
+## Implementasi sistem AI
+
+Tidak ada model AI yang terlibat dalam pembuatan atau penyelesaian pembayaran. Kode TypeScript menghasilkan muatan QRIS, mencocokkan transaksi, dan menandatangani webhook; SQLite melacak status dan mencegah klaim ganda. Layanan administrasi SvelteKit tetap terpisah dari gateway. Keputusan pembayaran bergantung pada nominal yang divalidasi dan catatan transaksi, bukan keluaran model yang bersifat probabilistik.

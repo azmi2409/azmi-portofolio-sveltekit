@@ -1,0 +1,32 @@
+---
+role: Pengembang Sumber Terbuka
+ownership:
+  - Memindahkan SDK JavaScript resmi PocketBase ke Ruby yang idiomatis tanpa dependensi runtime.
+type: Klien Ruby untuk PocketBase
+status: Sumber terbuka · tersedia di RubyGems
+summary: Port Ruby dari SDK JavaScript resmi PocketBase yang mencakup autentikasi, rekaman data, pembaruan waktu nyata, berkas, dan permintaan batch, tanpa dependensi runtime.
+outcome: Diterbitkan di RubyGems sebagai pocketbase, dengan autentikasi, rekaman data, langganan pembaruan waktu nyata, berkas, dan permintaan batch tanpa dependensi runtime.
+---
+
+## Masalah
+
+PocketBase adalah backend dalam satu berkas biner yang menyediakan autentikasi, basis data, berkas, dan pembaruan waktu nyata, tetapi SDK resminya hanya tersedia untuk JavaScript dan Dart. Aplikasi Ruby harus memanggil REST API-nya secara manual.
+
+## Solusi
+
+Port lengkap API klien SDK JavaScript ke Ruby yang idiomatis. Cakupannya meliputi koleksi dan rekaman data, autentikasi kata sandi, OTP, dan OAuth2, langganan pembaruan waktu nyata melalui Server-Sent Events, URL berkas, permintaan batch, serta pembuat filter yang mengamankan nilai melalui escaping.
+
+```ruby
+pb = PocketBase.new("http://127.0.0.1:8090")
+pb.collection("users").auth_with_password("test@example.com", "1234567890")
+list = pb.collection("posts").get_list(1, 30, filter: pb.filter("title ~ {:t}", t: "Hello"))
+unsub = pb.realtime.subscribe("posts/*") { |e| p e["action"] }
+```
+
+## Di balik solusi
+
+Tanpa dependensi runtime: HTTP, JSON, dan Server-Sent Events menggunakan pustaka standar Ruby, sehingga gem dapat dipasang ke aplikasi mana pun tanpa konflik versi. Membutuhkan Ruby 2.7 atau lebih baru. Kredit desain API diberikan kepada tim PocketBase; port ini mempertahankan nama metode mereka agar dokumentasi resminya tetap berlaku.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/azmi2409/pocketbase-ruby) · [RubyGems](https://rubygems.org/gems/pocketbase)

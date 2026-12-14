@@ -1,0 +1,53 @@
+---
+role: Pendiri / Engineer Full-Stack
+ownership:
+  - Membangun etalase dwibahasa dan akun pelanggan.
+  - Menghubungkan pembayaran dengan pelacakan pesanan.
+  - Menyatukan ketersediaan produk, bukti pembayaran, dan dukungan dalam alur pembelian.
+type: Pengalaman belanja daring yang lebih jelas
+status: Aktif
+summary: Toko produk digital yang menyatukan penelusuran produk, pembayaran, pembaruan pesanan, dan dukungan purnajual.
+outcome: Pelanggan dapat melihat harga dan stok, membayar melalui QRIS, lalu kembali ke akun mereka untuk mengakses bukti pembayaran, informasi pengiriman, dan bantuan terkait pesanan.
+coverAlt: Halaman utama iScylla Shop dengan pencarian produk digital, pembayaran QRIS, garansi, dan dukungan yang terhubung ke pesanan.
+coverCaption: Diambil dari iscylla.web.id pada 20 September 2026.
+---
+
+## Solusi
+
+Memperjelas setiap tahap sebelum meminta pelanggan membayar: apa yang dibeli, bagaimana produk dikirim, apa saja yang ditanggung garansi, dan ke mana harus meminta bantuan.
+
+## Perubahan yang dihasilkan
+
+Toko sudah aktif dengan katalog yang terisi dan alur pembelian pelanggan. Data penjualan dan pengukuran konversi tidak dipublikasikan.
+
+## Pelajaran yang didapat
+
+Proses pembelian yang jelas dan catatan pesanan yang mudah diakses membantu pelanggan memahami langkah berikutnya.
+
+## Di balik solusi
+
+Pembeli produk digital membutuhkan ketentuan produk, metode pengiriman, informasi garansi, status pembayaran, dan dukungan setelah pembayaran yang jelas, bukan alur pembelian informal yang hanya mengandalkan percakapan.
+
+Etalase berbasis Ruby on Rails menyediakan katalog dan alur akun yang dilokalkan. Media produk disajikan melalui Cloudflare R2, sementara proses pembayaran menghubungkan konfirmasi QRIS dengan catatan pesanan, bukti pembayaran, pengiriman, dan dukungan yang tersimpan.
+
+### Batasan
+
+- Menjaga proses pembayaran tetap familier bagi pembeli Indonesia melalui QRIS dan harga dalam Rupiah.
+- Menampilkan stok, metode pengiriman, durasi, dan garansi sebelum pembelian.
+- Menyediakan bukti pembayaran, akses produk yang telah dikirim, dan konteks dukungan dalam satu akun pelanggan.
+
+### Keputusan teknis
+
+- Mewajibkan akun pelanggan agar pesanan, bukti pembayaran, dan akses produk yang telah dikirim tetap dapat ditemukan kembali.
+- Menghubungkan konfirmasi pembayaran dengan status pesanan dan pemenuhan yang eksplisit.
+- Memisahkan media produk dari penyimpanan aplikasi menggunakan Cloudflare R2.
+
+### Fitur utama
+
+- Katalog dwibahasa dengan harga dan stok yang transparan.
+- Pembayaran QRIS dengan pelacakan pesanan dan bukti pembayaran.
+- Informasi pengiriman dan dukungan yang terhubung ke setiap pesanan.
+
+## Implementasi sistem AI
+
+Tidak ada penggunaan AI saat aplikasi berjalan yang didokumentasikan untuk toko ini. Katalog, konfirmasi QRIS, status pesanan, bukti pembayaran, dan pemenuhan menggunakan logika aplikasi serta catatan yang tersimpan. Ketepatan pembayaran dan pengiriman tidak bergantung pada respons model.

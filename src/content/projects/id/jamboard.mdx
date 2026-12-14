@@ -1,0 +1,27 @@
+---
+role: Pembuat
+ownership:
+  - Membangun editor kanvas, sinkronisasi waktu nyata, penyimpanan luring, dan pembuatan bentuk dengan AI.
+type: Papan tulis AI kolaboratif
+status: Sumber terbuka · demo aktif
+summary: Papan tulis tanpa batas bersumber terbuka dengan penyuntingan bersama secara waktu nyata, penyimpanan otomatis yang mengutamakan penggunaan luring, serta pembuatan bentuk dan tata letak dari instruksi teks.
+outcome: Aktif di jamboard-ts.vercel.app, dengan alat menggambar, kursor peserta secara langsung, riwayat pembatalan perubahan, dan pembuatan konten AI melalui Cmd/Ctrl+K.
+coverAlt: Kanvas Jamboard berisi persegi panjang, elips, panah, dan goresan bebas, beserta bilah alat menggambar.
+coverCaption: Demo langsung Jamboard.
+---
+
+## Masalah
+
+Google menghentikan Jamboard. Sebagian besar papan tulis penggantinya merupakan produk tertutup, dan hanya sedikit yang memungkinkan pengguna membuat sketsa, berkolaborasi, serta meminta AI membuat tata letak awal di kanvas yang sama.
+
+## Solusi
+
+Kanvas yang dapat dibuka di peramban dan dibagikan. Gambar persegi panjang, elips, garis, panah, goresan bebas, dan teks; beralih antara gaya halus dan gaya gambar tangan; lalu tekan Cmd/Ctrl+K untuk membuat bentuk atau tata letak dari instruksi teks.
+
+## Di balik solusi
+
+CRDT Yjs melalui y-websocket menjaga papan setiap peserta tetap tersinkronisasi, lengkap dengan kursor yang terlihat secara langsung. IndexedDB menyimpan papan secara lokal, sehingga pekerjaan tetap tersimpan saat halaman dimuat ulang atau koneksi terputus. Perenderan menggunakan HTML5 Canvas murni dengan dukungan pembesaran, penggeseran, dan gestur cubit, serta riwayat lengkap untuk membatalkan dan mengulangi perubahan.
+
+## Sumber
+
+[Demo langsung](https://jamboard-ts.vercel.app) · [Jelajahi repositori](https://github.com/azmi2409/jamboard)

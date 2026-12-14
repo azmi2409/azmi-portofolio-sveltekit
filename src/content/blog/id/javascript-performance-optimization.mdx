@@ -1,0 +1,185 @@
+---
+title: 'Teknik Optimasi Performa JavaScript'
+excerpt: 'Strategi praktis untuk meningkatkan performa JavaScript, memperkecil ukuran bundle, dan membuat aplikasi web lebih cepat.'
+categories: [JavaScript, Pengembangan Web, Rekayasa Perangkat Lunak]
+tags: [Tutorial, Teknis, Praktik Terbaik]
+---
+
+_Tujuan:_ membuat aplikasi JavaScript terasa instan dengan mengirim lebih sedikit kode, mengurangi pekerjaan di main thread, dan menjalankan pekerjaan berat pada waktu yang tepat.
+
+## Apa sebenarnya arti “performa”?
+
+Sebagian besar aplikasi web yang terasa lambat terhambat oleh satu atau beberapa hal berikut:
+
+- _Beban jaringan:_ terlalu banyak JavaScript yang harus diunduh.
+- _Parsing dan kompilasi:_ browser membutuhkan waktu untuk mengubah JS menjadi kode yang dapat dijalankan.
+- _Pekerjaan di main thread:_ tugas panjang menghambat input, pengguliran, dan rendering.
+- _Memori dan garbage collection:_ alokasi serta pembersihan memori yang terlalu sering membuat tampilan tersendat.
+
+Kerangka berpikir yang berguna adalah _RPR_:
+
+- _Reduce_: kurangi kode yang dikirim.
+- _Prioritize_: prioritaskan kode yang perlu dijalankan lebih dulu.
+- _Re-schedule_: jadwalkan ulang pekerjaan berat agar tidak mengganggu momen penting.
+
+---
+
+## 1. Ukur dulu agar tidak mengoptimalkan hal yang salah
+
+Mulai dengan siklus singkat: _ukur → ubah → ukur lagi_.
+
+_Pemeriksaan cepat_
+
+- Buka DevTools → _Performance_ dan rekam interaksi nyata.
+- Cari _Long tasks_ berdurasi 50 ms, “Recalculate Style”, “Layout”, dan JS yang berat.
+- Di DevTools → _Network_, filter berdasarkan _JS_ dan cari bundle terbesar.
+
+[Core Web Vitals](https://web.dev/articles/vitals)
+
+- _LCP_ sering terpengaruh oleh JS yang menghambat rendering dan proses hidrasi.
+- _INP_ sering terpengaruh oleh tugas panjang di main thread.
+
+---
+
+## 2. Pangkas ukuran bundle secara agresif
+
+Mengirim lebih sedikit JS biasanya menjadi perubahan dengan hasil terbesar dibandingkan usaha yang dikeluarkan.
+
+_Langkah praktis_
+
+- _Hapus dependensi_ yang tidak lagi diperlukan, dan pilih utilitas kecil daripada pustaka lengkap.
+- _Gunakan ES modules_ agar bundler dapat melakukan tree-shaking secara efektif.
+- _Hindari ekspor “barrel”_ yang menghambat tree-shaking, misalnya `import { x } from 'lib'`.
+- Ganti pustaka yang berat:
+  - Pengolahan tanggal: pertimbangkan `date-fns` atau API bawaan `Intl`.
+  - Utilitas: impor dari `lodash-es` atau gunakan metode bawaan.
+
+_Buat beban bundle terlihat_
+
+- Tambahkan visualisasi bundle ke CI dan gagalkan build saat ukurannya melampaui batas yang ditetapkan.
+
+---
+
+## 3. Pisahkan kode berdasarkan rute dan interaksi
+
+Muat kode hanya saat diperlukan.
+
+_Pola yang efektif_
+
+- _Pemisahan per rute_: setiap rute mendapatkan chunk sendiri.
+- _Pemisahan per komponen_: muat UI yang jarang digunakan saat dibutuhkan, seperti modal dan panel admin.
+- _Pemisahan berdasarkan interaksi_: muat kode saat kursor berada di atas elemen atau ketika tombol masuk ke viewport.
+
+```js
+// Lazy-load a heavy feature only when used
+button.addEventListener('click', async () => {
+	const { openEditor } = await import('./editor.js');
+	openEditor();
+});
+```
+
+---
+
+## 4. Kurangi pekerjaan di main thread
+
+Pekerjaan kecil sekalipun dapat membuat tampilan tersendat jika terlalu sering diulang.
+
+_Temukan bagian yang paling sering dijalankan_
+
+- Gunakan tab Performance dan identifikasi fungsi yang dipanggil berulang kali.
+- Tambahkan `performance.mark` dan `performance.measure` di sekitar kode yang dicurigai.
+
+```js
+performance.mark('render-start');
+render();
+performance.mark('render-end');
+performance.measure('render', 'render-start', 'render-end');
+```
+
+_Perbaikan umum_
+
+- _Gunakan memoization_ untuk komputasi yang mahal.
+- _Gunakan debounce_ untuk event berfrekuensi tinggi seperti scroll, resize, dan keypress.
+- _Gunakan virtualisasi daftar_ daripada merender ribuan baris sekaligus.
+
+---
+
+## 5. Jadwalkan pekerjaan agar tidak mengganggu pengalaman pengguna
+
+Tidak semua pekerjaan harus dilakukan saat itu juga.
+
+_API dasar yang berguna_
+
+- `requestAnimationFrame` untuk pembaruan visual.
+- `requestIdleCallback` untuk pekerjaan yang tidak mendesak, dengan timeout sebagai cadangan.
+- `setTimeout(0)` untuk memberi kesempatan tugas lain berjalan saat perlu memecah tugas panjang.
+
+```js
+// Break a big task into chunks to avoid blocking input
+async function processInChunks(items, chunkSize = 200) {
+	for (let i = 0; i < items.length; i += chunkSize) {
+		process(items.slice(i, i + chunkSize));
+		await new Promise((r) => setTimeout(r, 0));
+	}
+}
+```
+
+---
+
+## 6. Gunakan Web Workers untuk komputasi berat
+
+Jika aplikasi melakukan parsing, kompresi, enkripsi, pengolahan gambar, atau transformasi data dalam jumlah besar, worker dapat menjaga INP tetap baik.
+
+_Patokan praktis_
+
+- Jika pekerjaan memakan waktu lebih dari beberapa milidetik dan berjalan selama interaksi, pertimbangkan worker.
+
+---
+
+## 7. Optimalkan skrip pihak ketiga
+
+Kode pihak ketiga sering diam-diam menjadi penyebab performa buruk.
+
+_Daftar pemeriksaan_
+
+- Audit: apakah setiap skrip analitik dan pemasaran diperlukan di setiap rute?
+- Utamakan _pelacakan di sisi server_ jika memungkinkan.
+- Muat skrip pihak ketiga _setelah_ konten utama bisa digunakan secara interaktif.
+- Gunakan `defer` untuk skrip yang tidak perlu menghambat parsing.
+
+---
+
+## 8. Ringankan proses rendering
+
+Performa JS dan performa rendering saling berkaitan.
+
+_Hindari pola yang mahal_
+
+- Membaca dan menulis DOM berulang kali dalam loop, yang memicu layout thrashing.
+- Merender ulang seluruh pohon komponen untuk pembaruan kecil.
+
+_Tips praktis_
+
+- Kelompokkan pembaruan DOM.
+- Utamakan CSS untuk animasi, dan animasikan `transform` serta `opacity`.
+
+---
+
+## 9. Gunakan cache dengan lebih cermat
+
+Cache mempercepat kunjungan ulang dan perpindahan antarrute.
+
+_Titik awal_
+
+- Tetapkan header cache yang kuat untuk aset dengan hash pada namanya, seperti `app.8c1f3.js`.
+- Gunakan service worker hanya jika Anda siap menangani pemeliharaan dan pengujiannya.
+
+---
+
+## Rencana optimasi sederhana (30–60 menit)
+
+1. Rekam trace Performance untuk satu interaksi yang lambat.
+2. Identifikasi bundle JS terberat dan tetapkan batas ukuran.
+3. Pisahkan kode untuk satu fitur yang jarang digunakan.
+4. Hapus atau ganti satu dependensi berat.
+5. Pecah satu tugas panjang menjadi beberapa bagian atau pindahkan ke worker.

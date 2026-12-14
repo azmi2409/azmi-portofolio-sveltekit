@@ -1,0 +1,53 @@
+---
+role: 'Pengembang Full Stack / Pengembang Produk'
+ownership:
+  - 'Membangun alur persiapan dan peninjauan DS-160 dalam dua bahasa.'
+  - 'Menghubungkan peninjauan dokumen, panduan foto, serta latihan wawancara melalui teks atau suara.'
+  - 'Merancang persetujuan, enkripsi, pemeriksaan kepemilikan, dan batas penyimpanan data.'
+type: 'Persiapan visa yang lebih jelas dan menjaga privasi'
+status: 'MVP hackathon'
+summary: 'Ruang kerja yang mengutamakan privasi untuk membantu pelancong Indonesia menyiapkan jawaban visa B1/B2 Amerika Serikat secara jujur, memeriksa konsistensi, dan berlatih wawancara.'
+outcome: 'Alur persiapan dua bahasa yang menyeluruh menggabungkan pertanyaan terpandu, draf yang tersimpan otomatis, alat peninjauan, dan simulasi wawancara yang disesuaikan dengan pengguna.'
+coverAlt: 'Halaman utama DIY Visa yang aktif, menampilkan alur persiapan dua bahasa dan latihan wawancara.'
+coverCaption: 'Diambil dari aplikasi DIY Visa yang aktif pada 20 September 2026.'
+---
+
+## Solusi
+
+DIY Visa berawal dari pengalaman langsung menghadapi pertanyaan DS-160 yang membingungkan. Pemohon mengerjakan setiap bagian, meninjau jawaban sendiri, menemukan kemungkinan ketidakkonsistenan, dan berlatih wawancara singkat dalam bahasa Inggris atau bahasa Indonesia.
+
+## Yang berubah
+
+MVP hackathon ini mendukung beberapa berkas persiapan pribadi, pertanyaan bersyarat, penyimpanan otomatis setiap lima detik, peninjauan yang mudah dipahami, panduan foto, serta wawancara tiga pertanyaan melalui teks atau suara. Alat pendukung mencakup audit dokumen berdasarkan persetujuan dan pilihan untuk menyimpan berkas.
+
+## Di balik solusi
+
+Server action dan penangan rute Next.js memanggil layanan kapabilitas bertipe. Supabase menangani autentikasi dan penyimpanan PostgreSQL melalui Drizzle. Vercel AI SDK terhubung ke penyedia yang kompatibel dengan OpenAI, sedangkan Vercel Blob privat menyimpan dokumen yang secara tegas dipilih untuk disimpan.
+
+### Keputusan teknis
+
+- Mengenkripsi kolom identitas dan keuangan sensitif sebelum menyimpannya di PostgreSQL.
+- Menegakkan kepemilikan berkas persiapan dan isolasi antartenan di server.
+- Meminta persetujuan untuk pemrosesan AI dan konfirmasi sebelum fakta yang diekstrak memperbarui data permohonan.
+- Menjadikan unggahan bersifat sementara secara bawaan dan menyediakan penghapusan yang jelas untuk berkas yang disimpan.
+- Memvalidasi keluaran model terhadap skema dan memperlihatkan ketidakpastian, bukan prediksi persetujuan visa.
+
+### Fitur utama
+
+- Persiapan DS-160 terpandu dengan pertanyaan bersyarat dan penyimpanan otomatis.
+- Peninjauan jawaban yang belum diisi, kronologi, salah ketik, dan konsistensi.
+- Panduan foto dan peninjauan dokumen dengan konfirmasi pelancong.
+- Latihan wawancara dua bahasa melalui teks atau suara.
+- Pengelolaan dokumen pribadi dan kebijakan masa penyimpanan bergulir.
+
+## Pelajaran yang didapat
+
+Kepercayaan harus diwujudkan dalam aturan penyimpanan, pemeriksaan izin, teks antarmuka, dan kendali pengguna. Alat persiapan yang terarah lebih berguna daripada upaya mengotomatiskan seluruh proses pemerintah.
+
+## Batasan produk
+
+DIY Visa hanya mendukung persiapan. Produk ini tidak mengirim DS-160, membayar biaya, membuat janji temu, memberikan nasihat hukum, atau memprediksi persetujuan. Permohonan resmi tetap berada di bawah kendali pelancong melalui saluran pemerintah yang berwenang. Produk ini independen dari pemerintah Amerika Serikat.
+
+## Implementasi sistem AI
+
+Layanan kapabilitas bertipe di sisi server menggunakan Vercel AI SDK dengan penyedia yang kompatibel dengan OpenAI untuk meninjau jawaban, mengaudit dokumen berdasarkan persetujuan, dan melatih wawancara dua bahasa. Keluaran model divalidasi terhadap skema; fakta yang diekstrak memerlukan konfirmasi pelancong sebelum memperbarui berkas persiapan. Pemeriksaan kepemilikan dan enkripsi kolom sensitif melindungi data yang disimpan. AI membantu persiapan, bukan pengiriman permohonan, nasihat hukum, atau prediksi persetujuan.

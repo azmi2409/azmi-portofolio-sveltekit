@@ -1,0 +1,47 @@
+---
+role: 'Pengembang Full Stack'
+ownership:
+  - 'Membangun alur transformasi foto menjadi karakter dan pembuatan ulangnya.'
+  - 'Menghubungkan pembuatan gambar dan video asinkron dengan produk berbasis kredit.'
+  - 'Menambahkan media yang dibatasi per akun dan API otomatisasi berversi.'
+type: 'Potret karakter dan video pendek berbasis AI'
+status: 'MVP'
+summary: 'Mengubah foto potret yang diunggah menjadi karakter terinspirasi anime, lalu membuat video sinematik pendek dari hasilnya. Kunjungi https://aotavatar.com.'
+outcome: 'Alur pembuatan yang berfungsi menggabungkan gaya karakter, pekerjaan latar belakang, penyimpanan media pribadi, pencatatan kredit, dan akses API.'
+coverAlt: 'Tangkapan layar halaman utama AotAvatar yang aktif, menampilkan bagian pembuka studio potret dan navigasi.'
+coverCaption: 'Tangkapan layar halaman utama yang diambil langsung dari https://aotavatar.com.'
+---
+
+## Solusi
+
+Pengguna mengunggah foto potret, memilih gaya karakter, dan mengikuti kemajuan proses hingga gambar siap. Pembuatan ulang dan sintesis video pendek melanjutkan alur kerja yang sama.
+
+## Yang berubah
+
+Aplikasi Rails ini mencakup tujuh gaya karakter, pembuatan potret asinkron, sintesis video enam detik, sistem kredit, dan API JSON berversi. Generator SVG luring mendukung verifikasi lokal tanpa memanggil penyedia AI.
+
+## Di balik solusi
+
+Devise mengelola akun, Active Storage menyimpan media sumber dan hasil, sedangkan pekerja Solid Queue menangani pembuatan gambar dan video melalui Google GenAI. Antarmukanya menggunakan palet terinspirasi militer dan tata letak editorial yang tegas.
+
+### Keputusan teknis
+
+- Menjalankan proses pembuatan yang lambat di luar permintaan web dan menampilkan kemajuan pekerjaan di antarmuka.
+- Menyimpan pencatatan kredit dan status pembuatan di basis data aplikasi.
+- Membuat bingkai papan cerita sesuai gaya sebelum melakukan sintesis video.
+- Mendukung pengembangan lokal dengan gambar prosedural sebagai alternatif.
+
+### Fitur utama
+
+- Unggah potret, pemilihan karakter, dan pembuatan ulang.
+- Pembuatan video sinematik pendek.
+- Penyimpanan media pribadi dan penggunaan berbasis kredit.
+- REST API berversi untuk otomatisasi.
+
+## Batasan produk
+
+AotAvatar merupakan proyek independen yang terinspirasi anime, tidak berafiliasi dengan atau didukung oleh pemegang hak aslinya. Tidak ada klaim metrik adopsi atau konversi di sini.
+
+## Implementasi sistem AI
+
+Google GenAI menerima foto potret yang diunggah dan arahan karakter yang dipilih melalui pekerja pembuatan di latar belakang. Bingkai papan cerita sesuai gaya dibuat sebelum sintesis video. Solid Queue menjalankan proses pembuatan yang lambat, Active Storage menyimpan media sumber dan hasil, sementara status di basis data melacak kemajuan serta kredit. Generator SVG prosedural lokal merupakan alat bantu pengembangan, bukan bukti hasil yang dibuat model.
