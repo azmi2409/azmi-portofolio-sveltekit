@@ -21,6 +21,10 @@ const posts: BlogPost[] = Object.entries(metadata)
 			typeof meta.title !== 'string' ||
 			!meta.title.trim() ||
 			typeof meta.excerpt !== 'string' ||
+			(meta.seoTitle !== undefined &&
+				(typeof meta.seoTitle !== 'string' || !meta.seoTitle.trim())) ||
+			(meta.seoDescription !== undefined &&
+				(typeof meta.seoDescription !== 'string' || !meta.seoDescription.trim())) ||
 			!['draft', 'published'].includes(String(meta.status)) ||
 			typeof meta.publishedAt !== 'string' ||
 			!Number.isFinite(Date.parse(meta.publishedAt)) ||
@@ -47,6 +51,8 @@ const posts: BlogPost[] = Object.entries(metadata)
 			slug,
 			title: meta.title,
 			excerpt: meta.excerpt,
+			seoTitle: meta.seoTitle as string | undefined,
+			seoDescription: meta.seoDescription as string | undefined,
 			status: meta.status as BlogPost['status'],
 			publishedAt: meta.publishedAt,
 			createdAt: meta.publishedAt,

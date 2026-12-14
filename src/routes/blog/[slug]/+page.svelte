@@ -1,41 +1,71 @@
 <script lang="ts">
-	import ShareImage from '#lib/components/ShareImage.svelte';
-	import { SITE } from '#lib/seo.ts';
+	import { PERSON_ID, SITE, shareCard } from '#lib/seo.ts';
 
 	let { data } = $props();
 	const { post, Content } = $derived(data);
 	const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 	const published = $derived(date.format(new Date(post.publishedAt ?? post.createdAt)));
-	const image = $derived(post.featuredImage ? new URL(post.featuredImage, SITE).href : undefined);
-	const imageWidth = $derived(post.featuredImageWidth ?? 1200);
-	const imageHeight = $derived(post.featuredImageHeight ?? 630);
-	const imageAlt = $derived(post.featuredImageAlt ?? '');
+	const canonical = $derived(`${SITE}/blog/${post.slug}`);
+	const documentTitle = $derived(post.seoTitle ?? `${post.title} — Azmi Muwahid`);
+	const description = $derived(post.seoDescription ?? post.excerpt);
+	const image = $derived(
+		post.featuredImage ? new URL(post.featuredImage, SITE).href : shareCard.url
+	);
+	const imageWidth = $derived(
+		post.featuredImage ? (post.featuredImageWidth ?? 1200) : shareCard.width
+	);
+	const imageHeight = $derived(
+		post.featuredImage ? (post.featuredImageHeight ?? 630) : shareCard.height
+	);
+	const imageAlt = $derived(
+		post.featuredImage ? (post.featuredImageAlt ?? post.title) : shareCard.alt
+	);
+	const author = {
+		'@type': 'Person',
+		'@id': PERSON_ID,
+		name: 'Azmi Muwahid',
+		url: SITE,
+		sameAs: ['https://x.com/azmikaze', 'https://github.com/azmi2409']
+	};
+	const posting = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: post.title,
+		description,
+		image,
+		datePublished: post.publishedAt ?? post.createdAt,
+		dateModified: post.updatedAt ?? post.publishedAt ?? post.createdAt,
+		author,
+		publisher: { '@type': 'Person', '@id': PERSON_ID, name: 'Azmi Muwahid', url: SITE },
+		mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+		keywords: [...post.categories, ...post.tags].join(', '),
+		url: canonical
+	});
+	const breadcrumb = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+			{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+			{ '@type': 'ListItem', position: 3, name: post.title, item: canonical }
+		]
+	});
 </script>
 
 <svelte:head>
-	<!-- Primary Meta -->
-	<title>{post.title} — Azmi Muwahid</title>
-	<meta
-		name="description"
-		content={post.excerpt || `Read "${post.title}" on Azmi Muwahid's blog.`}
-	/>
-	<link rel="canonical" href="https://azmi.web.id/blog/{post.slug}" />
+	<title>{documentTitle}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
 
-	<!-- Open Graph: article -->
 	<meta property="og:type" content="article" />
 	<meta property="og:site_name" content="Azmi Muwahid" />
-	<meta property="og:title" content="{post.title} — Azmi Muwahid" />
-	<meta
-		property="og:description"
-		content={post.excerpt || `Read "${post.title}" on Azmi Muwahid's blog.`}
-	/>
-	<meta property="og:url" content="https://azmi.web.id/blog/{post.slug}" />
-	{#if image}
-		<meta property="og:image" content={image} />
-		<meta property="og:image:width" content={String(imageWidth)} />
-		<meta property="og:image:height" content={String(imageHeight)} />
-		{#if imageAlt}<meta property="og:image:alt" content={imageAlt} />{/if}
-	{/if}
+	<meta property="og:title" content={documentTitle} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content={image} />
+	<meta property="og:image:width" content={String(imageWidth)} />
+	<meta property="og:image:height" content={String(imageHeight)} />
+	<meta property="og:image:alt" content={imageAlt} />
 	{#if post.publishedAt}
 		<meta property="article:published_time" content={post.publishedAt} />
 	{/if}
@@ -47,53 +77,15 @@
 	{/each}
 	<meta property="article:author" content="Azmi Muwahid" />
 
-	<!-- Twitter Card -->
-	<meta name="twitter:card" content={post.featuredImage ? 'summary_large_image' : 'summary'} />
-	<meta name="twitter:title" content="{post.title} — Azmi Muwahid" />
-	<meta
-		name="twitter:description"
-		content={post.excerpt || `Read "${post.title}" on Azmi Muwahid's blog.`}
-	/>
-	{#if image}
-		<meta name="twitter:image" content={image} />
-		{#if imageAlt}<meta name="twitter:image:alt" content={imageAlt} />{/if}
-	{/if}
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={documentTitle} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={image} />
+	<meta name="twitter:image:alt" content={imageAlt} />
 
-	<!-- JSON-LD: BlogPosting -->
-	{@html `<script type="application/ld+json">${JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'BlogPosting',
-		headline: post.title,
-		description: post.excerpt ?? '',
-		url: `https://azmi.web.id/blog/${post.slug}`,
-		datePublished: post.publishedAt ?? post.createdAt,
-		dateModified: post.updatedAt ?? post.publishedAt ?? post.createdAt,
-		image: image ?? null,
-		keywords: [...post.categories, ...post.tags].join(', '),
-		author: { '@id': 'https://azmi.web.id/#person' },
-		publisher: { '@id': 'https://azmi.web.id/#person' },
-		isPartOf: { '@id': 'https://azmi.web.id/blog#blog' },
-		mainEntityOfPage: {
-			'@type': 'WebPage',
-			'@id': `https://azmi.web.id/blog/${post.slug}`
-		},
-		breadcrumb: {
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://azmi.web.id' },
-				{ '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://azmi.web.id/blog' },
-				{
-					'@type': 'ListItem',
-					position: 3,
-					name: post.title,
-					item: `https://azmi.web.id/blog/${post.slug}`
-				}
-			]
-		}
-	})}</script>`}
+	{@html `<script type="application/ld+json">${JSON.stringify(posting)}<\/script>`}
+	{@html `<script type="application/ld+json">${JSON.stringify(breadcrumb)}<\/script>`}
 </svelte:head>
-
-{#if !post.featuredImage}<ShareImage />{/if}
 
 <article>
 	<section class="mast">
@@ -116,7 +108,7 @@
 		<img
 			class="cover"
 			src={post.featuredImage}
-			alt={imageAlt}
+			alt={post.featuredImageAlt ?? ''}
 			width={imageWidth}
 			height={imageHeight}
 			fetchpriority="high"
