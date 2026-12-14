@@ -164,8 +164,8 @@ try {
 		'/projects/futurelab-ai-workflows',
 		'/id/proyek/futurelab-ai-workflows',
 		'/id/blog/building-modern-blog-sveltekit',
-		'/id/about',
-		'/id/services',
+		'/id/proyek/unknown-seo-check',
+		'/id/aboutx',
 		'/id/unknown-seo-check',
 		'/unknown-seo-check'
 	]) {
@@ -181,7 +181,13 @@ try {
 		['/id/proyek/kilatbot/', '/id/proyek/kilatbot'],
 		['/id/proyek/kilat-host', '/id/proyek/kilatbot'],
 		['/projects/kilat-host', '/projects/kilatbot'],
-		['/projects/kilat-store/', '/projects/kilatbot']
+		['/projects/kilat-store/', '/projects/kilatbot'],
+		['/id/about', '/id/tentang'],
+		['/id/services/', '/id/layanan'],
+		['/id/contact', '/id/kontak'],
+		['/id/projects', '/id/proyek'],
+		['/id/projects/kilatbot', '/id/proyek/kilatbot'],
+		['/id/projects/kilat-store', '/id/proyek/kilatbot']
 	]) {
 		const r = await fetch(base + path + '?ref=test', { redirect: 'manual' });
 		assert.ok([301, 308].includes(r.status), path);
