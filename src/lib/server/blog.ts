@@ -32,7 +32,12 @@ const posts: BlogPost[] = Object.entries(metadata)
 				(typeof meta.updatedAt !== 'string' || !Number.isFinite(Date.parse(meta.updatedAt)))) ||
 			(meta.featuredImage !== undefined &&
 				(typeof meta.featuredImage !== 'string' ||
-					!/^(https:\/\/|\/(?!\/))/.test(meta.featuredImage)))
+					!/^(https:\/\/|\/(?!\/))/.test(meta.featuredImage))) ||
+			(meta.featuredImageAlt !== undefined && typeof meta.featuredImageAlt !== 'string') ||
+			(meta.featuredImageWidth !== undefined &&
+				(!Number.isInteger(meta.featuredImageWidth) || (meta.featuredImageWidth as number) <= 0)) ||
+			(meta.featuredImageHeight !== undefined &&
+				(!Number.isInteger(meta.featuredImageHeight) || (meta.featuredImageHeight as number) <= 0))
 		) {
 			throw new Error(`Invalid blog frontmatter: ${path}`);
 		}
@@ -49,6 +54,9 @@ const posts: BlogPost[] = Object.entries(metadata)
 			categories: meta.categories as string[],
 			tags: meta.tags as string[],
 			featuredImage: meta.featuredImage as string | undefined,
+			featuredImageAlt: meta.featuredImageAlt as string | undefined,
+			featuredImageWidth: meta.featuredImageWidth as number | undefined,
+			featuredImageHeight: meta.featuredImageHeight as number | undefined,
 			readingTime: Math.max(1, Math.ceil((body.match(/\S+/g)?.length ?? 0) / 200))
 		};
 	})

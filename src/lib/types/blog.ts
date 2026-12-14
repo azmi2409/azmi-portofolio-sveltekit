@@ -5,6 +5,9 @@ export interface BlogPost {
 	title: string;
 	excerpt: string;
 	featuredImage?: string;
+	featuredImageAlt?: string;
+	featuredImageWidth?: number;
+	featuredImageHeight?: number;
 	categories: string[];
 	tags: string[];
 	status: 'draft' | 'published';
