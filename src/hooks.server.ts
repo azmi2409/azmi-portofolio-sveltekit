@@ -16,13 +16,21 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const { url } = event;
 	const path =
 		event.route.id === '/projects/[slug]' ? url.pathname.replace(/\/$/, '') : url.pathname;
-	const moved = MOVED[deLocalizeUrl(url).pathname];
+	// English section names typed under /id (e.g. /id/about) resolve to the Indonesian page.
+	const englishUnderId = /^\/id(\/(?:about|services|contact|projects(?:\/[^/]+)?))\/?$/.exec(
+		url.pathname
+	)?.[1];
+	const moved =
+		MOVED[deLocalizeUrl(url).pathname] ??
+		(englishUnderId && (MOVED[englishUnderId] ?? englishUnderId));
 	const wrongHost = url.hostname === `www.${CANONICAL_HOST}`;
 
 	if (moved || wrongHost) {
 		const target = new URL(`https://${CANONICAL_HOST}`);
 		target.pathname = moved
-			? localizeUrl(target.origin + moved, { locale: extractLocaleFromUrl(url) ?? 'en' }).pathname
+			? localizeUrl(target.origin + moved, {
+					locale: englishUnderId ? 'id' : (extractLocaleFromUrl(url) ?? 'en')
+				}).pathname
 			: path;
 		target.search = url.search;
 		redirect(301, target.href, { external: [target.origin] });

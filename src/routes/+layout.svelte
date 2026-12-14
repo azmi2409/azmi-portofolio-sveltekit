@@ -148,6 +148,9 @@
 	{/if}
 	<meta property="og:site_name" content="Azmi Muwahid" />
 	<meta property="og:locale" content={indonesian ? 'id_ID' : 'en_US'} />
+	{#if page.status === 200 && page.data.translated !== false}
+		<meta property="og:locale:alternate" content={indonesian ? 'en_US' : 'id_ID'} />
+	{/if}
 	<meta name="twitter:site" content="@azmikaze" />
 	<meta name="twitter:creator" content="@azmikaze" />
 	{@html `<script type="application/ld+json">${JSON.stringify(personSchema)}<\/script>`}

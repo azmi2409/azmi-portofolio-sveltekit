@@ -1,8 +1,10 @@
-import { inject, pageview } from '@vercel/analytics';
+import { inject, pageview, track } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { onMount } from 'svelte';
 import { page } from '$app/state';
 import { dev } from '$app/env';
+
+export const LANGUAGE_SWITCH_KEY = 'language-switch';
 
 // The packages' `/sveltekit` entries import `$app/stores`, which SvelteKit 3 removed.
 // This does what they did, reading the route from `$app/state`. Call during component init.
@@ -25,6 +27,17 @@ export function vercelObservability() {
 			{ route: page.route.id, framework: 'sveltekit', basePath },
 			config
 		);
+		// The language switch reloads the page, which can drop an event sent on click,
+		// so the destination page reports it.
+		try {
+			const to = sessionStorage.getItem(LANGUAGE_SWITCH_KEY);
+			if (to) {
+				sessionStorage.removeItem(LANGUAGE_SWITCH_KEY);
+				track('language_switch', { to });
+			}
+		} catch {
+			// Storage blocked: the switch still works, it just goes uncounted.
+		}
 	});
 
 	$effect(() => {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { track } from '@vercel/analytics';
+	import { LANGUAGE_SWITCH_KEY } from '#lib/vercel.svelte.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, locales } from '#lib/paraglide/runtime.js';
 	import { href } from '#lib/i18n.ts';
@@ -21,7 +21,13 @@
 					hreflang={lang}
 					aria-label={lang === 'id' ? 'ID — Bahasa Indonesia' : 'EN — English'}
 					data-sveltekit-reload
-					onclick={() => track('language_switch', { to: lang })}
+					onclick={() => {
+						try {
+							sessionStorage.setItem(LANGUAGE_SWITCH_KEY, lang);
+						} catch {
+							// Storage blocked: navigate anyway, uncounted.
+						}
+					}}
 				>
 					{lang}
 				</a>
