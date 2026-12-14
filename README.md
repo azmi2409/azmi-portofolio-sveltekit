@@ -11,6 +11,12 @@ yarn dev
 
 Project and blog filenames under `src/content/{projects,blog}` become slugs. Keep unpublished MDX in the corresponding `drafts/` subfolder, outside the client import globs. Never commit confidential material. For publication move reviewed files up one level and set `published: true` for projects or `status: published` for articles. Maintain meaningful project dates in `src/lib/server/projects.ts`, post `updatedAt` in frontmatter and fixed-page dates in `src/routes/sitemap.xml/+server.ts`. Keep product terms on the product site.
 
+## English and Indonesian
+
+English URLs stay unprefixed. `/id` uses Indonesian, with translated section paths defined in `project.inlang/paraglide.config.ts`. The header switch reloads the corresponding URL; no cookies, IP redirects or runtime translation requests. Paraglide generates `src/lib/paraglide` from `messages/en.json` and `messages/id.json` on dev, check and build. Edit the catalogs together, not the generated files.
+
+For an Indonesian article or project, add `id/<same-slug>.mdx` under the original's content folder. Translate the entire body and all editorial fields from the corresponding example. Keep links localized. Dates, publication status, repository URLs and assets come from the English original. Until the translation exists, the English entry has no language switch or alternate and is absent from Indonesian listings. Leave unfinished translations outside the `id/` glob.
+
 ## Release
 
 1. Run `yarn run check`, `yarn lint`, `yarn build`, then `yarn preview --host 127.0.0.1`.

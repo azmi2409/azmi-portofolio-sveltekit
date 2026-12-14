@@ -68,15 +68,17 @@ try {
 			const schema = (type) => nodes.find((node) => node['@type'] === type);
 			const person = site + '/#person';
 			check(schema('Person')['@id'] === person && schema('WebSite').author['@id'] === person, path);
-			if (path === '/') check(one('h1').textContent.includes('Azmi Muwahid'), path);
-			if (path === '/about') check(schema('ProfilePage').mainEntity['@id'] === person, path);
-			if (path.startsWith('/blog/'))
+			if (path === '/' || path === '/id')
+				check(one('h1').textContent.includes('Azmi Muwahid'), path);
+			if (path === '/about' || path === '/id/tentang')
+				check(schema('ProfilePage').mainEntity['@id'] === person, path);
+			if (/^\/(id\/)?blog\//.test(path))
 				check(
 					schema('BlogPosting').author['@id'] === person &&
 						one('article time:first-of-type').dateTime === schema('BlogPosting').datePublished,
 					path
 				);
-			if (path === '/faq') {
+			if (path === '/faq' || path === '/id/faq') {
 				const clean = (text) =>
 					text
 						.replace(/\s+/g, ' ')
@@ -90,10 +92,43 @@ try {
 				for (const [lang, route] of Object.entries({ en: '/services', id: '/id/layanan' }))
 					check(one(`link[hreflang=${lang}]`).href === site + route, path);
 			}
-			check(doc.documentElement.lang === (path === '/id/layanan' ? 'id' : 'en'), path);
+			const lang = /^\/id(\/|$)/.test(path) ? 'id' : 'en';
+			check(doc.documentElement.lang === lang, path);
+			check(
+				one('meta[property="og:locale"]').content === (lang === 'id' ? 'id_ID' : 'en_US'),
+				path
+			);
+			const alternate = (code) => one(`link[hreflang="${code}"]`).href;
+			if (
+				lang === 'id' ||
+				doc.querySelector('link[hreflang]') ||
+				!/^\/(blog|projects)\//.test(path)
+			) {
+				const other = lang === 'id' ? 'en' : 'id';
+				check(alternate(lang) === url && alternate('x-default') === alternate('en'), path);
+				check(
+					alternate(other) !== url && urls.includes(alternate(other)),
+					`missing alternate ${path}`
+				);
+				check(
+					one(`header a[hreflang="${other}"]`).getAttribute('href') ===
+						new URL(alternate(other)).pathname,
+					`switch ${path}`
+				);
+			}
 			for (const img of doc.querySelectorAll('img,meta[property="og:image"]')) {
 				const src = new URL(img.getAttribute('src') ?? img.content, url);
 				if (src.origin === site) images.add(src.pathname);
+			}
+		}
+		for (const [path, doc] of pages) {
+			for (const link of doc.querySelectorAll('link[hreflang]')) {
+				const other = pages.get(new URL(link.href).pathname);
+				check(
+					other?.querySelector(`link[hreflang="${doc.documentElement.lang}"]`)?.href ===
+						site + path,
+					`nonreciprocal ${path}`
+				);
 			}
 		}
 		const seen = new Set(['/']);
@@ -102,6 +137,12 @@ try {
 				const url = new URL(link.getAttribute('href'), site + path);
 				if (url.origin !== site) continue;
 				const target = pages.get(url.pathname);
+				check(
+					!target ||
+						target.documentElement.lang === pages.get(path).documentElement.lang ||
+						link.hasAttribute('hreflang'),
+					`unmarked language change ${path}: ${url}`
+				);
 				check(
 					target && (!url.hash || target.getElementById(decodeURIComponent(url.hash.slice(1)))),
 					`${path}: ${url}`
@@ -121,6 +162,11 @@ try {
 		'/blog/building-modern-blog-sveltekit',
 		'/blog/career-lessons-senior-developer',
 		'/projects/futurelab-ai-workflows',
+		'/id/proyek/futurelab-ai-workflows',
+		'/id/blog/building-modern-blog-sveltekit',
+		'/id/about',
+		'/id/services',
+		'/id/unknown-seo-check',
 		'/unknown-seo-check'
 	]) {
 		const r = await fetch(base + path);
@@ -130,6 +176,10 @@ try {
 	for (const [path, target] of [
 		['/about/', '/about'],
 		['/projects/kilatbot/', '/projects/kilatbot'],
+		['/id/', '/id'],
+		['/id/tentang/', '/id/tentang'],
+		['/id/proyek/kilatbot/', '/id/proyek/kilatbot'],
+		['/id/proyek/kilat-host', '/id/proyek/kilatbot'],
 		['/projects/kilat-host', '/projects/kilatbot'],
 		['/projects/kilat-store/', '/projects/kilatbot']
 	]) {
