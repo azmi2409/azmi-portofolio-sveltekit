@@ -3,12 +3,13 @@
 	import DotWave from '#lib/components/DotWave.svelte';
 	import HeroDots from '#lib/components/HeroDots.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { href } from '#lib/i18n.ts';
 
 	let { data } = $props();
 
-	const title = 'Azmi Muwahid | AI Engineer & Automation Consultant in Indonesia';
-	const description =
-		'Azmi Muwahid is an AI engineer, automation consultant and founder of KilatBot in Bogor, Indonesia. Explore his AI agents, Rails projects and open-source work.';
+	const title = $derived(m.profile_home_title());
+	const description = $derived(m.profile_home_description());
 	const nameWords = [
 		{ text: 'Azmi', italic: false },
 		{ text: 'Muwahid', italic: true }
@@ -31,38 +32,38 @@
 			letter.style.setProperty('--pull', '0');
 	}
 
-	const ossLibraries = [
+	const ossLibraries = $derived([
 		{ name: 'Forge', url: '/projects/forge-suite' },
 		{ name: 'Kilat Artifact', url: '/projects/kilat-artifact' },
 		{ name: 'pocketbase-ruby', url: '/projects/pocketbase-ruby' },
-		{ name: 'QRIS gems', url: '/projects/indonesian-qris-gems' }
-	];
+		{ name: m.profile_home_qris_gems(), url: '/projects/indonesian-qris-gems' }
+	]);
 
 	// Condensed from "How I work" on /about.
-	const steps = [
+	const steps = $derived([
 		{
-			title: 'Follow one task',
-			text: 'See how the work gets done today and where time or money is lost. Sometimes AI helps; sometimes connecting tools or simplifying the process is the better answer.'
+			title: m.profile_step_follow_title(),
+			text: m.profile_step_follow_text()
 		},
 		{
-			title: 'Agree what to measure',
-			text: 'Time per task, cost per order, missed follow-ups or response time, agreed before anything is built.'
+			title: m.profile_step_measure_title(),
+			text: m.profile_step_measure_text()
 		},
 		{
-			title: 'Test, then expand',
-			text: 'Ship a focused improvement with the people who will use it, then roll it out. One partner from first call to rollout.'
+			title: m.profile_step_test_title(),
+			text: m.profile_step_test_text()
 		}
-	];
+	]);
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
-	<link rel="canonical" href="https://azmi.web.id/" />
+	<link rel="canonical" href={`https://azmi.web.id${href('/')}`} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://azmi.web.id/" />
+	<meta property="og:url" content={`https://azmi.web.id${href('/')}`} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
@@ -79,7 +80,7 @@
 		onpointermove={onNameMove}
 		onpointerleave={onNameLeave}
 	>
-		<span class="sr-only">Azmi Muwahid — AI Engineer &amp; Automation Consultant</span>
+		<span class="sr-only">{m.profile_home_accessible_heading()}</span>
 		<span class="name" aria-hidden="true">
 			{#each nameWords as word, w (word.text)}{w ? ' ' : ''}<span
 					class="word"
@@ -92,26 +93,28 @@
 	</h1>
 	<div class="intro">
 		<p>
-			I build AI tools that give small teams more time for their work. Senior Software Engineer at
-			<OrgLink org="futurelab" />, founder of <OrgLink org="kilatbot" />, builder of
+			{m.profile_home_intro()}
+			<OrgLink org="futurelab" />, {m.profile_founder_of()}
+			<OrgLink org="kilatbot" />, {m.profile_builder_of()}
 			<OrgLink org="aiclipper" label="AIClipper" />.
 		</p>
 		<span class="mono">
-			<a class="inline" href="/services">AI &amp; automation consulting</a><br />Bogor, Indonesia
+			<a class="inline" href={href('/services')}>{m.profile_home_consulting()}</a><br />Bogor,
+			Indonesia
 		</span>
 	</div>
 </section>
 
 <section id="work" aria-labelledby="work-heading">
 	<div class="sectionhead mono">
-		<h2 id="work-heading" class="mono">Selected work</h2>
-		<span>Products I build and run</span>
+		<h2 id="work-heading" class="mono">{m.profile_selected_work()}</h2>
+		<span>{m.profile_home_products()}</span>
 	</div>
 
 	<article class="feature">
 		<DotWave class="feature-field" />
 		<div class="feature-copy">
-			<span class="mono">AI agents for small teams</span>
+			<span class="mono">{m.profile_home_small_teams()}</span>
 			<h3>
 				<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
 					<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
@@ -119,9 +122,9 @@
 					/>
 				</svg>KilatBot
 			</h3>
-			<p>From a quick voice note to a brief your team can use.</p>
+			<p>{m.profile_home_kilatbot_summary()}</p>
 			<p class="feature-links">
-				<a class="textbtn" href="/projects/kilatbot">Read the case study</a>
+				<a class="textbtn" href={href('/projects/kilatbot')}>{m.profile_read_case_study()}</a>
 				<a class="textbtn" href="https://kilat.host" target="_blank" rel="noreferrer">kilat.host</a>
 			</p>
 		</div>
@@ -132,12 +135,12 @@
 						d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
 					/>
 				</svg>
-				<span class="mono">Owner chat on kilat.host</span>
+				<span class="mono">{m.profile_home_owner_chat()}</span>
 			</figcaption>
 			<img
 				class="chat-light"
 				src="/images/projects/kilatbot-chat-light.webp"
-				alt="A KilatBot chat: the owner asks a question and the agent answers."
+				alt={m.profile_home_chat_alt()}
 				width="910"
 				height="800"
 				loading="lazy"
@@ -146,7 +149,7 @@
 			<img
 				class="chat-dark"
 				src="/images/projects/kilatbot-chat-dark.webp"
-				alt="A KilatBot chat: the owner asks a question and the agent answers."
+				alt={m.profile_home_chat_alt()}
 				width="910"
 				height="800"
 				loading="lazy"
@@ -158,7 +161,7 @@
 	<article class="feature clipper">
 		<DotWave class="feature-field" />
 		<div class="feature-copy">
-			<span class="mono">AI video clipping · MCP</span>
+			<span class="mono">{m.profile_home_video_clipping()}</span>
 			<h3>
 				<img
 					class="mark"
@@ -168,9 +171,11 @@
 					height="64"
 				/>AIClipper
 			</h3>
-			<p>One long recording in. Ranked, captioned Shorts, Reels and TikToks out.</p>
+			<p>{m.profile_home_clipper_summary()}</p>
 			<p class="feature-links">
-				<a class="textbtn" href="/projects/ai-clipper-video">Read the case study</a>
+				<a class="textbtn" href={href('/projects/ai-clipper-video')}>
+					{m.profile_read_case_study()}
+				</a>
 				<a class="textbtn" href="https://aiclipper.video" target="_blank" rel="noreferrer">
 					aiclipper.video
 				</a>
@@ -179,43 +184,44 @@
 		<figure class="shot">
 			<img
 				src="/images/projects/aiclipper-studio.webp"
-				alt="AIClipper.video clip studio: a finished project with three ranked clips scored 94, 91 and 88, beside a vertical preview."
+				alt={m.profile_home_clipper_alt()}
 				width="1160"
 				height="530"
 				loading="lazy"
 				decoding="async"
 			/>
-			<figcaption class="mono">7 layouts · AI moment scoring · agent-ready via MCP</figcaption>
+			<figcaption class="mono">{m.profile_home_clipper_caption()}</figcaption>
 		</figure>
 	</article>
 
 	<article class="future">
 		<div>
-			<span class="mono">FutureLab · Senior Software Engineer since 2023</span>
-			<h3>Cloud and AI for a mentoring platform</h3>
-			<a class="textbtn" href="/about#today">More on FutureLab</a>
+			<span class="mono">{m.profile_home_futurelab_role()}</span>
+			<h3>{m.profile_home_futurelab_heading()}</h3>
+			<a class="textbtn" href={href('/about#today')}>{m.profile_home_futurelab_more()}</a>
 		</div>
 		<dl class="figures">
 			<div>
-				<dt class="mono">Cloud infrastructure and deployment</dt>
+				<dt class="mono">{m.profile_home_cloud_infrastructure()}</dt>
 				<dd class="figure">AWS</dd>
 			</div>
 			<div>
-				<dt class="mono">Mentoring session summaries</dt>
-				<dd class="figure">AI agents</dd>
+				<dt class="mono">{m.profile_home_mentoring_summaries()}</dt>
+				<dd class="figure">{m.profile_home_ai_agents()}</dd>
 			</div>
 		</dl>
 	</article>
 
-	<a class="archive-cta" href="/projects">
-		Explore the work archive <span class="mono">{data.projectCount} projects</span>
+	<a class="archive-cta" href={href('/projects')}>
+		{m.profile_home_explore_archive()}
+		<span class="mono">{m.profile_project_count({ count: data.projectCount })}</span>
 	</a>
 </section>
 
 <section id="approach" class="approach" aria-labelledby="approach-heading">
 	<div class="sectionhead mono">
-		<h2 id="approach-heading" class="mono">How I work with teams</h2>
-		<span>6+ years remote · Malaysia, Singapore and beyond</span>
+		<h2 id="approach-heading" class="mono">{m.profile_home_approach_heading()}</h2>
+		<span>{m.profile_home_remote_experience()}</span>
 	</div>
 	<ol>
 		{#each steps as step, index (step.title)}
@@ -229,25 +235,26 @@
 </section>
 
 <section id="about" class="about" aria-labelledby="about-heading">
-	<h2 id="about-heading">About Azmi</h2>
+	<h2 id="about-heading">{m.profile_home_about_heading()}</h2>
 	<p>
-		A full-stack engineer in Bogor, working mostly in Rails, TypeScript and Go. Alongside FutureLab
-		and KilatBot, I take freelance work through <OrgLink org="toptal" /> and
-		<OrgLink org="turing" />, and earlier built the main app interface at
+		{m.profile_home_about_intro()}
+		<OrgLink org="toptal" />
+		{m.profile_and()}
+		<OrgLink org="turing" />, {m.profile_home_about_previous()}
 		<OrgLink org="automa8e" />.
 	</p>
 	<p class="oss">
-		Open source:
-		{#each ossLibraries as lib, index (lib.url)}<a href={lib.url} class="inline">
+		{m.profile_open_source_label()}
+		{#each ossLibraries as lib, index (lib.url)}<a href={href(lib.url)} class="inline">
 				{lib.name}
-			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. See
-		<a class="inline" href="/about#open-source">my merged pull requests</a>.
+			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. {m.profile_see()}
+		<a class="inline" href={href('/about#open-source')}>{m.profile_home_merged_prs()}</a>.
 	</p>
-	<a class="textbtn" href="/about">More about Azmi</a>
+	<a class="textbtn" href={href('/about')}>{m.profile_home_more_about()}</a>
 </section>
 
-<a class="archive-cta talk" href="/contact">
-	What is taking your team more time or money than it should? <span class="mono">Let’s talk</span>
+<a class="archive-cta talk" href={href('/contact')}>
+	{m.profile_improvement_question()} <span class="mono">{m.profile_lets_talk()}</span>
 </a>
 
 <style>

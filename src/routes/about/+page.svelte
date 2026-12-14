@@ -4,83 +4,87 @@
 	import { personRef, WEBSITE_ID } from '#lib/seo.ts';
 	import { upstream } from '#lib/data/upstream.ts';
 	import type { OrgKey } from '#lib/data/orgs.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { href } from '#lib/i18n.ts';
 
-	const history: { org: OrgKey; role: string; when: string; note: string }[] = [
+	const history: { org: OrgKey; role: string; when: string; note: string }[] = $derived([
 		{
 			org: 'futurelab',
-			role: 'Senior Software Engineer',
-			when: 'Feb 2023 – present',
-			note: 'Own the cloud and deployment pipeline, keep the Rails platform running, and build AI agents that turn mentoring sessions into notes, reports and follow-ups.'
+			role: m.profile_role_senior(),
+			when: m.profile_date_futurelab(),
+			note: m.profile_history_futurelab()
 		},
 		{
 			org: 'kilatinovasi',
-			role: 'Founder',
-			when: '2026 – present',
-			note: 'Building KilatBot, also known as KilatHost: AI agents for small business owners. An Indonesian PT Perseorangan based in Bogor.'
+			role: m.profile_role_founder(),
+			when: m.profile_date_kilat(),
+			note: m.profile_history_kilat()
 		},
 		{
 			org: 'toptal',
-			role: 'Freelance Full Stack Developer',
-			when: 'Oct 2025 – present',
-			note: 'Working with global clients through the Toptal talent network.'
+			role: m.profile_role_freelance(),
+			when: m.profile_date_toptal(),
+			note: m.profile_history_toptal()
 		},
 		{
 			org: 'turing',
-			role: 'Freelance Full Stack Developer',
-			when: '2023 – present',
-			note: 'Delivering full-stack solutions for international clients through the Turing network.'
+			role: m.profile_role_freelance(),
+			when: m.profile_date_turing(),
+			note: m.profile_history_turing()
 		},
 		{
 			org: 'automa8e',
-			role: 'React Developer',
-			when: 'Jul 2022 – Feb 2025',
-			note: 'Built the main application interface for a Singapore-based company.'
+			role: m.profile_role_react(),
+			when: m.profile_date_automa(),
+			note: m.profile_history_automa()
 		},
 		{
 			org: 'embreo',
-			role: 'Full Stack Developer',
-			when: 'Jun 2022 – Feb 2023',
-			note: 'Turned client requirements into web applications and managed the testing and release environment.'
+			role: m.profile_role_fullstack(),
+			when: m.profile_date_embreo(),
+			note: m.profile_history_embreo()
 		}
-	];
+	]);
 </script>
 
 <svelte:head>
-	<title>About Azmi Muwahid — AI & Automation Consultant</title>
-	<meta
-		name="description"
-		content="Azmi Muwahid is a Senior Software Engineer at FutureLab (February 2023–present) and founder of KilatBot (KilatHost) through PT Kilat Inovasi Cerdas."
-	/>
-	<link rel="canonical" href="https://azmi.web.id/about" />
-	<meta property="og:title" content="About Azmi Muwahid — AI & Automation Consultant" />
-	<meta
-		property="og:description"
-		content="Senior Software Engineer at FutureLab and founder of KilatBot, AI agents for small business owners."
-	/>
-	<meta property="og:url" content="https://azmi.web.id/about" />
+	<title>{m.profile_about_title()}</title>
+	<meta name="description" content={m.profile_about_description()} />
+	<link rel="canonical" href={`https://azmi.web.id${href('/about')}`} />
+	<meta property="og:title" content={m.profile_about_title()} />
+	<meta property="og:description" content={m.profile_about_social_description()} />
+	<meta property="og:url" content={`https://azmi.web.id${href('/about')}`} />
 	<meta property="og:type" content="profile" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="About Azmi Muwahid — AI & Automation Consultant" />
-	<meta
-		name="twitter:description"
-		content="Senior Software Engineer at FutureLab and founder of KilatBot, AI agents for small business owners."
-	/>
+	<meta name="twitter:title" content={m.profile_about_title()} />
+	<meta name="twitter:description" content={m.profile_about_social_description()} />
 
 	<!-- JSON-LD: ProfilePage + BreadcrumbList -->
 	{@html `<script type="application/ld+json">${JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
-		name: 'About Azmi Muwahid',
-		url: 'https://azmi.web.id/about',
-		description:
-			'Senior Software Engineer at FutureLab.my (February 2023–present) and founder of KilatBot, which he leads through PT Kilat Inovasi Cerdas.',
+		name: m.profile_about_schema_name(),
+		url: `https://azmi.web.id${href('/about')}`,
+		inLanguage: getLocale(),
+		description: m.profile_about_schema_description(),
 		mainEntity: personRef,
 		isPartOf: { '@id': WEBSITE_ID },
 		breadcrumb: {
 			'@type': 'BreadcrumbList',
 			itemListElement: [
-				{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://azmi.web.id' },
-				{ '@type': 'ListItem', position: 2, name: 'About', item: 'https://azmi.web.id/about' }
+				{
+					'@type': 'ListItem',
+					position: 1,
+					name: m.profile_home(),
+					item: `https://azmi.web.id${href('/')}`
+				},
+				{
+					'@type': 'ListItem',
+					position: 2,
+					name: m.profile_about(),
+					item: `https://azmi.web.id${href('/about')}`
+				}
 			]
 		}
 	})}<\/script>`}
@@ -90,18 +94,17 @@
 
 <div class="about-top">
 	<section class="mast">
-		<p class="mono">About</p>
+		<p class="mono">{m.profile_about()}</p>
 		<h1>Azmi Muwahid<span class="period">.</span></h1>
 		<p class="deck">
-			I’m an AI engineer and automation consultant in Bogor, Indonesia. I build AI agents at
-			FutureLab and founded KilatBot.
+			{m.profile_about_deck()}
 		</p>
 	</section>
 
 	<figure class="portrait">
 		<img
 			src="/assets/profile.webp"
-			alt="Azmi Muwahid outside the Amazon Spheres in Seattle"
+			alt={m.profile_about_portrait_alt()}
 			width="819"
 			height="1024"
 			fetchpriority="high"
@@ -111,63 +114,58 @@
 </div>
 
 <section class="editorial">
-	<h2 id="today">Today</h2>
+	<h2 id="today">{m.profile_today()}</h2>
 	<div>
 		<p>
-			I’m a Senior Software Engineer at <OrgLink org="futurelab" label="FutureLab.my" /> (February 2023–present)
-			and founder of <OrgLink org="kilatbot" />. I founded KilatBot in 2026 and lead its development
-			through PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor.
+			{m.profile_about_today_intro()}
+			<OrgLink org="futurelab" label="FutureLab.my" />
+			{m.profile_about_today_founder()}
+			<OrgLink org="kilatbot" />. {m.profile_about_today_kilat()}
 		</p>
 		<p>
-			FutureLab is a corporate mentoring and coaching platform in Kuala Lumpur. HR and L&D teams use
-			it to design programmes, match mentors and mentees, run sessions and measure outcomes, from
-			one cohort to a whole organisation. I own its cloud and deployment pipeline, keep the Rails
-			platform running, and build the AI that turns mentoring sessions into notes, reports and
-			follow-ups.
+			{m.profile_about_futurelab()}
 		</p>
 		<p>
-			KilatBot gives businesses AI agents they shape to their own work, with memory, schedules, a
-			browser and computer of their own, and approval over anything risky. The
-			<a class="inline" href="/projects/kilatbot">KilatBot case study</a> has the full picture.
+			{m.profile_about_kilatbot()}
+			<a class="inline" href={href('/projects/kilatbot')}>{m.profile_about_kilatbot_case()}</a>
+			{m.profile_about_full_picture()}
 		</p>
 		<p>
-			I also build <OrgLink org="aiclipper" />, which turns a long recording into ranked, captioned
-			short clips, from the web app or from an AI agent over MCP. See the
-			<a class="inline" href="/projects/ai-clipper-video">AIClipper case study</a>.
-		</p>
-	</div>
-</section>
-
-<section class="editorial">
-	<h2>How I work</h2>
-	<div>
-		<p>
-			I start by following one task through the team: how work gets done today, where time or money
-			is lost, and what people need. Sometimes AI helps. Sometimes connecting existing tools or
-			simplifying a process is the better answer.
-		</p>
-		<p>
-			Before building, we agree on what to measure: time spent per task, cost per order, fewer
-			missed follow-ups, or faster customer responses. Then we test a focused improvement with the
-			people who will use it before expanding it. You get one partner from the first conversation
-			through building, testing and rollout. See <a class="inline" href="/services">
-				consulting examples and deliverables
+			{m.profile_about_also_build()}
+			<OrgLink org="aiclipper" />, {m.profile_about_aiclipper()}
+			<a class="inline" href={href('/projects/ai-clipper-video')}>
+				{m.profile_about_aiclipper_case()}
 			</a>.
 		</p>
 	</div>
 </section>
 
 <section class="editorial">
-	<h2>Before software</h2>
+	<h2>{m.profile_about_work_heading()}</h2>
+	<div>
+		<p>
+			{m.profile_about_work_intro()}
+		</p>
+		<p>
+			{m.profile_about_work_process()}
+			<a class="inline" href={href('/services')}>
+				{m.profile_about_consulting_examples()}
+			</a>.
+		</p>
+	</div>
+</section>
+
+<section class="editorial">
+	<h2>{m.profile_about_before_heading()}</h2>
 	<p>
-		I studied fisheries at <OrgLink org="ipb" /> (2012–2018), then Permaculture and Natural Building at
-		Rak Tamachat Permaculture Institute (July 2017–September 2018). Thinking about how one change affects
-		a whole ecosystem still shapes how I approach software: people, processes and consequences together.
+		{m.profile_about_studied()}
+		<OrgLink org="ipb" />
+		{m.profile_about_education()}
 	</p>
 </section>
 
 <section class="editorial">
-	<h2>Experience</h2>
+	<h2>{m.profile_about_experience()}</h2>
 	<ol class="history">
 		{#each history as item (item.org)}
 			<li>
@@ -180,29 +178,32 @@
 		{/each}
 		<li>
 			<p class="history-head">
-				<span>Revogamers · Co-Founder</span><span class="mono">Jan 2011 – Jan 2017</span>
+				<span>{m.profile_about_revogamers_role()}</span><span class="mono">
+					{m.profile_about_revogamers_dates()}
+				</span>
 			</p>
 			<p class="history-note">
-				Managed a community gaming platform with over 1,000 concurrent users.
+				{m.profile_about_revogamers_note()}
 			</p>
 		</li>
 	</ol>
 </section>
 
 <section class="editorial">
-	<h2 id="open-source">Open source</h2>
+	<h2 id="open-source">{m.profile_about_open_source()}</h2>
 	<div>
 		<p>
-			I build open-source tools in Ruby, Go and TypeScript:
-			<a class="inline" href="/projects/forge-suite">Forge</a>, a set of self-hosted team tools
-			rebuilt for AI agents;
-			<a class="inline" href="/projects/kilat-artifact">Kilat Artifact</a>;
-			<a class="inline" href="/projects/pocketbase-ruby">pocketbase-ruby</a>;
-			<a class="inline" href="/projects/indonesian-qris-gems">Indonesian QRIS gems</a>; and the
-			Rails libraries in the <a class="inline" href="/projects">work archive</a>.
+			{m.profile_about_oss_intro()}
+			<a class="inline" href={href('/projects/forge-suite')}>Forge</a>, {m.profile_about_forge_description()}
+			<a class="inline" href={href('/projects/kilat-artifact')}>Kilat Artifact</a>;
+			<a class="inline" href={href('/projects/pocketbase-ruby')}>pocketbase-ruby</a>;
+			<a class="inline" href={href('/projects/indonesian-qris-gems')}>
+				{m.profile_about_qris_gems()}
+			</a>; {m.profile_about_rails_libraries()}
+			<a class="inline" href={href('/projects')}>{m.profile_work_archive()}</a>.
 		</p>
 		<p>
-			My merged pull requests include changes to
+			{m.profile_about_merged_intro()}
 			{#each upstream as project, index (project.href)}<a
 					class="inline"
 					href={project.href}
@@ -213,11 +214,11 @@
 				</a>{index < upstream.length - 2
 					? ', '
 					: index === upstream.length - 2
-						? ' and '
+						? ` ${m.profile_and()} `
 						: '.'}{/each}
-			Find my packages on
+			{m.profile_about_packages()}
 			<a class="inline" href="https://rubygems.org/profiles/azmimuwahid" rel="me">RubyGems</a>
-			and my code on
+			{m.profile_about_code()}
 			<a class="inline" href="https://github.com/azmi2409" target="_blank" rel="noreferrer me">
 				GitHub
 			</a>.
@@ -226,14 +227,13 @@
 </section>
 
 <section class="editorial">
-	<h2>Where</h2>
+	<h2>{m.profile_about_where()}</h2>
 	<p>
-		Based in Bogor near Jakarta, Indonesia, with 6+ years of remote work for companies in Malaysia,
-		Singapore and beyond.
+		{m.profile_about_location()}
 	</p>
 </section>
 
-<div class="endcap"><a href="/contact">Tell me what you want to improve</a></div>
+<div class="endcap"><a href={href('/contact')}>{m.profile_about_contact_cta()}</a></div>
 
 <style>
 	.portrait {

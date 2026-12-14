@@ -1,62 +1,88 @@
 <script lang="ts">
-	import ServicePage from '#lib/components/ServicePage.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { href } from '#lib/i18n.ts';
+	import { track } from '@vercel/analytics';
+	import { SITE, WEBSITE_ID, personRef } from '#lib/seo.ts';
+	import { workEmail } from '#lib/config/socialLinks.ts';
+	import ShareImage from '#lib/components/ShareImage.svelte';
+	const lang = getLocale();
+	const name = m.service_name();
+	const description = m.service_description();
+	const canonical = SITE + href('/services');
+	const title = name + ' — Azmi Muwahid';
+	const service = {
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		'@id': canonical + '#service',
+		name,
+		description,
+		url: canonical,
+		provider: personRef,
+		areaServed: { '@type': 'Country', name: 'Indonesia' },
+		mainEntityOfPage: {
+			'@type': 'WebPage',
+			'@id': canonical,
+			inLanguage: lang,
+			isPartOf: { '@id': WEBSITE_ID }
+		}
+	};
 </script>
 
-<ServicePage
-	lang="en"
-	name="AI and automation consulting"
-	description="I help teams in Indonesia automate reporting and follow-ups. We test one workflow against the way your team does it today before changing anything else."
->
-	<section class="editorial">
-		<h2>Where to start</h2>
-		<div>
-			<p>
-				Take a weekly sales report. Someone copies figures from a spreadsheet, checks missing orders
-				and writes a summary. A script can reconcile the totals. An AI agent can draft the
-				commentary. The person who knows the accounts should review exceptions before the report
-				goes out.
-			</p>
-			<p>
-				I’m <a class="inline" href="/about">Azmi Muwahid</a>, a software engineer in Bogor and
-				founder of <a class="inline" href="/projects/kilatbot">KilatBot</a>. That project shows how
-				I separate scheduled work from actions that need approval.
-			</p>
-		</div>
-	</section>
-	<section class="editorial">
-		<h2>What you get</h2>
-		<div>
-			<p>
-				We trace one task from input to sign-off. I map the handoffs, data access and failure cases,
-				then propose what to automate and what to leave alone.
-			</p>
-			<p>
-				For a pilot, I build a working integration, run it alongside your current process and
-				compare time spent, corrections and running costs. You get the test cases, operating
-				instructions and a way to switch back.
-			</p>
-		</div>
-	</section>
-	<section class="editorial">
-		<h2>Do we need an agent?</h2>
+<svelte:head>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	{@html `<script type="application/ld+json">${JSON.stringify(service)}<\/script>`}
+</svelte:head>
+<ShareImage />
+
+<section class="mast">
+	<h1>{name}<span class="period">.</span></h1>
+	<p class="deck">{description}</p>
+</section>
+<section class="editorial">
+	<h2>{m.service_start()}</h2>
+	<div>
+		<p>{m.service_report()}</p>
 		<p>
-			Not for fixed rules. A scheduled Rails job may be cheaper and easier to check. For work that
-			involves interpreting text or choosing tools, I can connect a model to specific actions
-			through the Model Context Protocol (MCP). See how <a
-				class="inline"
-				href="/projects/ai-clipper-video"
-			>
-				AIClipper
-			</a>
-			exposes video editing tools to agents, or read my
-			<a class="inline" href="/blog/ruby-ai-agents">comparison of Ruby agent frameworks</a>.
+			{m.service_intro()} <a class="inline" href={href('/about')}>Azmi Muwahid</a>{m.service_role()}
+			<a class="inline" href={href('/projects/kilatbot')}>KilatBot</a>{m.service_approval()}
 		</p>
-	</section>
-	<section class="editorial">
-		<h2>What should I send?</h2>
-		<p>
-			Describe the task, how often you do it, which tools you use and what a mistake would cost. A
-			made-up example is enough. Leave out customer records, passwords and API keys.
-		</p>
-	</section>
-</ServicePage>
+	</div>
+</section>
+<section class="editorial">
+	<h2>{m.service_deliverables()}</h2>
+	<div>
+		<p>{m.service_map()}</p>
+		<p>{m.service_pilot()}</p>
+	</div>
+</section>
+<section class="editorial">
+	<h2>{m.service_question()}</h2>
+	<p>
+		{m.service_rules()} <a class="inline" href={href('/projects/ai-clipper-video')}>AIClipper</a>
+		{m.service_read()}
+		<a class="inline" href={href('/blog/ruby-ai-agents')}>{m.service_comparison()}</a>.
+	</p>
+</section>
+<section class="editorial">
+	<h2>{m.service_send()}</h2>
+	<p>{m.service_example()}</p>
+</section>
+<div class="endcap">
+	<a
+		href={`mailto:${workEmail}?subject=${encodeURIComponent(name)}`}
+		onclick={() => track('consultation_email_click', { lang })}
+	>
+		{m.service_email()}
+		{workEmail}
+	</a>
+</div>

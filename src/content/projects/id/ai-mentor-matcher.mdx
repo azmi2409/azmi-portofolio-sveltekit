@@ -1,0 +1,54 @@
+---
+sourceHash: '532339a5eefd'
+role: 'Pengembang AI'
+ownership:
+  - 'Merancang pencocokan berdasarkan konteks karier.'
+  - 'Membangun proses pencarian mentor.'
+  - 'Menambahkan alternatif saat layanan pencarian utama tidak tersedia.'
+type: 'Membantu orang menemukan mentor yang relevan'
+status: 'Prototipe'
+summary: 'Membantu peserta mentoring mencari berdasarkan tujuan karier mereka, meskipun mentor menjelaskan pengalamannya dengan istilah yang berbeda.'
+outcome: 'Membangun prototipe pencarian yang mempertimbangkan makna selain kata kunci persis, serta menyediakan jalur pencarian alternatif.'
+coverAlt: 'Prototipe AI Mentor Matcher yang dapat diakses publik, membandingkan pencarian kata kunci dengan pencarian semantik.'
+coverCaption: 'Diambil dari prototipe publik pada September 2026.'
+---
+
+## Solusi
+
+Membandingkan kebutuhan peserta mentoring dengan pengalaman yang dijelaskan mentor, bukan hanya mengandalkan kecocokan kata.
+
+## Yang berubah
+
+Sebuah prototipe mendukung pencarian mentor berdasarkan konteks. Perbandingan kualitas rekomendasi belum dipublikasikan.
+
+## Pelajaran yang didapat
+
+Rekomendasi yang berguna perlu dievaluasi berdasarkan apa yang benar-benar dirasakan bermanfaat oleh pengguna.
+
+## Di balik solusi
+
+Pencocokan kata kunci tradisional tidak efektif ketika mentor dan peserta mentoring menggunakan istilah berbeda untuk konsep atau aspirasi karier yang serupa.
+
+Proyek Next.js App Router tanpa server melakukan kueri PostgreSQL melalui Prisma. Kueri pencarian langsung diubah menjadi embedding dan diproses di basis data melalui pgvector.
+
+### Batasan
+
+- Menjaga latensi respons tetap rendah untuk pencarian langsung.
+- Mendukung penyimpanan vektor dan penilaian kemiripan yang kompatibel dengan Prisma.
+- Menekan biaya API tambahan untuk menghasilkan embedding kueri pencarian.
+
+### Keputusan teknis
+
+- Menggunakan text-embedding-ada-002 untuk embedding vektor.
+- Menerapkan kueri kemiripan SQL langsung melalui Prisma `$queryRaw`.
+- Menambahkan pencarian teks lengkap sebagai alternatif saat koneksi basis data atau batas API mengganggu pencarian semantik.
+
+### Fitur utama
+
+- Pencarian embedding vektor.
+- Pengaturan ambang kemiripan semantik.
+- Kueri kata kunci teks lengkap sebagai alternatif.
+
+## Implementasi sistem AI
+
+OpenAI text-embedding-ada-002 mengubah kueri pencarian menjadi vektor. PostgreSQL pgvector melakukan pencarian kemiripan melalui SQL langsung Prisma, dengan ambang yang dapat dikonfigurasi dan pencarian teks lengkap sebagai alternatif saat pencarian semantik terganggu. Ini merupakan pencocokan berbasis temu kembali informasi, bukan agen percakapan. Perbandingan kualitas rekomendasi belum dipublikasikan.

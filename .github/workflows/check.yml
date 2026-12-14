@@ -1,0 +1,33 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Empty disables GTM (see .env.example); the real ID lives in Vercel.
+      PUBLIC_GTM_ID: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn run check
+      - run: yarn lint
+      - run: yarn build
+      - name: SEO crawl
+        run: |
+          npm install --prefix /tmp/portfolio-qa --no-save playwright-core
+          yarn preview --host 127.0.0.1 --port 4173 --strictPort &
+          npx --yes wait-on@8 -t 30000 http://127.0.0.1:4173/robots.txt
+          node scripts/check-seo.mjs /tmp/portfolio-qa/node_modules/playwright-core/index.mjs http://127.0.0.1:4173

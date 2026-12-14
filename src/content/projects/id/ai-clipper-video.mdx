@@ -1,0 +1,56 @@
+---
+sourceHash: '57cd60143b32'
+role: 'Pengembang Full Stack'
+ownership:
+  - 'Membangun ruang kerja kreator, dari unggahan hingga klip yang diperingkat, diberi takarir, dan siap diunduh.'
+  - 'Membangun alur pemrosesan yang mentranskripsikan, menilai, menyesuaikan bingkai, menambahkan takarir, dan merender setiap momen.'
+  - 'Membangun server MCP jarak jauh dan keterampilan agen agar Claude, Cursor, Codex, dan VS Code dapat membuat klip atas nama pengguna.'
+type: 'Mengubah video panjang menjadi klip pendek bertakarir'
+status: 'Aktif'
+summary: 'AIClipper.video mengubah rekaman panjang milik kreator menjadi klip yang diperingkat dan diberi takarir untuk TikTok, YouTube Shorts, Instagram Reels, LinkedIn, dan X, melalui aplikasi web atau agen MCP mana pun.'
+outcome: 'Satu unggahan menghasilkan klip dengan skor dalam hingga tujuh tata letak, lengkap dengan takarir, sampul pemikat, dan teks unggahan media sosial. Agen dapat menjalankan seluruh proses hanya dari satu kalimat.'
+coverAlt: 'Halaman utama AIClipper.video dengan judul "AI Video Clipper – Turn Long Videos into Short Clips" di samping contoh klip vertikal.'
+coverCaption: 'Diambil dari aiclipper.video pada Desember 2026.'
+---
+
+## Masalah
+
+Podcast, webinar, wawancara, dan tutorial menyimpan momen-momen singkat yang menarik. Namun, menemukannya berarti menelusuri rekaman berjam-jam, lalu memangkas bingkai, menambahkan takarir, dan menulis unggahan untuk setiap platform. Kebanyakan kreator melewatkannya, sehingga rekaman hanya menjangkau satu kelompok audiens, bukan lima.
+
+## Solusi
+
+[AIClipper.video](https://aiclipper.video) membaca seluruh transkrip, memberi peringkat pada setiap momen, dan merender momen terbaik sementara kreator kembali bekerja. Kreator mengunggah rekaman asli, memilih tujuan (viralitas, edukasi, atau penceritaan), durasi klip, serta format yang dibutuhkan, lalu menerima klip yang siap diunggah.
+
+Setiap klip dinilai berdasarkan empat sinyal editorial: pemikat dalam tiga detik pertama, kemampuannya dipahami tanpa konteks tambahan, nilai yang diperoleh penonton di akhir, dan seberapa layak klip itu dibagikan. Skor tersebut merupakan perkiraan editorial, bukan prediksi jumlah penayangan, dan produk menyatakannya dengan jelas.
+
+## Yang didapat kreator
+
+- **Tujuh tata letak dalam empat rasio aspek.** 9:16 Punch menjaga pembicara tetap di tengah dengan gambar yang memenuhi bingkai, sedangkan 9:16 Studio memuat beberapa orang dengan latar buram yang menyatu. Tersedia pula 4:5, 1:1, dan 16:9 untuk linimasa, LinkedIn, X, dan YouTube. Format lain dapat ditambahkan belakangan dari sumber dan transkrip yang sama.
+- **Takarir yang bisa diperbaiki.** Perbaiki transkrip, lalu klip dengan audio asli dirender ulang tanpa biaya, dengan takarir yang menyatu dalam video atau trek subtitel yang dapat dipilih.
+- **Sampul pemikat dan teks media sosial.** Sampul dibuat dari bingkai asli klip beserta judulnya, dilengkapi deskripsi yang siap ditempel.
+- **Penerbitan.** Klip dapat diterbitkan atau dijadwalkan ke YouTube Shorts, TikTok, dan Instagram Reels melalui akun yang terhubung.
+- **Semuanya dapat diunduh.** Video sumber, transkrip, klip, subtitel, dan sampul. Sumber asli disimpan selama 14 hari setelah pemrosesan, lalu dihapus.
+
+## Membuat klip dari agen mana pun
+
+AIClipper.video menyediakan server MCP jarak jauh di `https://aiclipper.video/mcp`. Claude, ChatGPT, Cursor, Codex, VS Code, dan klien lain terhubung melalui OAuth atau token pribadi yang dapat dicabut pengguna. Agen dapat menghitung biaya pekerjaan, mengunggah berkas, membuat proyek, memeriksa kemajuan secara berkala, memotong ulang klip, dan menerbitkannya menggunakan ruang kerja serta kredit yang sama dengan aplikasi web. Berkas `SKILL.md` biasa mengajarkan alur kerjanya kepada agen, sehingga perintah seperti "buat klip video ini untuk Shorts" sudah cukup.
+
+## Harga yang sesuai untuk pemakaian sesekali
+
+Kreator yang membuat klip dari rekaman konferensi sekali setiap tiga bulan memiliki beban kerja berbeda dari tim podcast mingguan. Dengan kredit prabayar, antarmuka perlu menampilkan biaya setiap pekerjaan sebelum kreator menyetujuinya. Lihat [AIClipper](https://aiclipper.video) untuk harga dan ketentuan uji coba terbaru.
+
+## Di balik solusi
+
+Rails menangani akun, ruang kerja, dan server MCP. Solid Queue menjalankan pekerjaan lambat di luar permintaan HTTP: transkripsi, pemilihan momen, rendering, penerjemahan, dan sulih suara. Gemini menangani transkripsi dan pemilihan kandidat melalui satu klien.
+
+### Keputusan teknis
+
+- Memvalidasi penanda waktu dan batas kandidat dari model sebelum diteruskan ke FFmpeg.
+- Menghitung biaya pekerjaan sebelum dimulai dan memeriksa saldo di awal agar proyek tidak gagal di tengah jalan karena kekurangan kredit.
+- Mempertahankan klip yang ada sampai hasil render penggantinya berhasil, sehingga pemotongan atau pemilihan ulang tidak menimbulkan kekosongan.
+- Menerima unggahan asli secara bawaan. Tautan publik hanya diizinkan untuk satu video rekaman yang kepemilikannya atau izin penggunaan ulangnya dikonfirmasi oleh pengguna.
+- Membatasi setiap alat agen pada akun yang memberikan izin, serta tetap menempatkan penghapusan akun di aplikasi web.
+
+## Pelajaran yang didapat
+
+Validasi keluaran model sebelum diteruskan ke alat pemrosesan media, dan pastikan setiap tahap pemrosesan dapat dipantau serta dipulihkan. Perlakukan agen AI sebagai pengguna utama: deskripsi alat yang jelas, alasan kegagalan yang jujur beserta langkah berikutnya, dan biaya yang diketahui sebelum pekerjaan dimulai jauh lebih meningkatkan keandalan agen dibandingkan sekadar menggunakan model yang lebih besar.

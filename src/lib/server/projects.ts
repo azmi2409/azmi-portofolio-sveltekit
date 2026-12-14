@@ -1,3 +1,5 @@
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { translations } from './translations.ts';
 import type { Project } from '#lib/types/portfolio.ts';
 
 const files = import.meta.glob<Record<string, unknown>>('/src/content/projects/*.mdx', {
@@ -43,16 +45,24 @@ const projects: Project[] = Object.entries(files)
 	})
 	.sort((a, b) => a.sortOrder - b.sortOrder);
 
-export function getProjects() {
-	return projects.filter((project) => project.published);
-}
+const localized = translations(
+	projects,
+	import.meta.glob<Record<string, unknown>>('/src/content/projects/id/*.mdx', {
+		eager: true,
+		import: 'metadata'
+	}),
+	['role', 'ownership', 'type', 'status', 'summary', 'outcome', 'coverAlt', 'coverCaption'],
+	import.meta.glob<string>('/src/content/projects/*.mdx', {
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	})
+);
+const published = projects.filter((project) => project.published);
+const indonesian = published.flatMap((project) => localized.get(project.slug) ?? []);
 
-export function getFeaturedProjects() {
-	return getProjects().filter((project) => project.featured);
-}
-
-export function getProjectBySlug(slug: string) {
-	return getProjects().find((project) => project.slug === slug) ?? null;
+export function getProjects(locale = getLocale()) {
+	return locale === 'id' ? indonesian : published;
 }
 
 // Last content change, not the request date: the last commit that changed each case study.

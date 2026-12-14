@@ -7,6 +7,7 @@
 	// Icons are inline SVG (Lucide's monitor, sun, moon paths). The Lucide components cost about
 	// 40 ms of hydration on a throttled phone for six static icons.
 	import { onMount } from 'svelte';
+	import { m } from '#lib/paraglide/messages.js';
 
 	function isThemePreference(value: string | null): value is ThemePreference {
 		return value === 'light' || value === 'dark' || value === 'system';
@@ -58,13 +59,13 @@
 	});
 </script>
 
-<div class="theme-toggle" role="group" aria-label="Color theme">
+<div class="theme-toggle" role="group" aria-label={m.shared_theme_label()}>
 	<button
 		type="button"
 		class:active={preference === 'system'}
 		aria-pressed={preference === 'system'}
-		aria-label="Use system theme"
-		title="System theme"
+		aria-label={m.shared_theme_system_action()}
+		title={m.shared_theme_system()}
 		onclick={() => setPreference('system')}
 	>
 		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -75,8 +76,8 @@
 		type="button"
 		class:active={preference === 'light'}
 		aria-pressed={preference === 'light'}
-		aria-label="Use light theme"
-		title="Light theme"
+		aria-label={m.shared_theme_light_action()}
+		title={m.shared_theme_light()}
 		onclick={() => setPreference('light')}
 	>
 		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -89,8 +90,8 @@
 		type="button"
 		class:active={preference === 'dark'}
 		aria-pressed={preference === 'dark'}
-		aria-label="Use dark theme"
-		title="Dark theme"
+		aria-label={m.shared_theme_dark_action()}
+		title={m.shared_theme_dark()}
 		onclick={() => setPreference('dark')}
 	>
 		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">

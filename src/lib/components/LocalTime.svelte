@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fx } from '#lib/fx.svelte.ts';
+	import { m } from '#lib/paraglide/messages.js';
 
 	let { class: className = '' }: { class?: string } = $props();
 	// Client-side only: pages are cached, so a server-rendered time would be stale.
@@ -22,9 +23,9 @@
 </script>
 
 <span class={className}>
-	Bogor, ID <span aria-hidden="true">&nbsp;/&nbsp;</span>
+	{m.shared_time_location()} <span aria-hidden="true">&nbsp;/&nbsp;</span>
 	{#if time}<time class="tabular-nums">{time}</time>{/if} WIB
-	{#if fx.night}<span class="asleep">· Azmi is asleep, replies tomorrow</span>{/if}
+	{#if fx.night}<span class="asleep">{m.shared_time_asleep()}</span>{/if}
 </span>
 
 <style>

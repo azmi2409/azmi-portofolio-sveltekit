@@ -2,10 +2,14 @@
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import { personRef, SITE } from '#lib/seo.ts';
 	import type { BlogPost } from '#lib/types/blog.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { href } from '#lib/i18n.ts';
 
 	let { data } = $props();
 	const posts = $derived(data.posts as BlogPost[]);
-	const date = new Intl.DateTimeFormat('en-GB', {
+	const canonical = `${SITE}${href('/blog')}`;
+	const date = new Intl.DateTimeFormat(getLocale() === 'id' ? 'id-ID' : 'en-GB', {
 		day: 'numeric',
 		month: 'short',
 		year: 'numeric',
@@ -14,38 +18,31 @@
 </script>
 
 <svelte:head>
-	<title>Writing — Azmi Muwahid</title>
-	<meta
-		name="description"
-		content="Notes from Azmi Muwahid on full-stack engineering, AI agents, performance and building software for small businesses."
-	/>
-	<link rel="canonical" href="https://azmi.web.id/blog" />
+	<title>{m.templates_writing_title()}</title>
+	<meta name="description" content={m.templates_writing_description()} />
+	<link rel="canonical" href={canonical} />
 	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Writing — Azmi Muwahid" />
-	<meta
-		property="og:description"
-		content="Notes on full-stack engineering, AI agents, performance and building software for small businesses."
-	/>
-	<meta property="og:url" content="https://azmi.web.id/blog" />
+	<meta property="og:title" content={m.templates_writing_title()} />
+	<meta property="og:description" content={m.templates_writing_social_description()} />
+	<meta property="og:url" content={canonical} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Writing — Azmi Muwahid" />
-	<meta
-		name="twitter:description"
-		content="Notes on full-stack engineering, AI agents, performance and building software for small businesses."
-	/>
+	<meta name="twitter:title" content={m.templates_writing_title()} />
+	<meta name="twitter:description" content={m.templates_writing_social_description()} />
 	{@html `<script type="application/ld+json">${JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'Blog',
-		'@id': 'https://azmi.web.id/blog#blog',
-		name: 'Writing — Azmi Muwahid',
-		url: 'https://azmi.web.id/blog',
+		'@id': `${canonical}#blog`,
+		name: m.templates_writing_title(),
+		url: canonical,
+		inLanguage: getLocale(),
 		author: personRef,
 		blogPost: posts.map((p) => ({
 			'@type': 'BlogPosting',
-			'@id': `${SITE}/blog/${p.slug}#post`,
+			'@id': `${SITE}${href(`/blog/${p.slug}`)}#post`,
 			author: personRef,
 			headline: p.title,
-			url: `https://azmi.web.id/blog/${p.slug}`,
+			url: `${SITE}${href(`/blog/${p.slug}`)}`,
+			inLanguage: getLocale(),
 			datePublished: p.publishedAt
 		}))
 	})}<\/script>`}
@@ -53,33 +50,35 @@
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://azmi.web.id' },
-			{ '@type': 'ListItem', position: 2, name: 'Writing', item: 'https://azmi.web.id/blog' }
+			{ '@type': 'ListItem', position: 1, name: m.templates_home(), item: `${SITE}${href('/')}` },
+			{ '@type': 'ListItem', position: 2, name: m.templates_writing(), item: canonical }
 		]
 	})}<\/script>`}
 </svelte:head>
 
-<ShareImage />
+<ShareImage alt={m.templates_share_image_alt()} />
 
 <section class="mast">
-	<p class="mono">Writing</p>
-	<h1>Notes<span class="period">.</span></h1>
-	<p class="deck">On engineering, AI agents and building software that small teams actually use.</p>
+	<p class="mono">{m.templates_writing()}</p>
+	<h1>{m.templates_notes()}<span class="period">.</span></h1>
+	<p class="deck">{m.templates_writing_deck()}</p>
 </section>
 
 <ol class="posts">
 	{#each posts as post (post.slug)}
 		<li>
-			<a class="entry" href="/blog/{post.slug}">
+			<a class="entry" href={href(`/blog/${post.slug}`)}>
 				<strong>{post.title}</strong>
 				<span>{post.excerpt}</span>
 				<small class="mono">
-					{date.format(new Date(post.publishedAt ?? post.createdAt))} · {post.readingTime} min
+					{date.format(new Date(post.publishedAt ?? post.createdAt))} · {m.templates_reading_minutes(
+						{ count: post.readingTime }
+					)}
 				</small>
 			</a>
 		</li>
 	{:else}
-		<li class="empty">No posts yet.</li>
+		<li class="empty">{m.templates_no_posts()}</li>
 	{/each}
 </ol>
 

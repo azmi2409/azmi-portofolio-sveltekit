@@ -1,0 +1,32 @@
+---
+sourceHash: '5b6db414c5a1'
+role: Pengembang Sumber Terbuka
+ownership:
+  - Membangun fungsi bantu reservasi nominal USDT presisi dan klien pengambilan data setoran.
+type: Pustaka pembayaran kripto tanpa ketergantungan pada framework
+status: Sumber terbuka
+summary: Pustaka Ruby mandiri untuk nominal pembayaran USDT yang presisi dan pengambilan data setoran, tanpa dependensi Rails maupun basis data.
+outcome: Mendukung nominal pembayaran dengan enam angka desimal, verifikasi transfer EVM, serta permintaan data setoran Binance dan Bybit bertanda tangan, sementara kendali penyelesaian pembayaran tetap berada pada aplikasi yang menggunakannya.
+coverAlt: Ilustrasi buatan Rails Crypto Payment dengan batu rubi, nominal USDT presisi, transfer EVM, dan setoran bursa.
+coverCaption: Ilustrasi konsep dibuat dengan 9Router ag/gemini-3.1-flash-image; bukan tangkapan layar produk.
+---
+
+## Solusi
+
+Mengonversi harga Rupiah menjadi nominal USDT presisi dengan BigDecimal, mereservasi nominal unik dengan enam angka desimal, serta mengambil data setoran dari jaringan EVM atau transfer internal bursa.
+
+## Implementasi
+
+EVM JSON-RPC memfilter log Transfer ERC-20 berdasarkan token dan penerima, memverifikasi bukti transaksi yang berhasil, serta mengonversi nominal menggunakan jumlah desimal token. Rentang blok RPC yang terlalu besar dipecah ketika terjadi kesalahan batas rentang. Klien Binance dan Bybit menandatangani permintaan dengan kredensial yang disediakan aplikasi pemakai; pengambilan data setoran Bybit menelusuri hasil per halaman.
+
+## Batas tanggung jawab pembayaran
+
+Aplikasi pemakai bertanggung jawab atas kredensial, dompet, catatan pembayaran, penanda posisi polling, kedaluwarsa, penyelesaian pembayaran, penguncian transaksi, dan tugas latar belakang. Batasan keunikan di basis data harus melindungi reservasi secara atomik. Status setoran, koin, nominal, penerima, dan waktu harus cocok sebelum pembayaran diselesaikan dalam transaksi basis data.
+
+## Implementasi sistem AI
+
+Tidak ada AI yang digunakan saat aplikasi berjalan. Aritmetika BigDecimal, respons RPC yang divalidasi, dan permintaan bursa bertanda tangan menjaga pencocokan pembayaran tetap deterministik. Keluaran model tidak pernah menentukan nominal atau penyelesaian pembayaran.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/azmi2409/rails-crypto-payment).

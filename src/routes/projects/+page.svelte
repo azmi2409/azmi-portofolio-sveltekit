@@ -1,16 +1,20 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import type { Project } from '#lib/types/portfolio.ts';
+	import { SITE } from '#lib/seo.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { href } from '#lib/i18n.ts';
 
 	let { data } = $props();
 	const projects = $derived(data.projects as Project[]);
+	const canonical = `${SITE}${href('/projects')}`;
 
 	const categories = ['All', 'Web App', 'OS Library', 'API / Gateway'] as const;
 	const labels: Record<(typeof categories)[number], string> = {
-		All: 'All',
-		'Web App': 'Products',
-		'OS Library': 'Libraries',
-		'API / Gateway': 'APIs'
+		All: m.templates_all(),
+		'Web App': m.templates_products(),
+		'OS Library': m.templates_libraries(),
+		'API / Gateway': m.templates_apis()
 	};
 	let category = $state<(typeof categories)[number]>('All');
 	const visible = $derived(
@@ -21,47 +25,36 @@
 </script>
 
 <svelte:head>
-	<title>Projects — Azmi Muwahid</title>
-	<meta
-		name="description"
-		content="See how Azmi helps businesses reduce manual work, simplify online sales, and improve customer experiences with AI and practical software."
-	/>
-	<meta property="og:title" content="Projects — Azmi Muwahid" />
-	<meta
-		property="og:description"
-		content="Real projects: the business challenge, how I helped, and what changed."
-	/>
+	<title>{m.templates_projects_title()}</title>
+	<meta name="description" content={m.templates_projects_description()} />
+	<meta property="og:title" content={m.templates_projects_title()} />
+	<meta property="og:description" content={m.templates_projects_social_description()} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://azmi.web.id/projects" />
+	<meta property="og:url" content={canonical} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Projects — Azmi Muwahid" />
-	<meta
-		name="twitter:description"
-		content="See how Azmi helps businesses reduce manual work, simplify online sales, and improve customer experiences with AI and practical software."
-	/>
-	<link rel="canonical" href="https://azmi.web.id/projects" />
+	<meta name="twitter:title" content={m.templates_projects_title()} />
+	<meta name="twitter:description" content={m.templates_projects_description()} />
+	<link rel="canonical" href={canonical} />
 
 	{@html `<script type="application/ld+json">${JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://azmi.web.id' },
-			{ '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://azmi.web.id/projects' }
+			{ '@type': 'ListItem', position: 1, name: m.templates_home(), item: `${SITE}${href('/')}` },
+			{ '@type': 'ListItem', position: 2, name: m.templates_projects(), item: canonical }
 		]
 	})}<\/script>`}
 </svelte:head>
 
-<ShareImage />
+<ShareImage alt={m.templates_share_image_alt()} />
 
 <section class="mast">
-	<p class="mono">Projects</p>
-	<h1>Work archive<span class="period">.</span></h1>
-	<p class="deck">
-		Software for the people running a business, and tools for the developers behind it.
-	</p>
+	<p class="mono">{m.templates_projects()}</p>
+	<h1>{m.templates_work_archive()}<span class="period">.</span></h1>
+	<p class="deck">{m.templates_projects_deck()}</p>
 </section>
 
-<div class="filter" role="group" aria-label="Filter projects">
+<div class="filter" role="group" aria-label={m.templates_filter_projects()}>
 	{#each categories as item (item)}
 		<button
 			type="button"
@@ -77,7 +70,7 @@
 <ol class="archive" aria-live="polite">
 	{#each visible as project (project.slug)}
 		<li>
-			<a class="entry" href="/projects/{project.slug}">
+			<a class="entry" href={href(`/projects/${project.slug}`)}>
 				<strong>{project.name}</strong>
 				<span class="summary">{project.type}</span>
 				<small class="mono">{project.year} · {project.status}</small>
@@ -104,7 +97,7 @@
 		gap: 0.5rem;
 	}
 	.count {
-		opacity: 0.55;
+		opacity: 0.75;
 		font-variant-numeric: tabular-nums;
 	}
 	.archive {

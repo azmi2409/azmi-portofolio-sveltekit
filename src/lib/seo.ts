@@ -11,6 +11,5 @@ export const personRef = { '@id': PERSON_ID };
 export const shareCard = {
 	url: `${SITE}/og.jpg`,
 	width: 1200,
-	height: 630,
-	alt: 'Azmi Muwahid, AI & automation consultant in Jakarta. Senior Software Engineer at FutureLab and founder of KilatBot.'
+	height: 630
 };

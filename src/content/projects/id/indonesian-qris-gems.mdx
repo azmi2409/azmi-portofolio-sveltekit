@@ -1,0 +1,35 @@
+---
+sourceHash: 'fae99d6de234'
+role: 'Pengembang Sumber Terbuka'
+ownership:
+  - 'Membangun klien Ruby tidak resmi untuk QRIS merchant GoPay/GoBiz dan ShopeePay.'
+type: 'QRIS dinamis dan pemeriksaan pembayaran untuk Rails'
+status: 'Sumber terbuka · tersedia di RubyGems'
+summary: 'Dua gem Ruby tidak resmi yang mengubah QRIS statis milik merchant menjadi QRIS dinamis dengan nominal tertentu, masuk ke GoBiz atau ShopeePay melalui OTP, dan memeriksa pembayaran yang sudah diselesaikan.'
+outcome: 'Menerbitkan rails-gopay-unofficial dan rails-shopee-qris di RubyGems, dengan pembuatan QRIS dinamis serta pemeriksaan transaksi merchant hanya menggunakan pustaka standar Ruby.'
+---
+
+## Masalah
+
+Merchant kecil di Indonesia sudah memiliki QRIS statis dari GoPay atau ShopeePay. Mengubahnya menjadi gateway pembayaran biasanya membutuhkan agregator pembayaran, kontrak, dan biaya pada setiap transaksi.
+
+## Solusi
+
+Kedua gem menulis ulang string QRIS statis menjadi QRIS dinamis yang memuat nominal tertentu, sekaligus menghitung ulang checksum EMVCo, sehingga setiap pesanan mendapat kodenya sendiri. Gem GoPay mengotomatiskan proses masuk merchant melalui OTP dan memeriksa transaksi yang sudah diselesaikan secara berkala, sehingga aplikasi Rails dapat mengonfirmasi pembayaran dengan mencocokkan nominal serta rentang waktunya. Gem ShopeePay menggunakan token sesi merchant, dengan alur OTP yang masih eksperimental.
+
+- [rails-gopay-unofficial](https://github.com/azmi2409/rails-gopay-unofficial) untuk merchant GoPay / GoBiz
+- [rails-shopee-qris](https://github.com/azmi2409/rails-shopee-qris) untuk merchant ShopeePay Partner
+
+## Batasan
+
+Keduanya tidak resmi dan berkomunikasi dengan API web merchant yang dapat berubah tanpa pemberitahuan. Keduanya ditujukan untuk penggunaan dengan izin merchant yang bersangkutan. Pencocokan berdasarkan nominal saja tidak dapat membedakan dua tagihan terbuka dengan nominal yang sama, sehingga setiap pesanan terbuka memerlukan nominal yang berbeda.
+
+## Terkait
+
+[GoPay Merchant QRIS Gateway](/id/proyek/gopay-merchant-qris-gateway) menyediakan gagasan yang sama dalam bentuk REST API.
+
+## Sumber
+
+[Kode sumber rails-gopay-unofficial](https://github.com/azmi2409/rails-gopay-unofficial) · [Paket RubyGems](https://rubygems.org/gems/rails-gopay-unofficial)
+
+[Kode sumber rails-shopee-qris](https://github.com/azmi2409/rails-shopee-qris) · [Paket RubyGems](https://rubygems.org/gems/rails-shopee-qris)

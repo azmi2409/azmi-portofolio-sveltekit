@@ -1,0 +1,28 @@
+---
+sourceHash: 'd2609ef5320b'
+role: Pengembang Sumber Terbuka
+ownership:
+  - Membangun dan menerbitkan proyek sumber terbuka ini.
+type: Gem infrastruktur AI
+status: Sumber terbuka
+summary: Memasang satu endpoint yang kompatibel dengan OpenAI di dalam Rails, dengan urutan model cadangan, kunci penyedia terenkripsi, streaming, dan pelacakan penggunaan bawaan.
+outcome: Menyediakan chat completions, embedding, rute model, dan pelacakan penggunaan di dalam aplikasi Rails yang menggunakannya.
+coverAlt: Visualisasi buatan Rails AI Gateway yang menampilkan rute model, model cadangan, dan metrik token.
+coverCaption: Visualisasi produk yang dibuat secara sintetis, bukan tangkapan layar aplikasi aktif.
+---
+
+## Solusi
+
+Memasang satu endpoint yang kompatibel dengan OpenAI di dalam Rails, dengan urutan model cadangan, kunci penyedia terenkripsi, streaming, dan pelacakan penggunaan bawaan.
+
+## Perubahan yang dihasilkan
+
+Menyediakan chat completions, embedding, rute model, dan pelacakan penggunaan di dalam aplikasi Rails yang menggunakannya.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/azmi2409/rails-ai-gateway).
+
+## Implementasi sistem AI
+
+Gem ini merupakan lapisan perutean yang kompatibel dengan OpenAI, bukan model. Rails memasang endpoint chat completion, embedding, dan daftar model; rute berurutan menentukan penyedia cadangan. SSE meneruskan respons streaming. Enkripsi ActiveRecord melindungi kunci penyedia, sementara metadata mencatat status, latensi, percobaan, dan penggunaan token yang dilaporkan tanpa menyimpan prompt atau respons. API asli penyedia dan cache semantik berada di luar cakupan yang didokumentasikan.

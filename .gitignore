@@ -6,6 +6,9 @@ node_modules
 .netlify
 .wrangler
 /.svelte-kit
+/src/lib/paraglide/
+/project.inlang/cache/
+/project.inlang/project_id
 /build
 
 # OS

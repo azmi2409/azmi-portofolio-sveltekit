@@ -1,5 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import { deLocalizeUrl, localizeUrl, extractLocaleFromUrl } from '#lib/paraglide/runtime.js';
 
 /** The one host every canonical, sitemap entry, and internal link uses. */
 const CANONICAL_HOST = 'azmi.web.id';
@@ -14,21 +16,33 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const { url } = event;
 	const path =
 		event.route.id === '/projects/[slug]' ? url.pathname.replace(/\/$/, '') : url.pathname;
-	const moved = MOVED[path];
+	// English section names typed under /id (e.g. /id/about) resolve to the Indonesian page.
+	const englishUnderId = /^\/id(\/(?:about|services|contact|projects(?:\/[^/]+)?))\/?$/.exec(
+		url.pathname
+	)?.[1];
+	const moved =
+		MOVED[deLocalizeUrl(url).pathname] ??
+		(englishUnderId && (MOVED[englishUnderId] ?? englishUnderId));
 	const wrongHost = url.hostname === `www.${CANONICAL_HOST}`;
 
 	if (moved || wrongHost) {
 		const target = new URL(`https://${CANONICAL_HOST}`);
-		target.pathname = moved ?? path;
+		target.pathname = moved
+			? localizeUrl(target.origin + moved, {
+					locale: englishUnderId ? 'id' : (extractLocaleFromUrl(url) ?? 'en')
+				}).pathname
+			: path;
 		target.search = url.search;
 		redirect(301, target.href, { external: [target.origin] });
 	}
 	if (path !== url.pathname) redirect(308, path + url.search);
 
-	if (event.route.id === '/id/layanan') {
-		return resolve(event, {
-			transformPageChunk: ({ html }) => html.replace('<html lang="en">', '<html lang="id">')
-		});
-	}
-	return resolve(event);
+	return paraglideMiddleware(
+		event.request,
+		({ locale }) =>
+			resolve(event, {
+				transformPageChunk: ({ html }) => html.replace('%lang%', locale)
+			}),
+		{ effectiveRequestUrl: url }
+	);
 };

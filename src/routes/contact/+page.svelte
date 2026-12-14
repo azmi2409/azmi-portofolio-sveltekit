@@ -3,6 +3,8 @@
 	import { track } from '@vercel/analytics';
 	import OrgLink from '#lib/components/OrgLink.svelte';
 	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { href } from '#lib/i18n.ts';
 	import {
 		emailLink,
 		personalEmail,
@@ -27,33 +29,34 @@
 </script>
 
 <svelte:head>
-	<title>Contact — Azmi Muwahid</title>
-	<meta
-		name="description"
-		content="Contact Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot. Work email azmi@kilat.host, or azmimuwahid@gmail.com."
-	/>
-	<link rel="canonical" href="https://azmi.web.id/contact" />
-	<meta property="og:title" content="Contact — Azmi Muwahid" />
-	<meta
-		property="og:description"
-		content="Contact Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot. Work email azmi@kilat.host, or azmimuwahid@gmail.com."
-	/>
-	<meta property="og:url" content="https://azmi.web.id/contact" />
+	<title>{m.profile_contact_title()}</title>
+	<meta name="description" content={m.profile_contact_description()} />
+	<link rel="canonical" href={`https://azmi.web.id${href('/contact')}`} />
+	<meta property="og:title" content={m.profile_contact_title()} />
+	<meta property="og:description" content={m.profile_contact_description()} />
+	<meta property="og:url" content={`https://azmi.web.id${href('/contact')}`} />
 	<meta property="og:type" content="website" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Contact — Azmi Muwahid" />
-	<meta
-		name="twitter:description"
-		content="Contact Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot. Work email azmi@kilat.host, or azmimuwahid@gmail.com."
-	/>
+	<meta name="twitter:title" content={m.profile_contact_title()} />
+	<meta name="twitter:description" content={m.profile_contact_description()} />
 
 	<!-- JSON-LD: BreadcrumbList -->
 	{@html `<script type="application/ld+json">${JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://azmi.web.id' },
-			{ '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://azmi.web.id/contact' }
+			{
+				'@type': 'ListItem',
+				position: 1,
+				name: m.profile_home(),
+				item: `https://azmi.web.id${href('/')}`
+			},
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: m.profile_contact(),
+				item: `https://azmi.web.id${href('/contact')}`
+			}
 		]
 	})}<\/script>`}
 </svelte:head>
@@ -61,9 +64,9 @@
 <ShareImage />
 
 <section class="mast">
-	<p class="mono">Contact</p>
-	<h1>Let’s talk<span class="period">.</span></h1>
-	<p class="deck">What is taking your team more time or money than it should?</p>
+	<p class="mono">{m.profile_contact()}</p>
+	<h1>{m.profile_lets_talk()}<span class="period">.</span></h1>
+	<p class="deck">{m.profile_improvement_question()}</p>
 </section>
 
 <div class="endcap mail">
@@ -71,33 +74,35 @@
 		{workEmail}
 	</a>
 	<button type="button" class="pill" onclick={copyEmail} aria-live="polite">
-		{copied ? 'Copied' : 'Copy address'}
+		{copied ? m.profile_copied() : m.profile_copy_address()}
 	</button>
 </div>
 
 <section class="editorial">
-	<h2>Project enquiries</h2>
+	<h2>{m.profile_contact_project_enquiries()}</h2>
 	<p>
-		Tell me which task you want to improve, who does it today and what a better outcome would look
-		like. For <a class="inline" href="/services">automation consulting</a>, a fictional example is
-		enough. Please leave out credentials and customer records. For
-		<OrgLink org="kilatbot" /> questions, the work address above reaches me directly.
+		{m.profile_contact_enquiry_intro()}
+		<a class="inline" href={href('/services')}>{m.profile_automation_consulting()}</a>, {m.profile_contact_enquiry_privacy()}
+		{m.profile_contact_questions_about()}
+		<OrgLink org="kilatbot" />, {m.profile_contact_work_address()}
 	</p>
 </section>
 <section class="editorial">
-	<h2>Working together</h2>
+	<h2>{m.profile_contact_working_together()}</h2>
 	<p>
-		I work remotely from Bogor, Indonesia (WIB, UTC+7), with teams in Malaysia, Singapore and
-		beyond. For a résumé or an engineering collaboration, write to
-		<a class="inline" href={emailLink.href}>{personalEmail}</a> with a little context about the role
-		or project, or
-		<a class="inline" href="mailto:{personalEmail}?subject=R%C3%A9sum%C3%A9%20request">
-			request my résumé
+		{m.profile_contact_remote_work()}
+		<a class="inline" href={emailLink.href}>{personalEmail}</a>
+		{m.profile_contact_role_context()}
+		<a
+			class="inline"
+			href={`mailto:${personalEmail}?subject=${encodeURIComponent(m.profile_resume_subject())}`}
+		>
+			{m.profile_contact_resume_request()}
 		</a>.
 	</p>
 </section>
 <section class="editorial">
-	<h2>Elsewhere</h2>
+	<h2>{m.profile_contact_elsewhere()}</h2>
 	<p class="social">
 		{#each socialLinks as social (social.href)}<a
 				href={social.href}

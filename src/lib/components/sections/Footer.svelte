@@ -9,25 +9,20 @@
 	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
 
+	import { m } from '#lib/paraglide/messages.js';
+	import { navigation } from '#lib/i18n.ts';
 	const year = new Date().getFullYear();
-	const navLinks = [
-		{ href: '/projects', label: 'Work' },
-		{ href: '/services', label: 'Services' },
-		{ href: '/about', label: 'About' },
-		{ href: '/blog', label: 'Writing' },
-		{ href: '/faq', label: 'Questions' },
-		{ href: '/contact', label: 'Get in touch' }
-	];
+	const navLinks = navigation();
 </script>
 
-<footer class="footer wrap" lang="en">
+<footer class="footer wrap">
 	<DotWave rows={22} pixel={4} class="footer-field" />
 	<div class="footer-top">
 		<div class="footer-mail">
 			<a href={workEmailLink.href}>{workEmail}</a>
 			<a href={emailLink.href} class="personal">{personalEmail}</a>
 		</div>
-		<nav class="footer-social" aria-label="Social">
+		<nav class="footer-social" aria-label={m.nav_social()}>
 			{#each socialLinks as social (social.href)}
 				<a
 					href={social.href}
@@ -43,8 +38,8 @@
 	</div>
 	<div class="footer-end">
 		<span class="mono">© {year} Azmi Muwahid · Bogor</span>
-		<nav aria-label="Footer">
-			{#each navLinks as link (link.href)}<a href={link.href}>{link.label}</a>{/each}
+		<nav aria-label={m.nav_footer()}>
+			{#each navLinks as link (link.href)}<a href={link.href}>{link.name}</a>{/each}
 		</nav>
 	</div>
 </footer>

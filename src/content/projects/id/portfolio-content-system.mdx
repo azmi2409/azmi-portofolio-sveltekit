@@ -1,0 +1,37 @@
+---
+sourceHash: '58d142ef9983'
+role: Desainer / Engineer
+ownership:
+  - Merancang dan membangun situs web.
+  - Memindahkan studi kasus ke MDX yang dikelola dalam kontrol versi.
+  - Menyiapkan perenderan server, hosting, dan animasi yang aksesibel.
+type: Penerbitan situs web yang lebih sederhana
+status: Aktif
+summary: Portofolio dengan studi kasus yang dipelihara sebagai konten lokal bersama aplikasi.
+outcome: Konten proyek dapat ditinjau melalui Git dan diterbitkan bersama situs, tanpa panggilan CMS saat aplikasi berjalan.
+coverAlt: Arsip proyek Azmi Muwahid versi terdahulu dengan panel WebGL spiral emas, filter kategori, dan kartu sorotan proyek.
+coverCaption: Tangkapan layar arsip proyek pada Oktober 2026, sebelum desain ulang saat ini.
+---
+
+## Solusi
+
+Menyimpan metadata daftar dalam frontmatter dan studi kasus panjang dalam MDX. Tata letak Svelte bersama mengatur tampilan, sementara berkas konten memuat masing-masing studi kasus.
+
+## Perubahan yang dihasilkan
+
+Situs mengompilasi berkas proyek lokal dengan mdsvex, memvalidasi metadata, dan memuat komponen studi kasus berdasarkan rute. Slug yang stabil mempertahankan tautan proyek tanpa ketergantungan pada CMS saat aplikasi berjalan.
+
+## Keputusan teknis
+
+- Menjaga konten tetap tepercaya dan dikelola dalam kontrol versi; mengompilasinya saat build aplikasi.
+- Menggunakan loader server untuk metadata dan komponen yang dipisahkan per rute untuk isi artikel.
+- Menggunakan IntersectionObserver untuk memicu transisi kemunculan CSS tanpa dependensi pustaka animasi.
+- Menghormati preferensi pengurangan gerakan dan menjaga konten hasil render server tetap terbaca tanpa JavaScript.
+
+## Pelajaran yang didapat
+
+Portofolio seharusnya memudahkan pemeliharaan konten agar tetap berguna. Untuk situs yang dikelola pengembang, berkas lokal menyediakan alur peninjauan dan penerbitan yang sederhana.
+
+## Implementasi sistem AI
+
+Alur pengolahan konten portofolio tidak menggunakan layanan AI saat aplikasi berjalan. MDX tepercaya dikompilasi saat build; loader server memvalidasi metadata dan komponen yang dipisahkan per rute merender studi kasus. Filter proyek dan animasi berjalan melalui API aplikasi serta peramban biasa.

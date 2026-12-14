@@ -1,0 +1,113 @@
+---
+sourceHash: '3c0af76d3ce5'
+title: 'Cara saya mengerjakan SEO dan jawaban AI untuk KilatBot'
+excerpt: 'Apa yang saya pantau, perbaikan yang saya lakukan, dan pelajaran dari upaya agar KilatBot ditemukan di Google serta jawaban AI. Hanya angka nyata, dan jumlahnya masih kecil.'
+categories: [SEO]
+tags: [seo, aio, geo, kilatbot]
+featuredImageAlt: 'Kaca pembesar di atas hasil pencarian dengan gelembung jawaban AI'
+seoTitle: 'SEO KilatBot dan AI Overviews: Pengamatan dan Batasan'
+seoDescription: 'Pemantauan SEO dan Google AI Overviews KilatBot per 14 Desember 2026: pengamatan dari sampel kecil, perbaikan situs, metode, dan batasan, bukan pertumbuhan yang terbukti.'
+---
+
+Saya Azmi, software engineer di Bogor, Indonesia, sekaligus pendiri [KilatBot](https://kilat.host). Produk ini adalah aplikasi Rails dengan versi bahasa Inggris dan Indonesia.
+
+Tulisan ini membahas cara saya mengerjakan SEO, AIO (Google AI Overviews), dan GEO (agar nama atau situs kami disebut atau dijadikan sumber dalam jawaban AI) untuk produk tersebut. AEO berarti answer engine optimization, bukan AI Overviews. Semuanya masih tahap awal, dan angkanya kecil.
+
+**Cakupan, per 14 Desember 2026:** ini catatan kerja saya sendiri, bukan audit independen atau eksperimen terkontrol. Ekspor Search Console dan catatan prompt mingguan yang mendasari angka di bawah tidak dipublikasikan di sini. Anggap angka tersebut sebagai pengamatan yang saya laporkan, bukan hasil yang dapat direproduksi secara independen. Untuk konteks produk dan rekayasa perangkat lunaknya, lihat [studi kasus KilatBot](/id/proyek/kilatbot).
+
+Setelah meluncurkan KilatBot, saya sadar SEO itu sangat penting. Bagi saya, SEO menjadi bagian terpenting dari pemasaran dan cara orang mengenal apa yang saya bangun. Jadi, saya mulai menggarapnya dengan serius.
+
+## Mulai dari data awal
+
+Hal pertama yang saya lakukan adalah mengambil data Search Console. Dari 15 Oktober hingga 4 November 2026: 3 klik dan 756 tayangan. Sebagian besar tayangan berasal dari “kilatdomain”, merek lain, bukan kami. Ekspor berikutnya, yang mencakup data sampai 21 November 2026, menunjukkan 6 klik dan 792 tayangan. Belum ada kueri dari calon pembeli yang jelas untuk ditargetkan.
+
+Saya tidak menyertakan tanggal awal ekspor kedua maupun filter properti, jenis penelusuran, dan negara di sini. Jadi, total tersebut bukan perbandingan pertumbuhan dengan dasar yang setara. Angka itu tidak membuktikan kenaikan trafik, apalagi calon pelanggan atau pendapatan.
+
+Alat harian saya sederhana: Google Search Console, Google Analytics, piksel iklan, X Pixel, dan Semrush. Selain itu, saya menjalankan agen AI untuk pemeriksaan SEO dan AEO berkala, sebagian besar berupa pemantauan berbasis LLM.
+
+## Pantau jawaban AI setiap minggu
+
+Sejak November, agen-agen itu menjalankan 32 prompt yang sama setiap Senin, disusun seperti pertanyaan calon pembeli dan sebagian besar berbahasa Indonesia. Untuk setiap prompt, mereka memeriksa Google AI Overviews dan mencatat dua hal secara terpisah: apakah jawabannya menyebut Kilat, dan apakah jawabannya menautkan situs kami. Penyebutan tanpa tautan bukan sitasi, dan kedua angka itu bergerak berbeda.
+
+Berikut yang tercatat dalam log saya per 14 Desember 2026. Penyebutnya adalah seluruh 32 prompt yang dipantau, bukan seluruh pencarian, seluruh calon pembeli, atau hanya prompt yang menghasilkan AI Overview:
+
+- AI Overviews menyebut Kilat pada 11 dari 32 prompt (34,4%).
+- AI Overviews menautkan situs kami pada 2 dari 32 prompt (6,3%). Keduanya mengutip halaman FAQ.
+- Angkanya sama dengan minggu sebelumnya.
+
+Seminggu sebelumnya, jumlah penyebutan turun dari 12 menjadi 11 karena satu jawaban menganggap “Kilat Bot” sebagai nama lain yang mirip.
+
+Pola yang paling saya perhatikan: sejauh ini, semua penyebutan muncul pada prompt yang sudah menyebut nama KilatBot. Untuk pertanyaan tanpa nama merek yang mungkin diketik pelanggan baru, AI Overviews belum pernah menyebut kami.
+
+ChatGPT, Perplexity, Gemini, dan Copilot belum diperiksa. Jadi, ketika saya menyebut “jawaban AI” di sini, yang saya maksud adalah Google AI Overviews.
+
+### Apa yang bisa dan tidak bisa dijelaskan metode ini
+
+Kumpulan prompt yang dijalankan berulang berguna untuk melihat perubahan dalam sampel kecil ini. Metode tersebut bukan perkiraan visibilitas di seluruh pasar. Prompt bermerek menguji pengenalan; prompt tanpa merek menguji apakah orang dapat menemukan produk kami. Menggabungkan keduanya menyembunyikan perbedaan itu, jadi saya memeriksanya secara terpisah sebelum menarik kesimpulan.
+
+Agar pemeriksaannya dapat direproduksi, saya perlu memublikasikan daftar prompt persisnya, pembagian prompt bermerek dan tanpa merek, waktu eksekusi, negara, bahasa, perangkat, dan status login, ditambah jawaban yang disimpan serta URL tujuannya. Saya belum menyediakan catatan tersebut di sini. Saya juga belum mendokumentasikan cara memberi skor ketika AI Overview tidak muncul, ketika ada percobaan ulang, atau ketika nama yang disebut ambigu. Hasil pencarian dapat berubah antarpercobaan, dan LLM yang menilai jawaban lain bisa keliru. Perubahan pada satu prompt bukan bukti bahwa perubahan situs berhasil.
+
+## Masalah nama
+
+Sebagian nama KilatBot sama dengan nama hal-hal lain. Dalam beberapa minggu pemantauan, AI Overviews pernah mencampuradukkannya dengan Kilobot, KilatBet, Kilat Boy, Kilobat, dan “Kilat Bot” generik. Ada pula perusahaan lain yang tidak terkait dengan nama “Kilat”, seperti kilat.bio dan CloudKilat. Kami tidak berafiliasi dengan keduanya.
+
+Minggu ini, tiga prompt bermerek menghasilkan jawaban yang lebih buruk. Satu jawaban menyebut KilatBot belum terverifikasi, satu menggambarkannya sebagai alat bot generik, dan satu mengatakan bahwa namanya “kemungkinan sedikit salah eja dari Kilobot”.
+
+FAQ, halaman Tentang, dan berkas llms.txt kami menyatakan dengan jelas siapa yang menjalankan KilatBot dan bahwa perusahaan ini berdiri sendiri. Sebagian prompt mendeskripsikannya dengan benar, sebagian lainnya tidak. Saya tidak dapat menyimpulkan bahwa perbedaan itu disebabkan oleh perubahan tersebut. Hipotesis saya adalah deskripsi independen yang akurat dapat mengurangi kebingungan; catatan ini tidak menguji hipotesis itu.
+
+Ada batasan penting di sini: [panduan Google sendiri](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) menyatakan bahwa Google Search tidak menggunakan llms.txt dan tidak membutuhkan markup AI khusus. Saya memelihara berkas tersebut untuk sistem yang mungkin menggunakannya, bukan sebagai cara yang terbukti meningkatkan peringkat atau sitasi di Google.
+
+## Perbaiki informasi keliru di situs
+
+Teks lama menjadi masalah nyata ketika jawaban AI mengulang isi halaman Anda. Pada awal Desember, saya menemukan beberapa hal:
+
+- Halaman dokumentasi lama kembali dapat diindeks dan masih menampilkan paket Start, Plus, dan Pro yang sudah dihentikan beserta harga lamanya.
+- Satu baris di llms.txt mengatakan pembayaran Indonesia belum dibuka, sementara bagian situs lainnya menyatakan sudah.
+- Panduan berjudul “Bayar ... dengan QRIS” justru mengatakan pada baris-baris awal bahwa QRIS belum tersedia.
+- Tiga URL bahasa Indonesia yang lama mengembalikan 404, dan beberapa alamat www membutuhkan dua kali pengalihan sebelum sampai ke tujuan.
+
+Menurut catatan perubahan saya, dua pull request menangani masalah tersebut. Yang pertama menulis ulang dokumentasi paket lama, memperbaiki baris pembayaran dalam berkas llms, mengganti judul panduan QRIS, dan menambahkan pengalihan untuk halaman Indonesia yang lama. Yang kedua membuat pengalihan www cukup satu langkah dan menambahkan tautan internal dari panduan ke halaman yang tepat. Keduanya digabungkan pada 5 Desember 2026, dan pemeriksaan saya keesokan harinya menemukan perbaikannya sudah aktif. Itu memverifikasi penerapan dalam catatan saya, bukan pengaruhnya terhadap peringkat atau sitasi AI; pull request dan catatan pemeriksaannya tidak ditautkan secara publik di sini.
+
+Sebelumnya, banyak panduan tidak menautkan halaman produk atau harga di dalam teksnya. Pada 5 Desember, seluruh 69 panduan sudah melakukannya.
+
+## Tulis panduan yang menjawab pertanyaan
+
+Kami menerbitkan 28 panduan pertama, dalam bahasa Inggris dan Indonesia, pada 17 November. Sebagiannya dibuka dengan “Jawaban singkatnya.” lalu memberikan penjelasan. Nama saya tercantum sebagai penulis.
+
+Untuk arahan tulisan baru, saya memakai struktur sederhana: pembuka “Singkatnya”, judul jelas yang langsung menyebut topik, bukti dari pengalaman langsung jika tersedia, penulis nyata dengan nama yang jelas, dan FAQ jika membantu pembaca. Data terstruktur harus sesuai dengan konten yang terlihat, tanpa ulasan terhadap diri sendiri. Tabel perbandingan tidak menempatkan kami di urutan pertama. Itu daftar pemeriksaan editorial, bukan rumus sitasi yang telah teruji. Panduan Google mengutamakan konten orisinal yang bermanfaat daripada format atau schema khusus untuk pencarian AI.
+
+Satu hal yang akan saya ubah: pola penerbitan sekaligus dalam jumlah besar. Ada 28 panduan terbit pada satu hari, lalu 22 lagi pada 26 November, beberapa di antaranya halaman glosarium AI yang generik. Rencana sekarang adalah menerbitkan secara konsisten dan memilih topik yang lebih dekat dengan pertanyaan calon pembeli.
+
+## Di luar situs: pencantuman di direktori sebagai eksperimen distribusi
+
+Saya juga mengerjakan pencantuman di direktori MCP serta daftar terkait Claude dan OpenAI. Catatan saya menyebutnya daftar plugin komunitas, plugin, dan direktori bisnis, tetapi saya belum menautkan entri satu per satu atau memverifikasi nama terkininya di sini. Itu bukan bukti kemitraan resmi, dukungan, atau masuknya produk kami ke sumber yang diambil mesin jawaban.
+
+Tujuannya membantu orang yang relevan menemukan KilatBot dan mendeskripsikannya secara akurat. Itu hipotesis distribusi, bukan hasil GEO yang telah diukur. Saya belum memeriksa jawaban ChatGPT, jadi saya tidak bisa mengatakan bahwa pencantuman terkait OpenAI memperbaiki jawaban tersebut. Entri direktori juga tidak otomatis menjadi backlink yang terindeks.
+
+Untuk direktori startup dan AI umum, situasinya berbeda. Minggu lalu saya memeriksa daftar berisi 50 direktori dan tidak menemukan KilatBot di satu pun. Itu hanya menggambarkan daftar yang saya periksa, bukan seluruh web. Ada pula paket materi backlink berisi draf profil untuk tempat seperti GitHub Pages, DEV, dan Crunchbase yang belum saya publikasikan.
+
+## Pelajaran sejauh ini
+
+**Disebut dan ditautkan itu berbeda.** Sejak 23 November, nama kami muncul pada 11 atau 12 dari 32 prompt setiap minggu, tetapi mendapat tautan paling banyak pada 3 prompt.
+
+**Muncul di pencarian biasa tidak berarti muncul di AI Overviews.** Beberapa panduan kami tampil di hasil web biasa untuk pertanyaan cara melakukan sesuatu, tetapi AI Overview untuk pertanyaan yang sama tetap tidak menyebut kami.
+
+**Kebingungan merek adalah masalah tersendiri.** Jawaban bisa menyebut nama KilatBot tetapi tetap mendeskripsikannya secara keliru, atau menganggapnya salah ketik dari nama lain.
+
+**FAQ mendapat sitasi.** Kedua tautan dari AI Overviews minggu ini mengarah ke halaman FAQ kami. Itu pengamatan, bukan aturan.
+
+**Teks lama bisa muncul kembali.** Halaman yang sebelumnya kami tetapkan sebagai noindex kembali dapat diindeks dengan harga lama. Memeriksa situs yang aktif lebih baik daripada percaya bahwa perbaikan pasti bertahan.
+
+**Jangan samakan distribusi dengan bukti hasil.** Pencantuman di tempat yang relevan mungkin membantu orang menemukan produk. Saya belum mengukur apakah pencantuman tersebut menyebabkan bertambahnya backlink, trafik pencarian, atau sitasi AI.
+
+**Angka kecil perlu kesabaran.** Data Search Console beberapa hari setelah peluncuran hampir tidak memberi kesimpulan apa pun. Saya belum punya hasil yang layak saya sebut kemenangan.
+
+Saya tidak bisa menyebut berapa jam yang sudah saya habiskan untuk ini. Rasanya saya sudah banyak belajar, terutama dari praktik langsung dan membaca pengalaman yang dibagikan orang di X. Namun, jujur saja: SEO dan GEO masih terasa seperti misteri bagi saya.
+
+Jika Anda mengerjakan SEO untuk produk kecil dengan nama yang mudah membingungkan, saya ingin mendengar apa yang berhasil bagi Anda. Jika membutuhkan bantuan dari sisi rekayasa perangkat lunak, halaman [layanan](/id/layanan) saya menjelaskan pekerjaan yang bisa saya tangani, bukan janji peringkat atau sitasi AI.
+
+## Sumber dan bukti
+
+- [KilatBot](https://kilat.host): produk yang dibahas di sini. Halaman saat ini bukan bukti tentang apa yang dikatakan jawaban AI pada tanggal lampau.
+- [Google Search Central: optimasi untuk pencarian AI generatif](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), diperiksa pada 14 Desember 2026: dasar-dasar SEO tetap berlaku; llms.txt dan schema AI khusus tidak wajib serta bukan jalan pintas untuk visibilitas.
+- Ekspor Search Console, catatan prompt mingguan, dan pemeriksaan penerapan: catatan pribadi saya, dirangkum di atas. Ekspor mentah, prompt, tangkapan layar, dan tautan pull request tidak dipublikasikan bersama tulisan ini; replikasi independen dan penetapan hubungan sebab-akibat tetap di luar cakupan.

@@ -5,14 +5,11 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { notify } from '#lib/fx.svelte.ts';
 
-	const navItems = [
-		{ name: 'Work', href: '/projects' },
-		{ name: 'Services', href: '/services' },
-		{ name: 'About', href: '/about' },
-		{ name: 'Writing', href: '/blog' },
-		{ name: 'Questions', href: '/faq' },
-		{ name: 'Contact', href: '/contact' }
-	];
+	import { m } from '#lib/paraglide/messages.js';
+	import { navigation, href } from '#lib/i18n.ts';
+	import LanguageSwitcher from './LanguageSwitcher.svelte';
+
+	const navItems = navigation();
 	const pathname = $derived(page.url.pathname);
 	let menu: HTMLDivElement;
 
@@ -36,7 +33,7 @@
 		clicks = 0;
 		dropped = false;
 		requestAnimationFrame(() => (dropped = true));
-		notify('You found the dot. Hire me?', '/contact');
+		notify(m.nav_easter(), href('/contact'));
 	}
 
 	function isActive(href: string) {
@@ -44,18 +41,19 @@
 	}
 </script>
 
-<header class="site-header" lang="en">
+<header class="site-header">
 	<div class="bar wrap">
-		<a href="/" class="mark" aria-label="am. — Azmi Muwahid home" onclick={onMark}>
+		<a href={href('/')} class="mark" aria-label={m.nav_home()} onclick={onMark}>
 			am<span class="period" class:dropped>.</span>
 		</a>
 		<LocalTime class="clock mono" />
-		<nav class="links" aria-label="Main">
+		<nav class="links" aria-label={m.nav_main()}>
 			{#each navItems as item (item.href)}
 				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.name}</a>
 			{/each}
 		</nav>
 		<div class="tools">
+			<LanguageSwitcher />
 			<ThemeToggle />
 			<button
 				type="button"
@@ -68,14 +66,14 @@
 		</div>
 	</div>
 	<div id="site-menu" popover bind:this={menu} class="menu">
-		<nav aria-label="Mobile">
+		<nav aria-label={m.nav_mobile()}>
 			{#each navItems as item (item.href)}
 				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.name}</a>
 			{/each}
 		</nav>
 		<div class="menu-theme"><ThemeToggle /></div>
 		<button type="button" class="mono close" popovertarget="site-menu" popovertargetaction="hide">
-			Close
+			{m.nav_close()}
 		</button>
 	</div>
 </header>
@@ -130,7 +128,7 @@
 	}
 	.links {
 		display: none;
-		gap: 1.6rem;
+		gap: clamp(0.85rem, 1.65vw, 1.6rem);
 	}
 	.links a,
 	.menu a {
@@ -211,6 +209,17 @@
 		}
 		.tools :global(.theme-toggle) {
 			display: none;
+		}
+	}
+	@media (min-width: 960px) and (max-width: 1170px) {
+		.bar :global(.clock) {
+			display: none;
+		}
+		.links {
+			justify-self: end;
+		}
+		.tools {
+			grid-column: 4;
 		}
 	}
 	@media (min-width: 960px) {

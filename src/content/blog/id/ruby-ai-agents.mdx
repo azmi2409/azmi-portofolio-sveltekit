@@ -1,0 +1,151 @@
+---
+sourceHash: '43cbf27157ce'
+title: 'Diam-diam, Ruby kini andal untuk agen AI'
+excerpt: 'RubyLLM, ActiveAgent, dan Colmena mengisi bagian berbeda dalam tumpukan agen Ruby. Tinjauan berbasis sumber tentang API, kecocokan dengan Rails, persetujuan, dan batasannya.'
+categories: [Ruby]
+tags: [ruby, rails, ai, agen]
+featuredImageAlt: 'Batu rubi yang terhubung dengan ikon-ikon alat'
+seoTitle: 'Agen AI Ruby: RubyLLM, ActiveAgent, dan Colmena'
+seoDescription: 'Perbandingan berbasis sumber RubyLLM 2.2.3, ActiveAgent 1.10.0, dan Colmena: API, integrasi Rails, persetujuan, contoh penyiapan, dan batasan di produksi.'
+---
+
+Saya Azmi, software engineer di Bogor, Indonesia. Saya [berkontribusi ke Rails](/id/tentang#open-source), menerbitkan gem Ruby, dan membangun [KilatBot](https://kilat.host), agen AI untuk usaha kecil.
+
+## “Buat saja layanan Python terpisah”
+
+Selama bertahun-tahun, itulah jawaban setiap kali aplikasi Rails membutuhkan AI. Bukan karena Python lebih baik dalam memanggil API. Sebagian besar alat dan contohnya memang ada di sana. Akhirnya, Anda punya layanan kedua, proses deployment kedua, kumpulan log kedua, dan kode penghubung di antaranya.
+
+Saya tidak pernah suka itu. Sebagian besar pekerjaan agen dalam produk nyata adalah pekerjaan aplikasi yang biasa saja: mencari record, memeriksa izin, memanggil API, menyimpan sesuatu. Rails sudah bisa melakukan semuanya. Memindahkannya keluar dari aplikasi hanya karena pemanggilan model kebetulan lebih mudah di Python selalu terasa terbalik.
+
+Alasan untuk memisahkannya makin lemah setiap bulan. Tiga proyek berikut menjadi penyebabnya.
+
+**Diperiksa pada 14 Desember 2026:** tulisan ini membandingkan dokumentasi resmi dan kode sumber berversi, bukan benchmark atau laporan bahwa saya telah men-deploy ketiganya. Contoh di bawah mengikuti sumber tersebut; saya belum menjalankannya untuk tulisan ini. Pemanggilan penyedia membutuhkan kredensial dan akses model milik Anda sendiri, dapat menimbulkan biaya, dan tidak akan menghasilkan susunan kata yang identik setiap kali dijalankan.
+
+## Lapisan mana yang Anda butuhkan?
+
+| Proyek                                                                                                            | Menyediakan                                                                                                            | Tanggung jawab Anda                                                    |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [RubyLLM 2.2.3](https://github.com/crmne/ruby_llm/tree/v2.2.3)                                                    | API model bersama, alat, kelas agen, evaluasi, dan penyimpanan data di Rails                                           | Izin aplikasi, kebijakan alat, dan deployment                          |
+| [ActiveAgent 1.10.0](https://github.com/activeagents/activeagent/tree/v1.10.0)                                    | Action agen bergaya Rails, prompt, callback, dan generasi; dasbor `actionagent` terpisah                               | Penyiapan penyedia, otorisasi, dan pengoperasian aplikasi Rails        |
+| [Colmena, commit `f856634`](https://github.com/maquina-app/colmena/tree/f856634a8bb2d048f0f05af6824e616d7b47913b) | Aplikasi tim yang di-host sendiri untuk paket agen Nexo, pemicu, pemeriksaan eksekusi, dan penundaan untuk persetujuan | Hosting, kunci, cadangan, kompatibilitas sandbox, dan peninjauan paket |
+
+Ketiganya bukan gem yang bisa saling menggantikan begitu saja. ActiveAgent bahkan mencantumkan RubyLLM sebagai salah satu pilihan penyedia; Colmena menjalankan paket Nexo/RubyLLM di aplikasi terpisah, tanpa Rails. Saat diperiksa, Colmena belum memiliki rilis atau tag GitHub yang dipublikasikan, jadi saya mengunci commit alih-alih mengarang nomor versi.
+
+## RubyLLM: satu API untuk penyedia yang didukung
+
+Setiap penyedia model memiliki klien sendiri dengan kekhasan masing-masing. [RubyLLM](https://github.com/crmne/ruby_llm/tree/v2.2.3) membungkus penyedia yang didukung dalam satu API. Itu bukan berarti setiap penyedia mendukung semua fitur.
+
+README 2.2.3 membahas lebih dari percakapan: streaming, gambar, embedding, transkripsi, suara, keluaran terstruktur, alat, agen, dan evaluasi. Berikut titik awal sederhana dari [panduan memulainya](https://rubyllm.com/getting-started/), dengan versi yang dikunci:
+
+```sh
+bundle add ruby_llm --version 2.2.3
+```
+
+Tetapkan `OPENAI_API_KEY` di environment Anda. Simpan kode ini sebagai `chat.rb`, lalu jalankan `bundle exec ruby chat.rb`:
+
+```ruby
+require "ruby_llm"
+
+RubyLLM.configure do |config|
+  config.openai_api_key = ENV.fetch("OPENAI_API_KEY")
+end
+
+response = RubyLLM.chat.ask "What's the best way to learn Ruby?"
+puts response.content
+```
+
+Ini pemanggilan penyedia sungguhan, bukan pengujian offline. Model bawaan mengikuti konfigurasi RubyLLM; periksa akses dan harganya sebelum menjalankan.
+
+Agen mengelompokkan instruksi yang dapat digunakan ulang. Definisi berikut berasal dari [README 2.2.3](https://github.com/crmne/ruby_llm/blob/v2.2.3/README.md); konfigurasinya menggunakan penyedia yang sama:
+
+```ruby
+class SupportAgent < RubyLLM::Agent
+  instructions "Accept returns of unopened items within 30 days."
+end
+```
+
+Kelas itu menjelaskan kebijakan; ia tidak mengeluarkan pengembalian dana atau menegakkan otorisasi. Alat menambahkan kode Ruby yang dapat dipanggil model. RubyLLM juga mendokumentasikan penundaan untuk persetujuan, tetapi aplikasi tetap harus menentukan operasi mana yang memerlukan persetujuan dan menegakkan izin di dalam alat tersebut.
+
+Bagian Rails-lah yang membuat saya tertarik. Ada generator instalasi, `acts_as_chat` untuk menyimpan percakapan di Active Record, streaming Hotwire, dan generator UI percakapan opsional. Ada pula evaluasi yang dapat dijalankan dari RSpec, Minitest, atau Rake. Kalau agen tidak bisa diuji, Anda akan takut mengubahnya.
+
+## ActiveAgent: agen seperti controller
+
+[ActiveAgent](https://github.com/activeagents/activeagent/tree/v1.10.0) mengambil pendekatan berbeda dengan membuat agen terasa seperti bagian Rails lainnya: action, callback, params, dan view. README 1.10.0 mencantumkan Rails 7.2, 8.0, dan 8.1. Cocokkan persyaratan gem pada tag tersebut dengan aplikasi Anda, jangan menganggap semua kombinasi pasti berjalan.
+
+[Panduan cepat pada tag tersebut](https://github.com/activeagents/activeagent/blob/v1.10.0/README.md) memasang framework dan gem penyedia, lalu membuat konfigurasi:
+
+```sh
+bundle add activeagent --version 1.10.0
+bundle add openai
+bin/rails generate active_agent:install
+```
+
+Untuk penyiapan OpenAI itu, simpan kunci API di Rails credentials pada `openai.access_token`, sesuai konfigurasi penyedia yang dihasilkan di `config/active_agent.yml`. Agen aplikasi paling sederhananya adalah:
+
+```ruby
+class ApplicationAgent < ActiveAgent::Base
+  generate_with :openai, model: "gpt-4o-mini"
+end
+```
+
+Lalu, di `bin/rails console`:
+
+```ruby
+response = ApplicationAgent.prompt(message: "Hello, world!").generate_now
+puts response.message
+```
+
+Pemanggilan minimal ini tidak memerlukan templat prompt khusus action. Untuk agen berbasis action, generator dan README menunjukkan tempat menaruh action serta templatnya.
+
+Jika pernah menulis mailer, bentuknya akan terasa familier. README pada tag tersebut mendokumentasikan pemanggilan alat, delegasi agen, streaming, dan telemetri. Dasbor yang dapat dipasang ke aplikasi adalah gem kedua, `actionagent`, bukan fitur yang otomatis tersedia dari instalasi dasar. Evaluasi dan trace memang berguna, tetapi trace bukan bukti bahwa suatu tindakan aman.
+
+Callback yang memeriksa otorisasi pada agen sesuai dengan cara saya ingin memikirkan hal ini. Namun, callback tidak menggantikan otorisasi pada tingkat record di dalam alat. Keputusan model untuk memanggil metode tidak boleh menentukan data siapa yang dapat dibaca atau diubah.
+
+## Colmena: menjalankan agen untuk tim
+
+<img
+	src="/images/blog/ruby-ai-agents/approval.webp"
+	alt="Agen menunggu manusia menyetujui pembayaran"
+	width="1280"
+	height="720"
+	loading="lazy"
+/>
+
+Pada 9 Desember, Maquina [meluncurkan Colmena](https://maquina.app/blog/2026/12/introducing-colmena/), aplikasi berlisensi MIT yang di-host sendiri untuk menjalankan agen Ruby. Aplikasi ini dibangun di atas RubyLLM dan Nexo.
+
+Gagasan mereka: menulis agen kini bagian yang mudah. Bagian sulitnya adalah menjalankannya sesuai jadwal atau dari webhook, memakai kunci milik tim, tanpa membuat orang bertanya-tanya apa yang baru saja dikerjakannya.
+
+Anda mengemas agen sebagai berkas `.nexo`, mengunggahnya, menghubungkan penyedia model, secret, dan server MCP milik sendiri, lalu menjalankannya secara manual, melalui cron, atau dari webhook. Ketika agen ingin melakukan sesuatu yang berisiko, seperti menulis data, menjalankan perintah, atau membayar sesuatu, eksekusinya berhenti dan menunggu di Inbox sampai seseorang menyetujui atau menolak.
+
+[README pada commit yang dikunci](https://github.com/maquina-app/colmena/blob/f856634a8bb2d048f0f05af6824e616d7b47913b/README.md) menjelaskan pemeriksaan saat paket diterima berdasarkan deklarasinya, worker dalam sandbox, dan input webhook yang tidak dipercaya. Itu adalah klaim desain dari pengembangnya, bukan hasil audit keamanan yang saya lakukan. Perilaku persetujuan bergantung pada paket dan kebijakan izin; jangan mengartikan “Inbox” sebagai jaminan bahwa setiap tindakan berbahaya pasti tertangkap.
+
+Sumber yang sama menjabarkan batasan yang perlu dibaca sebelum deployment: paket harus berupa agen milik tim Anda sendiri, bukan sembarang kode pihak ketiga. Jaringan sandbox Linux membutuhkan host yang kompatibel dengan Landlock; Landlock tidak memblokir UDP. Seatbelt di macOS tidak mendukung sandbox bertingkat, sehingga perintah shell dari model di dalam worker ditolak di sana. Dokumentasinya menyebut aplikasi menolak eksekusi paket tanpa pembatasan ketika sandbox tidak tersedia. Detail seperti itu lebih berguna daripada sekadar menyebutnya “aman”.
+
+Untuk titik awal yang dapat direproduksi, gunakan [paket contoh berversi](https://github.com/maquina-app/colmena/tree/f856634a8bb2d048f0f05af6824e616d7b47913b/examples) dan [petunjuk penyiapan](https://github.com/maquina-app/colmena/blob/f856634a8bb2d048f0f05af6824e616d7b47913b/README.md#development) dari repositorinya, bukan paket rekaan di sini. Snapshot tersebut menetapkan Ruby 4.0.10 melalui mise; ini bukan tambahan yang tinggal dimasukkan ke bundle Rails yang sudah ada. Saya belum memasang atau menjalankannya untuk perbandingan ini.
+
+Inbox adalah bagian favorit saya. Setiap percakapan tentang agen dengan pemilik usaha berujung pada hal yang sama: apa pun yang mengeluarkan uang atau membuat janji memerlukan persetujuan manusia. Senang melihatnya menjadi fitur bawaan dalam alat Ruby.
+
+## Posisi gem saya
+
+Tahun ini saya merilis [rails-ai-gateway](https://rubygems.org/gems/rails-ai-gateway). Lapisannya berbeda dari ketiga proyek di atas. Ini adalah Rails engine yang dapat dipasang ke aplikasi, menyediakan satu endpoint kompatibel OpenAI di depan penyedia kompatibel OpenAI yang didukung, tanpa layanan tambahan yang perlu dijalankan. Fiturnya meliputi chat completions, embedding, endpoint daftar model, streaming, alias model dengan fallback, kunci penyedia terenkripsi, log permintaan, dan UI admin. Sengaja tidak menyimpan prompt atau respons.
+
+Gem ini tidak mendefinisikan agen. Ini infrastruktur penghubung saat Anda memiliki lebih dari satu model atau penyedia: satu tempat untuk beralih, menggunakan cadangan saat layanan bermasalah, dan melihat apa yang dipanggil. Membutuhkan Rails 8. [Studi kasus rails-ai-gateway](/id/proyek/rails-ai-gateway) membahas lapisan terpisah itu; [studi kasus KilatBot](/id/proyek/kilatbot) memberi konteks produk yang sedang saya bangun.
+
+## Jadi, perlu layanan Python pendamping atau tidak?
+
+Kadang perlu. Jika tim Anda sudah bekerja dengan ekosistem ML Python, atau membutuhkan pustaka yang hanya tersedia di sana, silakan. Ruby tidak unggul dalam semua hal.
+
+Namun, untuk kasus umum berupa agen di dalam aplikasi Rails yang membaca data, memanggil alat, dan meminta izin sebelum melakukan sesuatu yang berisiko, layanan Python terpisah seharusnya tidak lagi menjadi pilihan otomatis. RubyLLM untuk alat dan agen, ActiveAgent jika Anda menginginkan konvensi bergaya controller, Colmena untuk menjalankannya bagi tim dengan alur persetujuan.
+
+Pertanyaan yang penting bagi saya sekarang bukan “bisakah Ruby membuat agen?” melainkan “bagaimana membuat agen berperilaku dengan benar di produksi?” Pertanyaan itu tidak peduli bahasa apa yang digunakan, dan itulah sebagian besar pekerjaan mingguan saya di KilatBot.
+
+Sedang membangun agen dengan Ruby? Ceritakan apa yang Anda gunakan dan kendala yang masih terasa. Jika sedang menentukan cara memasukkannya ke aplikasi Rails yang sudah ada, lihat [layanan integrasi Rails dan AI](/id/layanan) saya.
+
+## Sumber
+
+Diperiksa pada 14 Desember 2026. Tautan versi di bawah mengunci snapshot sumber; dokumentasi yang di-host dapat berubah.
+
+- RubyLLM: [README 2.2.3](https://github.com/crmne/ruby_llm/blob/v2.2.3/README.md), [panduan memulai](https://rubyllm.com/getting-started/) untuk konfigurasi dan catatan kompatibilitas terkini. Panduan itu mencatat masalah kompatibilitas JSON 3 pada versi patch Rails yang lebih lama; periksa sebelum memperbarui aplikasi yang sudah ada.
+- ActiveAgent: [README 1.10.0](https://github.com/activeagents/activeagent/blob/v1.10.0/README.md), [rilis 1.10.0](https://github.com/activeagents/activeagent/releases/tag/v1.10.0) dipublikasikan pada 7 Desember 2026.
+- Colmena: [Memperkenalkan Colmena (9 Desember 2026)](https://maquina.app/blog/2026/12/introducing-colmena/), [README pada commit f856634, bertanggal 10 Desember 2026](https://github.com/maquina-app/colmena/blob/f856634a8bb2d048f0f05af6824e616d7b47913b/README.md), termasuk batasan isolasinya.
+- rails-ai-gateway: [RubyGems](https://rubygems.org/gems/rails-ai-gateway), [GitHub](https://github.com/azmi2409/rails-ai-gateway)
