@@ -1,9 +1,14 @@
 <script lang="ts">
-	import { PERSON_ID, SITE, shareCard } from '#lib/seo.ts';
+	import { personRef, SITE, shareCard, WEBSITE_ID } from '#lib/seo.ts';
 
 	let { data } = $props();
 	const { post, Content } = $derived(data);
-	const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+	const date = new Intl.DateTimeFormat('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	});
 	const published = $derived(date.format(new Date(post.publishedAt ?? post.createdAt)));
 	const canonical = $derived(`${SITE}/blog/${post.slug}`);
 	const documentTitle = $derived(post.seoTitle ?? `${post.title} — Azmi Muwahid`);
@@ -20,13 +25,6 @@
 	const imageAlt = $derived(
 		post.featuredImage ? (post.featuredImageAlt ?? post.title) : shareCard.alt
 	);
-	const author = {
-		'@type': 'Person',
-		'@id': PERSON_ID,
-		name: 'Azmi Muwahid',
-		url: SITE,
-		sameAs: ['https://x.com/azmikaze', 'https://github.com/azmi2409']
-	};
 	const posting = $derived({
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
@@ -35,9 +33,10 @@
 		image,
 		datePublished: post.publishedAt ?? post.createdAt,
 		dateModified: post.updatedAt ?? post.publishedAt ?? post.createdAt,
-		author,
-		publisher: { '@type': 'Person', '@id': PERSON_ID, name: 'Azmi Muwahid', url: SITE },
-		mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+		author: personRef,
+		publisher: personRef,
+		'@id': canonical + '#post',
+		mainEntityOfPage: { '@type': 'WebPage', '@id': canonical, isPartOf: { '@id': WEBSITE_ID } },
 		keywords: [...post.categories, ...post.tags].join(', '),
 		url: canonical
 	});
@@ -58,7 +57,6 @@
 	<link rel="canonical" href={canonical} />
 
 	<meta property="og:type" content="article" />
-	<meta property="og:site_name" content="Azmi Muwahid" />
 	<meta property="og:title" content={documentTitle} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonical} />
@@ -75,7 +73,7 @@
 	{#each post.tags as tag}
 		<meta property="article:tag" content={tag} />
 	{/each}
-	<meta property="article:author" content="Azmi Muwahid" />
+	<meta property="article:author" content={`${SITE}/about`} />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={documentTitle} />
@@ -100,6 +98,9 @@
 		<span>
 			By <a class="inline" href="/about">Azmi Muwahid</a> ·
 			<time datetime={post.publishedAt}>{published}</time>
+			{#if post.updatedAt !== post.publishedAt}
+				· Updated <time datetime={post.updatedAt}>{date.format(new Date(post.updatedAt))}</time>
+			{/if}
 		</span>
 		<span>{post.readingTime} min read</span>
 	</div>

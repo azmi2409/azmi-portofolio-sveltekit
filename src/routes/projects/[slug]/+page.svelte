@@ -2,7 +2,7 @@
 	import { tick } from 'svelte';
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
-	import { SITE, personRef } from '#lib/seo.ts';
+	import { SITE, personRef, WEBSITE_ID } from '#lib/seo.ts';
 
 	const categoryLabel: Record<string, string> = {
 		'Web App': 'Products',
@@ -23,7 +23,8 @@
 			name: project.name,
 			description: project.summary,
 			url: projectUrl,
-			mainEntityOfPage: projectUrl,
+			'@id': projectUrl + '#project',
+			mainEntityOfPage: { '@type': 'WebPage', '@id': projectUrl, isPartOf: { '@id': WEBSITE_ID } },
 			image: projectImage,
 			author: personRef,
 			creator: personRef,
@@ -40,7 +41,6 @@
 				...base,
 				'@type': 'SoftwareSourceCode',
 				codeRepository: project.githubUrl,
-				programmingLanguage: project.stack,
 				sameAs
 			};
 		if (project.liveUrl && ['Live', 'Production'].includes(project.status))
@@ -50,8 +50,7 @@
 				applicationCategory:
 					project.category === 'API / Gateway' ? 'DeveloperApplication' : 'BusinessApplication',
 				operatingSystem: 'Web',
-				sameAs,
-				...(project.githubUrl ? { codeRepository: project.githubUrl } : {})
+				sameAs
 			};
 		return { ...base, '@type': 'CreativeWork', ...(sameAs.length ? { sameAs } : {}) };
 	});
@@ -93,7 +92,7 @@
 	<meta property="og:description" content={project.summary} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={projectUrl} />
-	<meta property="article:author" content={SITE} />
+	<meta property="article:author" content={`${SITE}/about`} />
 	<meta property="article:modified_time" content={project.lastmod} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={`${project.name} — Case Study`} />
@@ -211,8 +210,8 @@
 		<h2>Could a similar approach help your business?</h2>
 		<div>
 			<p>
-				Tell me where work gets stuck. We can identify a practical first improvement and what
-				success should look like.
+				See <a class="inline" href="/services">how I scope an automation project</a>, from mapping
+				the work to testing a change with your team.
 			</p>
 			<a class="textbtn" href="/contact">Discuss your challenge</a>
 		</div>

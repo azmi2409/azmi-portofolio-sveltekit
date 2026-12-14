@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
+	import { personRef, SITE } from '#lib/seo.ts';
 	import type { BlogPost } from '#lib/types/blog.ts';
 
 	let { data } = $props();
@@ -7,7 +8,8 @@
 	const date = new Intl.DateTimeFormat('en-GB', {
 		day: 'numeric',
 		month: 'short',
-		year: 'numeric'
+		year: 'numeric',
+		timeZone: 'UTC'
 	});
 </script>
 
@@ -37,9 +39,11 @@
 		'@id': 'https://azmi.web.id/blog#blog',
 		name: 'Writing — Azmi Muwahid',
 		url: 'https://azmi.web.id/blog',
-		author: { '@id': 'https://azmi.web.id/#person' },
+		author: personRef,
 		blogPost: posts.map((p) => ({
 			'@type': 'BlogPosting',
+			'@id': `${SITE}/blog/${p.slug}#post`,
+			author: personRef,
 			headline: p.title,
 			url: `https://azmi.web.id/blog/${p.slug}`,
 			datePublished: p.publishedAt

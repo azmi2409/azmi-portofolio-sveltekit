@@ -389,13 +389,16 @@ section[id] {
 	overflow-wrap: anywhere;
 }
 .prose pre {
-	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	tab-size: 2;
 	padding: 1rem;
 	border: 1px solid var(--rule);
 	background: var(--paper-2);
 	font: 0.875rem/1.6 var(--font-mono);
 }
 .prose table {
+	overflow-wrap: break-word;
 	width: 100%;
 	border-collapse: collapse;
 	font-size: 0.95em;
@@ -411,6 +414,17 @@ section[id] {
 	font: 400 0.75rem/1.5 var(--font-mono);
 	letter-spacing: 0.065em;
 	text-transform: uppercase;
+}
+@media (max-width: 360px) {
+	.prose th,
+	.prose td {
+		padding-right: 0.4rem;
+		font-size: 0.875rem;
+		overflow-wrap: anywhere;
+	}
+	.prose th:first-child {
+		width: 32%;
+	}
 }
 
 /* Entrance: content fades up once, the first time it scrolls into view. */

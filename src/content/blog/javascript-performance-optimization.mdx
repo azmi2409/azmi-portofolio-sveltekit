@@ -2,16 +2,15 @@
 title: JavaScript Performance Optimization Techniques
 excerpt: Practical strategies to improve JavaScript performance, reduce bundle sizes, and create faster web applications.
 status: published
+updatedAt: '2026-12-14'
 publishedAt: '2026-04-20'
 categories: [JavaScript, Web Development, Engineering]
 tags: [Tutorial, Technical, Best Practices]
 ---
 
-⚡
-
 _Goal:_ make your JavaScript apps feel instant by shipping less, doing less work on the main thread, and doing heavy work at the right time.
 
-#### What “performance” really means
+## What “performance” really means
 
 Most slow-feeling web apps are bottlenecked by one or more of these:
 
@@ -28,7 +27,7 @@ A useful mental model is _RPR_:
 
 ---
 
-#### 1. Measure first (or you will optimize the wrong thing)
+## 1. Measure first (or you will optimize the wrong thing)
 
 Start with a tight loop: _measure → change → measure again_.
 
@@ -38,14 +37,14 @@ _Quick checks_
 - Look for _Long tasks_ 50ms, “Recalculate Style”, “Layout”, and heavy JS.
 - In DevTools → _Network_, sort by _JS_ and look for the largest bundles.
 
-_Core Web Vitals context_
+[Core Web Vitals](https://web.dev/articles/vitals)
 
 - _LCP_ is often impacted by render-blocking JS and hydration.
 - _INP_ is often impacted by long tasks on the main thread.
 
 ---
 
-#### 2. Cut your bundle size aggressively
+## 2. Cut your bundle size aggressively
 
 Shipping less JS is usually the highest ROI change.
 
@@ -64,7 +63,7 @@ _Make bundle cost visible_
 
 ---
 
-#### 3. Code-split by routes and by interaction
+## 3. Code-split by routes and by interaction
 
 Only load code when it is needed.
 
@@ -84,7 +83,7 @@ button.addEventListener('click', async () => {
 
 ---
 
-#### 4. Reduce main-thread work
+## 4. Reduce main-thread work
 
 Even small amounts of work, repeated often, can cause jank.
 
@@ -108,7 +107,7 @@ _Common fixes_
 
 ---
 
-#### 5. Schedule work when it will not hurt UX
+## 5. Schedule work when it will not hurt UX
 
 Not all work must happen immediately.
 
@@ -130,7 +129,7 @@ async function processInChunks(items, chunkSize = 200) {
 
 ---
 
-#### 6. Use Web Workers for heavy computation
+## 6. Use Web Workers for heavy computation
 
 If you are parsing, compressing, encrypting, image-processing, or doing large transforms, a worker can protect INP.
 
@@ -140,7 +139,7 @@ _Rule of thumb_
 
 ---
 
-#### 7. Optimize third-party scripts
+## 7. Optimize third-party scripts
 
 Third-party code is often the silent performance killer.
 
@@ -153,7 +152,7 @@ _Checklist_
 
 ---
 
-#### 8. Make rendering cheaper
+## 8. Make rendering cheaper
 
 JS performance and rendering performance are connected.
 
@@ -169,7 +168,7 @@ _Practical tips_
 
 ---
 
-#### 9. Cache smarter
+## 9. Cache smarter
 
 Caching improves repeat visits and route transitions.
 
@@ -180,36 +179,10 @@ _Where to start_
 
 ---
 
-#### A simple optimization plan (30–60 minutes)
+## A simple optimization plan (30–60 minutes)
 
-- [ ] Record a Performance trace for one slow interaction.
-- [ ] Identify the heaviest JS bundle and add a size budget.
-- [ ] Code-split one rarely used feature.
-- [ ] Remove or replace one heavy dependency.
-- [ ] Break one long task into chunks or move it to a worker.
-
----
-
-#### Final thoughts
-
-## Introduction
-
-This post covers how to build a modern blog using SvelteKit...
-
-### Why SvelteKit?
-
-SvelteKit is a full-stack framework that...
-
-- Server-side rendering built in
-- File-based routing
-- Great TypeScript support
-
-### Code Example
-
-```ts
-// +page.server.ts
-export const load = async () => {
-	const posts = await getPosts();
-	return { posts };
-};
-```
+1. Record a Performance trace for one slow interaction.
+2. Identify the heaviest JS bundle and add a size budget.
+3. Code-split one rarely used feature.
+4. Remove or replace one heavy dependency.
+5. Break one long task into chunks or move it to a worker.

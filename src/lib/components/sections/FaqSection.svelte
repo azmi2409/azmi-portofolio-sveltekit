@@ -5,7 +5,7 @@
 <section class="mast">
 	<p class="mono">Questions</p>
 	<h1>Plain answers<span class="period">.</span></h1>
-	<p class="deck">Who Azmi is, what KilatBot is, who it is for, and how to get in touch.</p>
+	<p class="deck">My engineering work, founding KilatBot and how to work with me.</p>
 </section>
 
 <!-- Question and answer text must stay identical to the FAQPage JSON-LD built from faqItems. -->

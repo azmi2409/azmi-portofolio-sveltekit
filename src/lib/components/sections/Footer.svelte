@@ -12,6 +12,7 @@
 	const year = new Date().getFullYear();
 	const navLinks = [
 		{ href: '/projects', label: 'Work' },
+		{ href: '/services', label: 'Services' },
 		{ href: '/about', label: 'About' },
 		{ href: '/blog', label: 'Writing' },
 		{ href: '/faq', label: 'Questions' },
@@ -19,7 +20,7 @@
 	];
 </script>
 
-<footer class="footer wrap">
+<footer class="footer wrap" lang="en">
 	<DotWave rows={22} pixel={4} class="footer-field" />
 	<div class="footer-top">
 		<div class="footer-mail">

@@ -8,13 +8,13 @@
 	<title>Questions — Azmi Muwahid</title>
 	<meta
 		name="description"
-		content="Answers about Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot, what KilatBot is, who it is for, and how to contact him."
+		content="Answers about Azmi Muwahid’s engineering work, KilatBot founder role, AI automation consulting, public project evidence, and how to discuss a project."
 	/>
 	<link rel="canonical" href="https://azmi.web.id/faq" />
 	<meta property="og:title" content="Questions — Azmi Muwahid" />
 	<meta
 		property="og:description"
-		content="Answers about Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot, what KilatBot is, who it is for, and how to contact him."
+		content="Answers about Azmi Muwahid’s engineering work, KilatBot founder role, AI automation consulting, public project evidence, and how to discuss a project."
 	/>
 	<meta property="og:url" content="https://azmi.web.id/faq" />
 	<meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
 	<meta name="twitter:title" content="Questions — Azmi Muwahid" />
 	<meta
 		name="twitter:description"
-		content="Answers about Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot, what KilatBot is, who it is for, and how to contact him."
+		content="Answers about Azmi Muwahid’s engineering work, KilatBot founder role, AI automation consulting, public project evidence, and how to discuss a project."
 	/>
 
 	{@html `<script type="application/ld+json">${JSON.stringify(faqPageSchema())}<\/script>`}

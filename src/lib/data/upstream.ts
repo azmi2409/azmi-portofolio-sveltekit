@@ -1,16 +1,10 @@
-/** Open-source projects Azmi has contributed to (verified on GitHub). Names only; no PR counts. */
+/** Merged upstream contributions by azmi2409; each link is direct public PR evidence. */
 export const upstream = [
-	{ name: 'Ruby on Rails', href: 'https://github.com/rails/rails' },
-	{ name: 'LiteLLM', href: 'https://github.com/BerriAI/litellm' },
-	{ name: 'Hermes Agent', href: 'https://github.com/NousResearch/hermes-agent' },
-	{ name: 'OpenTofu', href: 'https://github.com/opentofu/opentofu' },
+	{ name: 'Ruby on Rails', href: 'https://github.com/rails/rails/pull/59893' },
 	{
 		name: 'Powertools for AWS Lambda',
-		href: 'https://github.com/aws-powertools/powertools-lambda-python'
+		href: 'https://github.com/aws-powertools/powertools-lambda-python/pull/8699'
 	},
-	{ name: 'Devise', href: 'https://github.com/heartcombo/devise' },
-	{ name: 'Claude Agent SDK', href: 'https://github.com/anthropics/claude-agent-sdk-python' },
-	{ name: 'cognee', href: 'https://github.com/topoteretes/cognee' },
-	{ name: 'llm.rb', href: 'https://github.com/r-uby-dev/llm' },
-	{ name: 'ecosyste.ms', href: 'https://github.com/ecosyste-ms' }
+	{ name: 'llm.rb', href: 'https://github.com/r-uby-dev/llm/pull/428' },
+	{ name: 'ecosyste.ms', href: 'https://github.com/ecosyste-ms/packages/pull/1997' }
 ] as const;

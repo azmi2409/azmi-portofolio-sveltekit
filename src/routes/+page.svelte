@@ -3,19 +3,20 @@
 	import DotWave from '#lib/components/DotWave.svelte';
 	import HeroDots from '#lib/components/HeroDots.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
-	import { upstream } from '#lib/data/upstream.ts';
 
 	let { data } = $props();
 
-	// The name is split into letter spans for the hover effect. The spans are plain inline text, so
-	// the H1 still reads "Azmi Muwahid." for search engines and screen readers.
+	const title = 'Azmi Muwahid | AI Engineer & Automation Consultant in Indonesia';
+	const description =
+		'Azmi Muwahid is an AI engineer, automation consultant and founder of KilatBot in Bogor, Indonesia. Explore his AI agents, Rails projects and open-source work.';
 	const nameWords = [
 		{ text: 'Azmi', italic: false },
 		{ text: 'Muwahid', italic: true }
 	];
 	let nameEl: HTMLElement;
 	function onNameMove(event: PointerEvent) {
-		if (event.pointerType === 'touch') return;
+		if (event.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches)
+			return;
 		for (const letter of nameEl.querySelectorAll<HTMLElement>('.l')) {
 			const box = letter.getBoundingClientRect();
 			const dx = event.clientX - (box.left + box.width / 2);
@@ -55,25 +56,16 @@
 </script>
 
 <svelte:head>
-	<title>Azmi Muwahid — AI & Automation Consultant in Jakarta</title>
-	<meta
-		name="description"
-		content="AI and automation consultant in Jakarta. Senior Software Engineer at FutureLab and founder of KilatBot, AI agents that take busywork off small business owners."
-	/>
-	<link rel="canonical" href="https://azmi.web.id" />
-	<meta property="og:title" content="Azmi Muwahid — AI & Automation Consultant in Jakarta" />
-	<meta
-		property="og:description"
-		content="AI and automation consultant in Jakarta. Senior Software Engineer at FutureLab and founder of KilatBot (kilat.host), AI agents for small business owners."
-	/>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href="https://azmi.web.id/" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://azmi.web.id" />
+	<meta property="og:url" content="https://azmi.web.id/" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Azmi Muwahid — AI & Automation Consultant in Jakarta" />
-	<meta
-		name="twitter:description"
-		content="AI and automation consultant in Jakarta. Senior Software Engineer at FutureLab and founder of KilatBot (kilat.host), AI agents for small business owners."
-	/>
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 </svelte:head>
 
 <ShareImage />
@@ -87,15 +79,16 @@
 		onpointermove={onNameMove}
 		onpointerleave={onNameLeave}
 	>
-		<span class="name">
+		<span class="sr-only">Azmi Muwahid — AI Engineer &amp; Automation Consultant</span>
+		<span class="name" aria-hidden="true">
 			{#each nameWords as word, w (word.text)}{w ? ' ' : ''}<span
 					class="word"
 					class:italic={word.italic}
 				>
-					{#each word.text as letter, index (index)}<span class="l">{letter}</span>{/each}
-				</span>{/each}<span class="l period">.</span>
+					{#each word.text as letter, index (index)}<span class="l" data-letter={letter}
+						></span>{/each}
+				</span>{/each}<span class="l period" data-letter="."></span>
 		</span>
-		<span class="sr-only">AI & automation consultant in Jakarta</span>
 	</h1>
 	<div class="intro">
 		<p>
@@ -103,7 +96,9 @@
 			<OrgLink org="futurelab" />, founder of <OrgLink org="kilatbot" />, builder of
 			<OrgLink org="aiclipper" label="AIClipper" />.
 		</p>
-		<span class="mono">AI & automation consultant<br />Jakarta · Bogor, Indonesia</span>
+		<span class="mono">
+			<a class="inline" href="/services">AI &amp; automation consulting</a><br />Bogor, Indonesia
+		</span>
 	</div>
 </section>
 
@@ -202,12 +197,12 @@
 		</div>
 		<dl class="figures">
 			<div>
-				<dt class="mono">Cloud costs after AWS optimization</dt>
-				<dd class="figure">−50%</dd>
+				<dt class="mono">Cloud infrastructure and deployment</dt>
+				<dd class="figure">AWS</dd>
 			</div>
 			<div>
-				<dt class="mono">B2B conversions after AI session summaries</dt>
-				<dd class="figure">+30%</dd>
+				<dt class="mono">Mentoring session summaries</dt>
+				<dd class="figure">AI agents</dd>
 			</div>
 		</dl>
 	</article>
@@ -245,16 +240,8 @@
 		Open source:
 		{#each ossLibraries as lib, index (lib.url)}<a href={lib.url} class="inline">
 				{lib.name}
-			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. Contributed to
-		{#each upstream.slice(0, 4) as project, index (project.href)}<a
-				href={project.href}
-				target="_blank"
-				rel="noreferrer"
-				class="inline"
-			>
-				{project.name}
-			</a>{index < 3 ? ', ' : ''}{/each}
-		and <a class="inline" href="/about#open-source">{upstream.length - 4} more</a>.
+			</a>{index < ossLibraries.length - 1 ? ', ' : ''}{/each}. See
+		<a class="inline" href="/about#open-source">my merged pull requests</a>.
 	</p>
 	<a class="textbtn" href="/about">More about Azmi</a>
 </section>
@@ -286,6 +273,7 @@
 	}
 	.name {
 		display: inline-block;
+		white-space: nowrap;
 	}
 	.word.italic {
 		font-style: italic;
@@ -304,6 +292,9 @@
 			rotate 380ms var(--ease-out),
 			scale 380ms var(--ease-out),
 			color 300ms ease;
+	}
+	.l::before {
+		content: attr(data-letter);
 	}
 	.l.period {
 		color: var(--blue);
@@ -504,7 +495,7 @@
 		margin: 0;
 	}
 	.figure {
-		font: italic 400 clamp(3.4rem, 6.5vw, 7rem) / 1 var(--font-serif);
+		font: italic 400 clamp(2rem, 4vw, 4rem) / 1 var(--font-serif);
 		letter-spacing: -0.07em;
 	}
 

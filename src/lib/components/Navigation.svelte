@@ -7,6 +7,7 @@
 
 	const navItems = [
 		{ name: 'Work', href: '/projects' },
+		{ name: 'Services', href: '/services' },
 		{ name: 'About', href: '/about' },
 		{ name: 'Writing', href: '/blog' },
 		{ name: 'Questions', href: '/faq' },
@@ -43,9 +44,9 @@
 	}
 </script>
 
-<header class="site-header">
+<header class="site-header" lang="en">
 	<div class="bar wrap">
-		<a href="/" class="mark" aria-label="Azmi Muwahid home" onclick={onMark}>
+		<a href="/" class="mark" aria-label="am. — Azmi Muwahid home" onclick={onMark}>
 			am<span class="period" class:dropped>.</span>
 		</a>
 		<LocalTime class="clock mono" />
