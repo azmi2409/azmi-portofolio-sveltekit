@@ -16,7 +16,7 @@ export async function GET() {
 		{ loc: '/', lastmod: '2026-12-11', changefreq: 'weekly', priority: '1.0' },
 		{ loc: '/projects', lastmod: '2026-11-15', changefreq: 'weekly', priority: '0.9' },
 		{ loc: '/about', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
-		{ loc: '/blog', lastmod: '2026-12-12', changefreq: 'weekly', priority: '0.7' },
+		{ loc: '/blog', lastmod: '2026-12-14', changefreq: 'weekly', priority: '0.7' },
 		{ loc: '/faq', lastmod: '2026-12-11', changefreq: 'monthly', priority: '0.7' },
 		{ loc: '/contact', lastmod: '2026-11-15', changefreq: 'yearly', priority: '0.5' }
 	];

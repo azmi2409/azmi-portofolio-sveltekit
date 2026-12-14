@@ -1,10 +1,15 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
+	import { SITE } from '#lib/seo.ts';
 
 	let { data } = $props();
 	const { post, Content } = $derived(data);
 	const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 	const published = $derived(date.format(new Date(post.publishedAt ?? post.createdAt)));
+	const image = $derived(post.featuredImage ? new URL(post.featuredImage, SITE).href : undefined);
+	const imageWidth = $derived(post.featuredImageWidth ?? 1200);
+	const imageHeight = $derived(post.featuredImageHeight ?? 630);
+	const imageAlt = $derived(post.featuredImageAlt ?? '');
 </script>
 
 <svelte:head>
@@ -25,10 +30,11 @@
 		content={post.excerpt || `Read "${post.title}" on Azmi Muwahid's blog.`}
 	/>
 	<meta property="og:url" content="https://azmi.web.id/blog/{post.slug}" />
-	{#if post.featuredImage}
-		<meta property="og:image" content={post.featuredImage} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
+	{#if image}
+		<meta property="og:image" content={image} />
+		<meta property="og:image:width" content={String(imageWidth)} />
+		<meta property="og:image:height" content={String(imageHeight)} />
+		{#if imageAlt}<meta property="og:image:alt" content={imageAlt} />{/if}
 	{/if}
 	{#if post.publishedAt}
 		<meta property="article:published_time" content={post.publishedAt} />
@@ -48,8 +54,9 @@
 		name="twitter:description"
 		content={post.excerpt || `Read "${post.title}" on Azmi Muwahid's blog.`}
 	/>
-	{#if post.featuredImage}
-		<meta name="twitter:image" content={post.featuredImage} />
+	{#if image}
+		<meta name="twitter:image" content={image} />
+		{#if imageAlt}<meta name="twitter:image:alt" content={imageAlt} />{/if}
 	{/if}
 
 	<!-- JSON-LD: BlogPosting -->
@@ -61,7 +68,7 @@
 		url: `https://azmi.web.id/blog/${post.slug}`,
 		datePublished: post.publishedAt ?? post.createdAt,
 		dateModified: post.updatedAt ?? post.publishedAt ?? post.createdAt,
-		image: post.featuredImage ?? null,
+		image: image ?? null,
 		keywords: [...post.categories, ...post.tags].join(', '),
 		author: { '@id': 'https://azmi.web.id/#person' },
 		publisher: { '@id': 'https://azmi.web.id/#person' },
@@ -106,7 +113,14 @@
 	</div>
 
 	{#if post.featuredImage}
-		<img class="cover" src={post.featuredImage} alt="" width="1200" height="630" />
+		<img
+			class="cover"
+			src={post.featuredImage}
+			alt={imageAlt}
+			width={imageWidth}
+			height={imageHeight}
+			fetchpriority="high"
+		/>
 	{/if}
 
 	<div class="body">

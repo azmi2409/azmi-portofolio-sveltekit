@@ -1,0 +1,121 @@
+---
+title: Ruby is quietly good at AI agents now
+excerpt: You don't need a Python sidecar to ship agents anymore. RubyLLM, ActiveAgent and Colmena make Rails a real agent stack.
+status: published
+publishedAt: '2026-12-14'
+categories: [Ruby]
+tags: [ruby, rails, ai, agents]
+featuredImage: /images/blog/ruby-ai-agents/cover.webp
+featuredImageAlt: A ruby gem wired up to tool icons
+featuredImageWidth: 1280
+featuredImageHeight: 720
+---
+
+I'm Azmi, a full-stack engineer in Jakarta. I write Rails (a few of my PRs made it into rails/rails), I publish Ruby gems, and I'm building [KilatBot](https://kilatbot.com), AI agents for small Indonesian businesses. This is the first post on the new site.
+
+## "Just spin up a Python service"
+
+For years, that was the answer whenever a Rails app wanted AI. Not because Python is better at calling an API. Most of the tooling and examples just lived there. So you'd end up with a second service, a second deploy, a second pile of logs, and glue code in the middle.
+
+I never liked that. Most of what an agent does in a real product is boring app work: find a record, check a permission, hit an API, save something. Rails already does all of that. Moving it out of the app because the model call happened to be easier in Python always felt backwards.
+
+That argument is getting weaker every month. Three projects are why.
+
+## RubyLLM: one API for every provider
+
+Every model provider ships its own client with its own quirks. [RubyLLM](https://github.com/crmne/ruby_llm) wraps them in one API. The README doesn't hedge: "You don't need Python or JavaScript for AI. Use Ruby."
+
+It's at 2.2.3 and covers way more than chat: streaming, images, embeddings, transcription, speech, structured output, tools and agents. A tool is a plain Ruby class:
+
+```ruby
+class Weather < RubyLLM::Tool
+  description "Get current weather"
+
+  def execute(latitude:, longitude:)
+    url = "https://api.open-meteo.com/v1/forecast?latitude=#{latitude}&longitude=#{longitude}&current=temperature_2m,wind_speed_10m"
+    JSON.parse(Faraday.get(url).body)
+  end
+end
+
+chat = RubyLLM.chat
+chat.with_tools(Weather).ask "What's the weather in Berlin?"
+```
+
+An agent is a class with instructions and tools:
+
+```ruby
+class WeatherAssistant < RubyLLM::Agent
+  model "gpt-6-luna"
+  instructions "Be concise and always use tools for weather."
+  tools Weather
+end
+
+WeatherAssistant.new.ask "What's the weather in Berlin?"
+```
+
+The Rails bits are what sold me. There's an install generator, `acts_as_chat` to keep conversations in Active Record, Hotwire streaming, and an optional chat UI generator. You also get evals you can run from RSpec, Minitest or Rake. If you can't test an agent, you'll be scared to touch it.
+
+## ActiveAgent: agents are controllers
+
+[ActiveAgent](https://activeagent.dev) goes the other way and makes agents feel like the rest of Rails: actions, callbacks, params, views. MIT, Rails 7.2 to 8.1, Ruby 3.2+, 10 providers.
+
+```ruby
+class TranslationAgent < ApplicationAgent
+  generate_with :openai, model: "gpt-4o-mini"
+  before_action :load_glossary
+
+  def translate
+    prompt   # renders translate.md.erb
+  end
+end
+
+TranslationAgent.with(text: "Hello", locale: "ja")
+                .translate.generate_now
+```
+
+If you've written a mailer, you can read that without the docs. Tools are methods, MCP servers are one line, agents can hand work to other agents, and you can run an action now or push it to Active Job. There's also evals, telemetry, and a mountable dashboard (actionagent) for traces and metrics.
+
+A `before_action` doing auth on an agent is exactly how I want to think about this stuff.
+
+## Colmena: running agents for a team
+
+<img
+	src="/images/blog/ruby-ai-agents/approval.webp"
+	alt="An agent waiting for a human to approve a payment"
+	width="1280"
+	height="720"
+	loading="lazy"
+/>
+
+On December 9, Maquina [launched Colmena](https://maquina.app/blog/2026/12/introducing-colmena/), a self-hosted, MIT-licensed app for running Ruby agents. It's built on RubyLLM and Nexo.
+
+Their pitch: writing the agent is the easy part now. The hard part is running it on a schedule or from a webhook, with the team's keys, without anyone wondering what it just did.
+
+You package an agent as a `.nexo` file, upload it, plug in your own model providers, secrets and MCP servers, and run it by hand, on a cron, or from a webhook. When it wants to do something risky, like write data, run a command or pay for something, the run stops and waits in an Inbox until a person approves or declines.
+
+Security got real thought too. Uploads are checked against what the package says it does, each agent version runs in its own sandboxed worker, and webhook input is untrusted by default.
+
+The Inbox is my favorite part. Every agent conversation I have with business owners ends up in the same place: anything that costs money or makes a promise needs a human yes. Having that built in, in a Ruby tool, is great to see.
+
+## Where my gem fits
+
+I shipped [rails-ai-gateway](https://rubygems.org/gems/rails-ai-gateway) this year. It's a different layer from the three above. It's a mountable Rails engine that puts one OpenAI-compatible endpoint in front of all your AI providers, with no extra service to run. You get chat completions, embeddings, a models endpoint, streaming, model aliases with fallbacks, encrypted provider keys, request logs and an admin UI. It doesn't store prompts or responses, on purpose.
+
+It doesn't define agents. It's plumbing for the moment you have more than one model or provider: one place to switch, fall back when something's down, and see what got called. Needs Rails 8.
+
+## So, Python sidecar or not?
+
+Sometimes, yes. If your team already lives in a Python ML stack, or you need a library that only exists there, go for it. Ruby doesn't win every fight.
+
+But for the usual case, an agent inside a Rails app that reads data, calls tools and asks before doing anything risky, a separate Python service shouldn't be the default anymore. RubyLLM for tools and agents, ActiveAgent if you want controller-style conventions, Colmena to run them for a team with approvals.
+
+The question I care about now isn't "can Ruby do agents?" It's "how do you make agents behave in production?" That one doesn't care what language you use, and it's most of my week at KilatBot.
+
+Building agents in Ruby? Tell me what you're using and what still hurts.
+
+## Sources
+
+- RubyLLM: [github.com/crmne/ruby_llm](https://github.com/crmne/ruby_llm), [rubyllm.com](https://rubyllm.com/)
+- ActiveAgent: [activeagent.dev](https://activeagent.dev)
+- Colmena: [Introducing Colmena: Self-Hosted Ruby AI Agents (Dec 9, 2026)](https://maquina.app/blog/2026/12/introducing-colmena/), [github.com/maquina-app/colmena](https://github.com/maquina-app/colmena)
+- rails-ai-gateway: [RubyGems](https://rubygems.org/gems/rails-ai-gateway), [GitHub](https://github.com/azmi2409/rails-ai-gateway)
