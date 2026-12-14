@@ -6,11 +6,16 @@
 	import EasterEggs from '#lib/components/EasterEggs.svelte';
 	import { personalEmail, sameAsUrls, workEmail } from '#lib/config/socialLinks.ts';
 	import { vercelObservability } from '#lib/vercel.svelte.ts';
+	import { page } from '$app/state';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { reveal } from '#lib/reveal.ts';
 	import { KILAT_ORG_ID, PERSON_ID, SITE, WEBSITE_ID, personRef } from '#lib/seo.ts';
 	vercelObservability();
+	const indonesian = $derived(page.route.id === '/id/layanan');
+	$effect(() => {
+		document.documentElement.lang = indonesian ? 'id' : 'en';
+	});
 	let { children } = $props();
 	// Each page's [data-reveal] nodes are new after navigation, so observe them again.
 	let main: HTMLElement;
@@ -52,14 +57,15 @@
 		url: SITE,
 		image: `${SITE}/assets/profile.webp`,
 		jobTitle: [
-			'AI & Automation Consultant',
+			'AI Engineer',
+			'Automation Consultant',
 			'Senior Software Engineer at FutureLab',
 			'Founder of KilatBot'
 		],
 		description:
 			'Senior Software Engineer at FutureLab (February 2023–present) and founder of KilatBot (also known as KilatHost), AI agents for small business owners, through PT Kilat Inovasi Cerdas. Full-stack engineer based in Indonesia.',
 		email: [workEmail, personalEmail],
-		sameAs: sameAsUrls,
+		sameAs: [...sameAsUrls, 'https://rubygems.org/profiles/azmimuwahid'],
 		worksFor: [
 			{
 				'@type': 'Organization',
@@ -80,10 +86,6 @@
 			'@type': 'EducationalOrganization',
 			name: 'Institut Pertanian Bogor (IPB)'
 		},
-		areaServed: [
-			{ '@type': 'City', name: 'Jakarta' },
-			{ '@type': 'Country', name: 'Indonesia' }
-		],
 		knowsAbout: [
 			'AI agents',
 			'AI automation consulting',
@@ -112,35 +114,27 @@
 			'Portfolio of Azmi Muwahid, Senior Software Engineer at FutureLab and founder of KilatBot.',
 		author: personRef,
 		publisher: personRef,
-		inLanguage: 'en'
+		inLanguage: ['en', 'id']
 	};
 	const organizationSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
 		'@id': KILAT_ORG_ID,
 		name: 'PT Kilat Inovasi Cerdas',
-		alternateName: ['KilatBot', 'KilatHost', 'kilatbot.com'],
+		alternateName: ['KilatBot', 'KilatHost'],
 		url: 'https://kilat.host',
 		email: 'support@kilat.host',
-		telephone: '+62-812-9770-8306',
 		foundingDate: '2026',
 		description:
 			'Indonesian PT Perseorangan based in Bogor. Operates KilatBot, also known as KilatHost: AI agents for small business owners.',
 		founder: personRef,
 		address: {
 			'@type': 'PostalAddress',
-			streetAddress: 'JL H. Abdullah RT 001/RW 001, Kel. Kayumanis, Kec. Tanah Sareal',
 			addressLocality: 'Kota Bogor',
 			addressRegion: 'Jawa Barat',
-			postalCode: '16169',
 			addressCountry: 'ID'
 		},
-		identifier: [
-			{ '@type': 'PropertyValue', name: 'NIB', value: '1910260001491' },
-			{ '@type': 'PropertyValue', name: 'PSE (PB UMKU)', value: '191026000149100000001' }
-		],
 		sameAs: [
-			'https://kilatbot.com',
 			'https://x.com/kilatbot',
 			'https://www.linkedin.com/company/kilatbot',
 			'https://www.instagram.com/kilatbot/',
@@ -156,7 +150,7 @@
 	<meta name="theme-color" content="#f7f7f1" />
 	<meta name="author" content="Azmi Muwahid" />
 	<meta property="og:site_name" content="Azmi Muwahid" />
-	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale" content={indonesian ? 'id_ID' : 'en_US'} />
 	<meta name="twitter:site" content="@azmikaze" />
 	<meta name="twitter:creator" content="@azmikaze" />
 	{@html `<script type="application/ld+json">${JSON.stringify(personSchema)}<\/script>`}
@@ -165,7 +159,7 @@
 </svelte:head>
 
 <GtmScript />
-<a href="#main-content" class="skip-link">Skip to content</a>
+<a href="#main-content" class="skip-link">{indonesian ? 'Lewati ke konten' : 'Skip to content'}</a>
 <Navigation />
 <main bind:this={main} id="main-content" tabindex="-1" class="wrap">{@render children?.()}</main>
 <Footer />

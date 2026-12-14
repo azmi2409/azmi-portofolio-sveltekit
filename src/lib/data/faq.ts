@@ -18,98 +18,78 @@ export const faqItems: FaqItem[] = [
 		question: 'Who is Azmi Muwahid?',
 		answer: [
 			{
-				text: 'Azmi Muwahid is a full-stack engineer based in Indonesia. He is a Senior Software Engineer at FutureLab (February 2023–present) and founder of KilatBot, AI agents for small business owners, through PT Kilat Inovasi Cerdas. KilatBot is also known as KilatHost.'
+				text: 'Azmi Muwahid is a full-stack engineer based in Indonesia, a Senior Software Engineer at FutureLab, and the founder of KilatBot through PT Kilat Inovasi Cerdas. His work spans Ruby on Rails, cloud infrastructure, AI agents, and business process automation.'
 			}
 		]
 	},
 	{
-		question: 'What does Azmi Muwahid build?',
+		question: 'What consulting work does Azmi offer?',
 		answer: [
-			{ text: 'He builds ' },
-			{ text: 'KilatBot', href: 'https://kilat.host' },
-			{ text: ' (also at ' },
-			{ text: 'kilatbot.com', href: 'https://kilatbot.com' },
 			{
-				text: '). A business starts an agent from a template for reports, content, sales follow-up, planning, code, or everyday help, then changes its persona, skills, schedules, and tools. People chat with the agent in the browser or on Telegram. The '
+				text: 'He helps teams with AI workflow automation, Rails applications, and cloud infrastructure. For the consulting scope and how to discuss a project, see '
+			},
+			{ text: 'services', href: '/services' },
+			{ text: '.' }
+		]
+	},
+	{
+		question: 'Where can I see evidence of his work?',
+		answer: [
+			{ text: 'Start with the ' },
+			{ text: 'project case studies', href: '/projects' },
+			{ text: ' for ownership, engineering decisions, and constraints, or review his ' },
+			{ text: 'public GitHub repositories', href: 'https://github.com/azmi2409' },
+			{ text: '. KilatBot also identifies him as its founder on its ' },
+			{ text: 'public company page', href: 'https://kilat.host/about' },
+			{ text: '.' }
+		]
+	},
+	{
+		question: 'What is his role in KilatBot?',
+		answer: [
+			{
+				text: 'Azmi founded KilatBot and leads its development through PT Kilat Inovasi Cerdas. KilatBot is a managed AI agent service for businesses, with web and Telegram chat. The '
 			},
 			{ text: 'KilatBot case study', href: '/projects/kilatbot' },
 			{
-				text: ' covers how it works. He is a Senior Software Engineer at FutureLab, a corporate mentoring and coaching platform for HR and L&D teams in Kuala Lumpur, where he owns cloud infrastructure and deployment pipelines, maintains the Rails platform, and builds AI agents for mentoring-session transcription, summaries, and reporting.'
-			}
-		]
-	},
-	{
-		question: 'What is KilatBot?',
-		answer: [
-			{
-				text: 'KilatBot is an AI agent service for businesses, also known as KilatHost. Agents remember the work, run schedules, browse with a secure browser the owner can take over, connect to Google Workspace, GitHub, Notion, Airtable, and other apps, publish websites, and use KilatBox, a shared Linux computer for code and video. They ask before risky steps. Agents start on Kilat AI, so a separate model API key is not required, and an owner can add their own provider key instead. There is no self-hosted edition.'
-			}
-		]
-	},
-	{
-		question: 'Who is KilatBot for?',
-		answer: [
-			{
-				text: 'KilatBot is for business owners and small teams who want agents for day-to-day work without running servers or hiring an engineering team. The Business plan includes 3 agents and up to 5 people, each with their own sign-in. Larger companies can ask for an Enterprise implementation, piloted on one team before it rolls out.'
-			}
-		]
-	},
-	{
-		question: 'Are KilatBot and KilatHost the same product?',
-		answer: [
-			{ text: 'Yes. KilatBot is also known as KilatHost. Its home is ' },
+				text: ' covers his engineering work and the tradeoffs between managed infrastructure, agent autonomy, and owner control. Current product details live at '
+			},
 			{ text: 'kilat.host', href: 'https://kilat.host' },
-			{ text: ', and ' },
-			{ text: 'kilatbot.com', href: 'https://kilatbot.com' },
-			{ text: ' leads to the same product. It is operated by PT Kilat Inovasi Cerdas.' }
+			{ text: '; kilatbot.com redirects there.' }
 		]
 	},
 	{
-		question: 'What company operates KilatBot?',
+		question: 'How does he approach AI automation?',
 		answer: [
 			{
-				text: 'PT Kilat Inovasi Cerdas, an Indonesian PT Perseorangan based in Bogor. Azmi Muwahid founded KilatBot in 2026 and leads its development through that company. Its NIB is 1910260001491. It is a member of the NVIDIA Inception program, and it is not affiliated with CloudKilat, kilat.bio, KiloBot, or kilat-cloud.com.'
-			}
+				text: 'The KilatBot case study shows the approach: keep context across tasks, connect tools with explicit permissions, and leave risky actions subject to owner approval. Managed execution reduces server administration, but model costs, capacity, and human review still matter. Read the '
+			},
+			{ text: 'engineering tradeoffs', href: '/projects/kilatbot' },
+			{ text: '.' }
 		]
 	},
 	{
-		question: 'How much does KilatBot cost?',
+		question: 'What should I include when asking about consulting?',
 		answer: [
 			{
-				text: 'Business is Rp 99,000 a month in Indonesia, or US$9 a month elsewhere, and yearly billing saves 20% (Rp 950,000 or US$86 a year). The plan includes 3 agents, up to 5 people, 10 GB of storage, and monthly Kilat AI usage. New accounts can try one agent free for 7 days without a card, while places last. In Indonesia, owners top up by bank transfer or QRIS; elsewhere, plans are paid by card.'
-			}
-		]
-	},
-	{
-		question: 'Does KilatBot replace ChatGPT?',
-		answer: [
+				text: 'Describe the workflow or application, the problem you want to solve, your current stack, and any timing or budget constraints. Use the '
+			},
+			{ text: 'contact page', href: '/contact' },
 			{
-				text: 'No. KilatBot works beside an assistant you already use, such as ChatGPT, Claude, or Gemini. The assistant helps you think and write. KilatBot agents keep business work going: they remember it, run schedules, and reply on Telegram. Through KilatBot MCP, Claude, ChatGPT, Codex, or Claude Code can create agents and check their work.'
+				text: ' to start the conversation. Do not send passwords, API keys, or confidential customer data.'
 			}
 		]
 	},
 	{
 		question: 'How can I contact Azmi Muwahid?',
 		answer: [
-			{ text: 'Email him at work at ' },
+			{ text: 'Email ' },
 			{ text: 'azmi@kilat.host', href: 'mailto:azmi@kilat.host' },
-			{ text: ', or at ' },
-			{ text: 'azmimuwahid@gmail.com', href: 'mailto:azmimuwahid@gmail.com' },
-			{ text: '. He is on X as ' },
-			{ text: '@azmikaze', href: 'https://x.com/azmikaze' },
-			{
-				text: ', and on LinkedIn and GitHub. For KilatBot account or billing help, the company lists support@kilat.host. The KilatBot brand account on X is '
-			},
-			{ text: '@kilatbot', href: 'https://x.com/kilatbot' },
+			{ text: ' or use the ' },
+			{ text: 'contact page', href: '/contact' },
+			{ text: '. For KilatBot account or billing questions, use the product’s ' },
+			{ text: 'support contact', href: 'https://kilat.host/contact' },
 			{ text: '.' }
-		]
-	},
-	{
-		question: 'Where is Azmi Muwahid based?',
-		answer: [
-			{
-				text: 'He is based in Indonesia. The company behind KilatBot, PT Kilat Inovasi Cerdas, is based in Bogor, West Java.'
-			}
 		]
 	}
 ];

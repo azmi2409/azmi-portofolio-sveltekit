@@ -3,6 +3,9 @@ import { error } from '@sveltejs/kit';
 import { getProjectBySlug, getProjectLastmod, getProjects } from '#lib/server/projects.ts';
 import { setIsrHeaders } from '#lib/server/isr.ts';
 
+// Let the hook resolve retired slugs and trailing slashes in one permanent redirect.
+export const trailingSlash = 'ignore';
+
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	setIsrHeaders(setHeaders);
 	const project = getProjectBySlug(params.slug);

@@ -12,15 +12,23 @@ const MOVED: Record<string, string> = {
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const { url } = event;
-	const moved = MOVED[url.pathname.replace(/\/$/, '')];
+	const path =
+		event.route.id === '/projects/[slug]' ? url.pathname.replace(/\/$/, '') : url.pathname;
+	const moved = MOVED[path];
 	const wrongHost = url.hostname === `www.${CANONICAL_HOST}`;
 
 	if (moved || wrongHost) {
-		const target = new URL(moved ?? url.pathname, `https://${CANONICAL_HOST}`);
+		const target = new URL(`https://${CANONICAL_HOST}`);
+		target.pathname = moved ?? path;
 		target.search = url.search;
-		// SvelteKit 3 rejects cross-origin redirects by default; the www and preview hosts redirect here.
-		redirect(301, target.href, { external: [`https://${CANONICAL_HOST}`] });
+		redirect(301, target.href, { external: [target.origin] });
 	}
+	if (path !== url.pathname) redirect(308, path + url.search);
 
+	if (event.route.id === '/id/layanan') {
+		return resolve(event, {
+			transformPageChunk: ({ html }) => html.replace('<html lang="en">', '<html lang="id">')
+		});
+	}
 	return resolve(event);
 };

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
+	import { track } from '@vercel/analytics';
 	import OrgLink from '#lib/components/OrgLink.svelte';
 	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
 	import {
@@ -16,6 +17,7 @@
 		try {
 			await navigator.clipboard.writeText(workEmail);
 			copied = true;
+			track('work_email_copied');
 			clearTimeout(timer);
 			timer = setTimeout(() => (copied = false), 2000);
 		} catch {
@@ -65,7 +67,9 @@
 </section>
 
 <div class="endcap mail">
-	<a class="contactmail" href={workEmailLink.href}>{workEmail}</a>
+	<a class="contactmail" href={workEmailLink.href} onclick={() => track('work_email_click')}>
+		{workEmail}
+	</a>
 	<button type="button" class="pill" onclick={copyEmail} aria-live="polite">
 		{copied ? 'Copied' : 'Copy address'}
 	</button>
@@ -75,7 +79,8 @@
 	<h2>Project enquiries</h2>
 	<p>
 		Tell me which task you want to improve, who does it today and what a better outcome would look
-		like. If there’s a deadline or a tool your team already uses, include it. For
+		like. For <a class="inline" href="/services">automation consulting</a>, a fictional example is
+		enough. Please leave out credentials and customer records. For
 		<OrgLink org="kilatbot" /> questions, the work address above reaches me directly.
 	</p>
 </section>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
+	import { personRef, WEBSITE_ID } from '#lib/seo.ts';
 	import { upstream } from '#lib/data/upstream.ts';
 	import type { OrgKey } from '#lib/data/orgs.ts';
 
@@ -73,7 +74,8 @@
 		url: 'https://azmi.web.id/about',
 		description:
 			'Senior Software Engineer at FutureLab.my (February 2023–present) and founder of KilatBot, which he leads through PT Kilat Inovasi Cerdas.',
-		mainEntity: { '@id': 'https://azmi.web.id/#person' },
+		mainEntity: personRef,
+		isPartOf: { '@id': WEBSITE_ID },
 		breadcrumb: {
 			'@type': 'BreadcrumbList',
 			itemListElement: [
@@ -91,8 +93,8 @@
 		<p class="mono">About</p>
 		<h1>Azmi Muwahid<span class="period">.</span></h1>
 		<p class="deck">
-			I’m a software engineer and AI consultant based in Bogor, West Java. Technology should make
-			your work easier.
+			I’m an AI engineer and automation consultant in Bogor, Indonesia. I build AI agents at
+			FutureLab and founded KilatBot.
 		</p>
 	</section>
 
@@ -124,14 +126,7 @@
 			follow-ups.
 		</p>
 		<p>
-			KilatBot (also at <a
-				class="inline"
-				href="https://kilatbot.com"
-				target="_blank"
-				rel="noreferrer"
-			>
-				kilatbot.com
-			</a>) gives businesses AI agents they shape to their own work, with memory, schedules, a
+			KilatBot gives businesses AI agents they shape to their own work, with memory, schedules, a
 			browser and computer of their own, and approval over anything risky. The
 			<a class="inline" href="/projects/kilatbot">KilatBot case study</a> has the full picture.
 		</p>
@@ -155,7 +150,9 @@
 			Before building, we agree on what to measure: time spent per task, cost per order, fewer
 			missed follow-ups, or faster customer responses. Then we test a focused improvement with the
 			people who will use it before expanding it. You get one partner from the first conversation
-			through building, testing and rollout.
+			through building, testing and rollout. See <a class="inline" href="/services">
+				consulting examples and deliverables
+			</a>.
 		</p>
 	</div>
 </section>
@@ -205,7 +202,7 @@
 			Rails libraries in the <a class="inline" href="/projects">work archive</a>.
 		</p>
 		<p>
-			I’ve also contributed to
+			My merged pull requests include changes to
 			{#each upstream as project, index (project.href)}<a
 					class="inline"
 					href={project.href}
@@ -218,7 +215,9 @@
 					: index === upstream.length - 2
 						? ' and '
 						: '.'}{/each}
-			Everything is on
+			Find my packages on
+			<a class="inline" href="https://rubygems.org/profiles/azmimuwahid" rel="me">RubyGems</a>
+			and my code on
 			<a class="inline" href="https://github.com/azmi2409" target="_blank" rel="noreferrer me">
 				GitHub
 			</a>.
