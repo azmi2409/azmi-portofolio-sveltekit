@@ -1,0 +1,91 @@
+---
+title: How I work on SEO and AI answers for KilatBot
+excerpt: What I track, what I fixed, and what I've learned trying to get KilatBot found on Google and in AI answers. Real numbers only, and they're still small.
+status: published
+publishedAt: '2026-12-14'
+categories: [SEO]
+tags: [seo, aio, geo, kilatbot]
+featuredImage: /images/blog/kilat-seo-aio-geo/cover.webp
+featuredImageAlt: Magnifying glass over search results with AI answer bubbles
+featuredImageWidth: 1280
+featuredImageHeight: 720
+---
+
+I'm Azmi, a full-stack engineer in Jakarta. I'm building [KilatBot](https://kilatbot.com), AI agents for small Indonesian businesses. It's a Rails app with English and Indonesian versions.
+
+This post is about how I work on SEO, AIO (Google AI Overviews) and GEO (getting named or cited in AI answers) for it. It's early, and the numbers are small.
+
+After launching KilatBot, I realized SEO is the king. It's the most important part of marketing, and of getting people to know what I build. So I started taking it seriously.
+
+## Start with a baseline
+
+The first thing I did was pull Search Console. From 15 October to 4 November: 3 clicks and 756 impressions. Most of those impressions came from "kilatdomain", another brand, not us. The next export, through 21 November, had 6 clicks and 792 impressions. No clear buyer query to chase.
+
+My day-to-day tools are simple: Google Search Console, Google Analytics, ad pixels, the X Pixel and Semrush. On top of that I have AI agents running regular SEO and AEO checks, mostly LLM-based tracking.
+
+## Track AI answers every week
+
+Since November those agents run the same 32 buyer-style prompts every Monday, mostly in Indonesian. For each one they check Google AI Overviews and note two things separately: did the answer mention Kilat, and did it link to our site. A mention with no link is not a citation, and the two numbers move differently.
+
+Here's where it stands as of 14 December:
+
+- AI Overviews mention Kilat on 11 of 32 prompts (34.4%).
+- They link to our site on 2 of 32 (6.3%). Both cite the FAQ page.
+- Same as the week before.
+
+A week earlier the mention count dropped from 12 to 11, because one answer treated "Kilat Bot" as a look-alike name.
+
+The pattern I care about most: every mention so far is on a prompt that already names KilatBot. On the non-brand questions a new customer would type, AI Overviews haven't mentioned us at all.
+
+ChatGPT, Perplexity, Gemini and Copilot haven't been checked yet. So when I say "AI answers" here, I mean Google AI Overviews.
+
+## The name problem
+
+KilatBot shares part of its name with other things. Over the weeks, AI Overviews have mixed it up with Kilobot, KilatBet, Kilat Boy, Kilobat and a generic "Kilat Bot". There are also unrelated companies with "Kilat" in the name, like kilat.bio and CloudKilat. We're not affiliated with either.
+
+This week three brand prompts got worse. One answer called KilatBot unverified, one described it as generic bot tools, and one said it was "likely a slight misspelling of Kilobot".
+
+Our FAQ, About page and llms.txt files say plainly who runs KilatBot and that it's a separate company. That helps on some prompts, not all. I think the rest has to come from other sites describing KilatBot correctly.
+
+## Fix what the site says wrong
+
+Stale copy is a real problem when AI answers repeat your pages. In early December I found a few:
+
+- Old docs pages became indexable again and still showed the retired Start, Plus and Pro plans and old prices.
+- One line in llms.txt said Indonesian payments weren't open yet, while the rest of the site said they were.
+- A guide titled "Pay ... with QRIS" said in its first lines that QRIS wasn't available yet.
+- Three old Indonesian URLs returned 404, and some www addresses took two redirects to land.
+
+Two pull requests fixed these. One rewrote the old plan docs, fixed the payments line in the llms files, retitled the QRIS guides and added redirects for the old Indonesian pages. The other made the www redirects a single hop and added internal links from guides to the right pages. Both were merged on 5 December, and a check the next day found the fixes live.
+
+Earlier, many guides didn't link to the product or pricing pages in their text. By 5 December all 69 guides did.
+
+## Write guides that answer the question
+
+We published the first 28 guides, English and Indonesian, on 17 November. Some open with "The short answer." and then explain. They carry my name as the author.
+
+For new briefs I use a simple structure: an "In short" opening, a keyword-first title, proof the top results don't have, a real named author, an FAQ, and schema with no reviews of ourselves. Comparison tables don't put us at number one.
+
+One thing I'd do differently: publishing in bursts. 28 guides went out on one day, and 22 more on 26 November, some of them generic AI glossary pages. The plan now is a steady pace and topics closer to what buyers ask.
+
+## Off-site is still open
+
+Last week I checked a list of 50 startup and AI directories. I didn't find KilatBot on any of them, and nothing has been submitted yet. There's also a backlink kit with profile drafts for places like GitHub Pages, DEV and Crunchbase. None of it is published.
+
+## What I've learned so far
+
+**Being mentioned and being linked are different.** Since 23 November we've been named on 11 or 12 of the 32 prompts each week, but linked on at most 3.
+
+**Ranking in normal search doesn't mean showing up in AI Overviews.** Several of our guides appear in plain web results for how-to questions, and the matching AI Overview still doesn't mention us.
+
+**Brand confusion is its own problem.** An answer can name KilatBot and still describe it wrong, or decide it's a typo for something else.
+
+**The FAQ gets cited.** Both AI Overview links this week point to our FAQ page. That's an observation, not a rule.
+
+**Old copy comes back.** Pages we had set to noindex became indexable again with old prices. Checking the live site beats trusting that a fix stuck.
+
+**Small numbers need patience.** A few days of Search Console data after a launch tells you almost nothing. I don't have a result yet that I'd call a win.
+
+I can't tell you how many hours I've put into this. I feel like I've learned a lot, mostly by doing it and by reading what people share on X. But my honest take: SEO and GEO still feel like a mystery to me.
+
+If you're doing SEO for a small product with a confusing name, I'd like to hear what worked for you.
