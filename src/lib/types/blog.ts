@@ -4,6 +4,10 @@ export interface BlogPost {
 	slug: string;
 	title: string;
 	excerpt: string;
+	/** Document title when it should differ from the visible H1. */
+	seoTitle?: string;
+	/** Meta description when it should differ from the excerpt shown on the page. */
+	seoDescription?: string;
 	featuredImage?: string;
 	featuredImageAlt?: string;
 	featuredImageWidth?: number;
