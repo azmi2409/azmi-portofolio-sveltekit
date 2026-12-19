@@ -28,7 +28,7 @@
 		root.style.colorScheme = resolved;
 		document
 			.querySelector('meta[name="theme-color"]')
-			?.setAttribute('content', resolved === 'dark' ? '#121311' : '#f7f7f1');
+			?.setAttribute('content', resolved === 'dark' ? '#1b1a17' : '#f7f7f1');
 	}
 
 	function setPreference(value: ThemePreference) {
