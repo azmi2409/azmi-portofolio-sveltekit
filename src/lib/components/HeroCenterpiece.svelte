@@ -93,8 +93,6 @@
 
 			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 			renderer.setClearColor(0x000000, 0);
-			renderer.toneMapping = THREE.ACESFilmicToneMapping;
-			renderer.toneMappingExposure = 1.04;
 			renderer.domElement.setAttribute('aria-hidden', 'true');
 			renderer.domElement.className = 'hero-3d-canvas';
 
@@ -103,19 +101,6 @@
 			const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
 			camera.position.set(0, 0, 4.6);
 			camera.lookAt(0, 0, 0);
-
-			// Minimal real-time lighting: Cycles already baked soft warm studio lighting & AO.
-			// These subtle lights only add dynamic specular/rim response as the object tilts.
-			const hemi = new THREE.HemisphereLight(0xfffaf2, 0x353732, 1.15);
-			scene.add(hemi);
-
-			const keyLight = new THREE.DirectionalLight(0xfff8ec, 1.05);
-			keyLight.position.set(-2.8, 3.0, 3.6);
-			scene.add(keyLight);
-
-			const rimLight = new THREE.DirectionalLight(0x6b82ff, 0.55);
-			rimLight.position.set(2.4, 2.2, -2.6);
-			scene.add(rimLight);
 
 			// Configure Draco + KTX2 loaders with local version-locked decoders
 			const dracoLoader = new DRACOLoader();
@@ -170,8 +155,12 @@
 
 			// View-dependent Fresnel rim for crisp beveled edge readability in light & dark themes
 			const viewDir = TSL.normalize(TSL.cameraPosition.sub(TSL.positionWorld));
-			const ndotv = TSL.clamp(TSL.dot(TSL.normalize(TSL.normalWorld), viewDir), 0.0, 1.0);
+			const normal = TSL.normalize(TSL.normalWorld);
+			const ndotv = TSL.clamp(TSL.dot(normal, viewDir), 0.0, 1.0);
 			const fresnel = TSL.pow(TSL.float(1.0).sub(ndotv), 3.0);
+			// A narrow reflected strip travels over the convex optic and rolled metal edges.
+			const reflected = TSL.reflect(viewDir.negate(), normal);
+			const strip = TSL.smoothstep(0.965, 1, reflected.dot(TSL.vec3(0.84, 0.48, 0.25).normalize()));
 
 			// Theme-aware cobalt accent (#243bd9 in light paper, #5b6dff in warm-charcoal dark)
 			const accentColor = TSL.mix(TSL.color(0x243bd9), TSL.color(0x5b6dff), uDark);
@@ -180,6 +169,7 @@
 			scene.add(pivot);
 
 			const disposables: Array<{ dispose: () => void }> = [];
+			const wires: InstanceType<typeof THREE.Mesh>[] = [];
 
 			gltf.scene.traverse((child) => {
 				if (!(child instanceof THREE.Mesh)) return;
@@ -192,35 +182,27 @@
 				const bakedMap = srcMat?.map ?? null;
 				const bakedAo = srcMat?.aoMap ?? null;
 
-				// 1. Primary Cycles-baked PBR TSL NodeMaterial
-				const solidMat = new THREE.MeshStandardNodeMaterial({
-					roughness: 0.5,
-					metalness: 0.14,
+				// The camera-space studio bake already includes AgX, direct light and reflections.
+				// Relighting it with a PBR material would flatten the satin grain and crush shadows.
+				const solidMat = new THREE.MeshBasicNodeMaterial({
 					transparent: true,
 					depthWrite: true
 				});
 
-				if (bakedMap) {
-					const sampled = TSL.texture(bakedMap, TSL.uv()).rgb;
-					// Harmonize luminance across #f7f7f1 warm paper and #121311 warm charcoal
-					const themeGain = TSL.mix(TSL.float(1.16), TSL.float(0.86), uDark);
-					const warmTint = TSL.mix(TSL.vec3(1.0, 0.995, 0.98), TSL.vec3(0.95, 0.96, 1.0), uDark);
-					let baseNode = sampled.mul(themeGain).mul(warmTint);
-					if (bakedAo) {
-						const aoSample = TSL.texture(bakedAo, TSL.uv()).r;
-						const aoStrength = TSL.mix(TSL.float(0.18), TSL.float(0.32), uDark);
-						baseNode = baseNode.mul(TSL.mix(TSL.float(1.0), aoSample, aoStrength));
-					}
-					solidMat.colorNode = baseNode;
-				} else {
-					solidMat.colorNode = TSL.color(0xdcd8cd);
-				}
-
-				// Emissive: restrained scanline frontier + subtle dark-mode Fresnel rim + Easter egg charge
-				const rimBoost = TSL.mix(TSL.float(0.06), TSL.float(0.28), uDark).add(uCharge.mul(0.55));
-				solidMat.emissiveNode = accentColor.mul(
+				if (bakedMap) disposables.push(bakedMap);
+				if (bakedAo) disposables.push(bakedAo);
+				const studio = bakedMap ? TSL.texture(bakedMap).rgb : TSL.vec3(0.7);
+				const ao = bakedAo ? TSL.texture(bakedAo).r : TSL.float(1);
+				const themeGain = TSL.mix(TSL.vec3(1), TSL.vec3(0.69, 0.71, 0.76), uDark);
+				const rimBoost = TSL.mix(TSL.float(0.018), TSL.float(0.14), uDark).add(uCharge.mul(0.55));
+				const accent = accentColor.mul(
 					scanBand.mul(0.85).add(computeGrid.mul(0.65)).add(fresnel.mul(rimBoost))
 				);
+				solidMat.colorNode = studio
+					.mul(themeGain)
+					.mul(TSL.mix(TSL.float(1), ao, 0.12))
+					.add(strip.mul(ao).mul(0.16))
+					.add(accent);
 				solidMat.opacityNode = solidMask;
 
 				child.material = solidMat;
@@ -251,6 +233,7 @@
 				wireMesh.rotation.copy(child.rotation);
 				wireMesh.scale.copy(child.scale).multiplyScalar(1.003);
 				wireMesh.renderOrder = 2;
+				wires.push(wireMesh);
 				child.parent?.add(wireMesh);
 				disposables.push(wireMat);
 			});
@@ -305,22 +288,22 @@
 
 			function tick() {
 				const now = performance.now();
-				const dt = Math.min((now - lastTime) / 1000, 0.05);
+				const elapsed = (now - lastTime) / 1000;
+				const dt = Math.min(elapsed, 0.05);
 				lastTime = now;
 
 				uTime.value += dt;
 
 				// Restrained cubic ease-out wireframe-to-solid computing reveal
 				if (revealElapsed < revealDuration) {
-					revealElapsed = Math.min(revealDuration, revealElapsed + dt);
+					revealElapsed = Math.min(revealDuration, revealElapsed + elapsed);
 					const p = revealElapsed / revealDuration;
 					uReveal.value = 1 - Math.pow(1 - p, 3);
-				} else {
-					uReveal.value = 1.0;
+					if (p === 1) for (const wire of wires) wire.visible = false;
 				}
 
 				// Smooth theme & charge transitions
-				const themeAlpha = 1 - Math.pow(0.015, dt);
+				const themeAlpha = 1 - Math.pow(0.015, elapsed);
 				uDark.value += (targetDark - uDark.value) * themeAlpha;
 				uCharge.value += ((fx.charged ? 1 : 0) - uCharge.value) * themeAlpha;
 
@@ -340,10 +323,6 @@
 				pivot.rotation.x = currentTilt.x + Math.sin(t * 0.55) * 0.025;
 				pivot.rotation.y = currentTilt.y + Math.cos(t * 0.42) * 0.04;
 				pivot.rotation.z = Math.sin(t * 0.35) * 0.015;
-
-				// Subtle dynamic key/rim light shift for dark mode contrast
-				keyLight.intensity = 1.05 - uDark.value * 0.28;
-				rimLight.intensity = 0.45 + uDark.value * 0.55 + uCharge.value * 0.8;
 
 				renderer.render(scene, camera);
 				rafId = requestAnimationFrame(tick);

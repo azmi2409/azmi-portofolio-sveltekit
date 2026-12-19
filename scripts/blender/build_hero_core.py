@@ -1,725 +1,375 @@
-"""
-Procedural Blender 4.2+ script to model, UV-unwrap, Cycles GPU-bake, and export
-the sculptural 3D hero centerpiece for azmi.web.id.
+"""Blender 4.2 LTS, glTF Transform 4.5 and KTX Software 4.4:
 
-Run with:
-  blender --background --python scripts/blender/build_hero_core.py -- \
-    --out-dir /tmp/hero_core_build
+blender -b -P scripts/blender/build_hero_core.py -- --out-dir /tmp/core
+cd /tmp/core
+gltf-transform uastc raw.glb baked.glb --level 3 --rdo --rdo-lambda 1.5 --zstd 18
+gltf-transform draco baked.glb hero-core.glb --quantize-texcoord 14
+convert still.png -quality 92 hero-core-still.webp
 """
 
 import argparse
 import math
-import os
 import sys
+from pathlib import Path
 
-import bmesh
 import bpy
-from mathutils import Euler, Matrix, Vector
+from mathutils import Vector
 
 
-def parse_args():
-    argv = sys.argv
-    if "--" in argv:
-        argv = argv[argv.index("--") + 1 :]
-    else:
-        argv = []
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out-dir", default="/tmp/hero_core_build")
-    parser.add_argument("--bake-samples", type=int, default=96)
-    parser.add_argument("--render-samples", type=int, default=128)
-    parser.add_argument("--bake-size", type=int, default=2048)
-    parser.add_argument("--ao-size", type=int, default=1024)
-    parser.add_argument("--still-size", type=int, default=1200)
-    return parser.parse_args(argv)
-
-
-def clear_scene():
+def setup_cycles():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-
-
-def setup_cycles_gpu():
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-
-    backend = None
-    for candidate in ("OPTIX", "CUDA"):
-        try:
-            prefs.compute_device_type = candidate
-            prefs.get_devices()
-            gpu_devices = [d for d in prefs.devices if d.type == candidate]
-            if gpu_devices:
-                for d in prefs.devices:
-                    d.use = d.type == candidate
-                backend = candidate
-                break
-        except Exception:
-            continue
-
-    if backend:
-        scene.cycles.device = "GPU"
-        print(f"[Cycles] Enabled GPU backend: {backend}")
-        for d in prefs.devices:
-            if d.use:
-                print(f"  - Device: {d.name} ({d.type})")
-    else:
-        scene.cycles.device = "CPU"
-        print("[Cycles] Falling back to CPU")
-
+    for backend in ("OPTIX", "CUDA"):
+        devices = prefs.get_devices_for_type(backend)
+        if any(d.type == backend for d in devices):
+            prefs.compute_device_type = backend
+            for device in devices:
+                device.use = device.type == backend
+                if device.use:
+                    print(f"Cycles: {device.name} ({backend})")
+            scene.cycles.device = "GPU"
+            break
     scene.cycles.use_denoising = True
-    try:
-        scene.cycles.denoiser = "OPENIMAGEDENOISE"
-    except Exception:
-        pass
-    scene.cycles.max_bounces = 8
-    scene.cycles.diffuse_bounces = 4
-    scene.cycles.glossy_bounces = 4
-    scene.cycles.transmission_bounces = 2
-    scene.cycles.ao_bounces = 2
+    scene.cycles.max_bounces = 6
     scene.view_settings.view_transform = "AgX"
-    try:
-        scene.view_settings.look = "AgX - Punchy"
-    except Exception:
-        pass
-    scene.view_settings.exposure = 0.0
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.render.film_transparent = True
 
 
-def make_material(name, base_color, roughness=0.4, metallic=0.0, coat=0.0, emission=None, emission_strength=0.0):
-    mat = bpy.data.materials.new(name=name)
+def material(name, color, roughness, metallic, coat=0):
+    mat = bpy.data.materials.new(name)
     mat.use_nodes = True
-    nodes = mat.node_tree.nodes
-    links = mat.node_tree.links
-    nodes.clear()
-
-    out = nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Base Color"].default_value = (*base_color, 1.0)
-    bsdf.inputs["Roughness"].default_value = roughness
-    bsdf.inputs["Metallic"].default_value = metallic
-    if "Coat Weight" in bsdf.inputs:
-        bsdf.inputs["Coat Weight"].default_value = coat
-    if emission is not None and emission_strength > 0.0:
-        bsdf.inputs["Emission Color"].default_value = (*emission, 1.0)
-        bsdf.inputs["Emission Strength"].default_value = emission_strength
-
-    # Subtle micro-grain roughness variation for tactile ceramic/anodized hardware feel
-    tex_coord = nodes.new("ShaderNodeTexCoord")
-    noise = nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 38.0
-    noise.inputs["Detail"].default_value = 6.0
-    noise.inputs["Roughness"].default_value = 0.6
-
-    map_range = nodes.new("ShaderNodeMapRange")
-    map_range.inputs["From Min"].default_value = 0.25
-    map_range.inputs["From Max"].default_value = 0.75
-    map_range.inputs["To Min"].default_value = max(0.08, roughness - 0.06)
-    map_range.inputs["To Max"].default_value = min(0.95, roughness + 0.06)
-
-    links.new(tex_coord.outputs["Object"], noise.inputs["Vector"])
-    links.new(noise.outputs["Fac"], map_range.inputs["Value"])
-    links.new(map_range.outputs["Result"], bsdf.inputs["Roughness"])
-    links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    inputs = mat.node_tree.nodes["Principled BSDF"].inputs
+    inputs["Base Color"].default_value = (*color, 1)
+    inputs["Roughness"].default_value = roughness
+    inputs["Metallic"].default_value = metallic
+    inputs["Coat Weight"].default_value = coat
+    inputs["Coat Roughness"].default_value = 0.08
     return mat
 
 
-def add_bevel(obj, width=0.025, segments=3, angle_limit=math.radians(32)):
-    mod = obj.modifiers.new(name="Bevel", type="BEVEL")
-    mod.width = width
-    mod.segments = segments
-    mod.limit_method = "ANGLE"
-    mod.angle_limit = angle_limit
-    mod.harden_normals = False
-    bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.modifier_apply(modifier=mod.name)
+def satin():
+    mat = material("Satin aluminium", (0.78, 0.76, 0.71), 0.33, 0.83)
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    # Long, fine tool marks break up the reflected softbox, not the base colour.
+    scale = nodes.new("ShaderNodeVectorMath")
+    scale.operation = "MULTIPLY"
+    scale.inputs[1].default_value = (2, 12, 210)
+    grain = nodes.new("ShaderNodeTexNoise")
+    grain.inputs["Scale"].default_value = 1.0
+    grain.inputs["Detail"].default_value = 2.0
+    finish = nodes.new("ShaderNodeMapRange")
+    finish.inputs["To Min"].default_value = 0.23
+    finish.inputs["To Max"].default_value = 0.43
+    links.new(nodes.new("ShaderNodeTexCoord").outputs["Object"], scale.inputs[0])
+    links.new(scale.outputs[0], grain.inputs["Vector"])
+    links.new(grain.outputs["Fac"], finish.inputs["Value"])
+    links.new(finish.outputs[0], nodes["Principled BSDF"].inputs["Roughness"])
+    return mat
 
 
-def shade_auto_smooth(obj):
-    mesh = obj.data
-    for poly in mesh.polygons:
-        poly.use_smooth = True
-    # Apply Weighted Normal modifier so flat architectural faces stay razor-flat
-    # while beveled edges catch crisp satin studio highlights.
-    mod = obj.modifiers.new(name="WeightedNormal", type="WEIGHTED_NORMAL")
-    mod.mode = "FACE_AREA"
-    mod.weight = 50
-    mod.keep_sharp = False
-    bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.modifier_apply(modifier=mod.name)
+def sapphire():
+    mat = material("Sapphire", (0, 0, 0), 0.12, 0.34, 1.0)
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    # Blue absorption at the crown, transmitted light collecting at the lower edge.
+    height = nodes.new("ShaderNodeSeparateXYZ")
+    ramp = nodes.new("ShaderNodeValToRGB")
+    stops = ramp.color_ramp.elements
+    stops[0].color = (0.004, 0.016, 0.28, 1)
+    stops.new(0.16).color = (0.008, 0.22, 1, 1)
+    stops.new(0.32).color = (0.012, 0.045, 0.81, 1)
+    stops.new(0.60).color = (0.001, 0.003, 0.03, 1)
+    stops[-1].color = (0.003, 0.012, 0.14, 1)
+    ramp.color_ramp.interpolation = "EASE"
+    links.new(nodes.new("ShaderNodeTexCoord").outputs["Object"], height.inputs[0])
+    remap = nodes.new("ShaderNodeMapRange")
+    remap.inputs["From Min"].default_value = -0.333
+    remap.inputs["From Max"].default_value = 0.333
+    links.new(height.outputs["Z"], remap.inputs[0])
+    links.new(remap.outputs[0], ramp.inputs[0])
+    shader = nodes["Principled BSDF"].inputs
+    links.new(ramp.outputs[0], shader["Base Color"])
+    links.new(ramp.outputs[0], shader["Emission Color"])
+    shader["Emission Strength"].default_value = 0.32
+    return mat
 
 
-def create_chamfered_frame(name, mat):
-    """
-    Create a clean, quad-based sculptural octagonal-square monolithic frame
-    with a circular/octagonal stepped aperture through the Y axis (front-back in Blender,
-    which maps to Z in glTF/Three.js).
-    """
+def profile(name, sections, segments=80, square_rows=()):
+    """Sweep a closed section around Y. Each row specifies radius, depth and outgoing finish."""
+    verts, faces = [], []
+    for row, (radius, depth, _) in enumerate(sections):
+        for i in range(segments):
+            a = math.tau * i / segments
+            x, z = math.cos(a), math.sin(a)
+            r = radius
+            if row in square_rows:
+                r /= (abs(x) ** 5 + abs(z) ** 5) ** 0.2
+            verts.append((r * x, depth, r * z))
+            j = (i + 1) % segments
+            start = row * segments
+            end = ((row + 1) % len(sections)) * segments
+            faces.append((start + i, start + j, end + j, end + i))
     mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    for _, _, mat in sections:
+        mesh.materials.append(mat)
+    for face in mesh.polygons:
+        face.material_index = face.index // segments
+        face.use_smooth = True
+    mesh.set_sharp_from_angle(angle=math.radians(43))
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
-
-    bm = bmesh.new()
-    segs = 32
-    r_inner = 0.64
-    half_depth = 0.22
-
-    # Outer profile: rounded-chamfered square (superellipse-like octagon)
-    # Inner profile: smooth circle
-    front_outer = []
-    front_inner = []
-    back_outer = []
-    back_inner = []
-
-    for i in range(segs):
-        theta = (i / segs) * 2.0 * math.pi + math.pi / segs
-        ca = math.cos(theta)
-        sa = math.sin(theta)
-        # Superellipse exponent n=4.2 gives a refined Braun/Dieter Rams squircle monolith
-        n = 4.2
-        denom = (abs(ca) ** n + abs(sa) ** n) ** (1.0 / n)
-        r_out = 1.02 / denom
-
-        ox, oz = ca * r_out, sa * r_out
-        ix, iz = ca * r_inner, sa * r_inner
-
-        # Slight front/back taper for architectural presence
-        front_outer.append(bm.verts.new((ox, -half_depth, oz)))
-        back_outer.append(bm.verts.new((ox, half_depth, oz)))
-        front_inner.append(bm.verts.new((ix, -half_depth + 0.03, iz)))
-        back_inner.append(bm.verts.new((ix, half_depth - 0.03, iz)))
-
-    bm.verts.ensure_lookup_table()
-    for i in range(segs):
-        j = (i + 1) % segs
-        # Front face ring
-        bm.faces.new((front_outer[i], front_outer[j], front_inner[j], front_inner[i]))
-        # Back face ring
-        bm.faces.new((back_outer[j], back_outer[i], back_inner[i], back_inner[j]))
-        # Outer wall
-        bm.faces.new((front_outer[j], front_outer[i], back_outer[i], back_outer[j]))
-        # Inner aperture wall
-        bm.faces.new((front_inner[i], front_inner[j], back_inner[j], back_inner[i]))
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-
-    obj.data.materials.append(mat)
-    add_bevel(obj, width=0.028, segments=3, angle_limit=math.radians(28))
-    shade_auto_smooth(obj)
     return obj
 
 
-def create_stepped_ring(name, r_outer, r_inner, depth, y_offset, segs, mat, bevel_w=0.012):
-    mesh = bpy.data.meshes.new(name)
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-
-    bm = bmesh.new()
-    hd = depth * 0.5
-    fo, fi, bo, bi = [], [], [], []
-    for i in range(segs):
-        theta = (i / segs) * 2.0 * math.pi
-        ca, sa = math.cos(theta), math.sin(theta)
-        fo.append(bm.verts.new((ca * r_outer, y_offset - hd, sa * r_outer)))
-        bo.append(bm.verts.new((ca * r_outer, y_offset + hd, sa * r_outer)))
-        fi.append(bm.verts.new((ca * r_inner, y_offset - hd, sa * r_inner)))
-        bi.append(bm.verts.new((ca * r_inner, y_offset + hd, sa * r_inner)))
-
-    for i in range(segs):
-        j = (i + 1) % segs
-        bm.faces.new((fo[i], fo[j], fi[j], fi[i]))
-        bm.faces.new((bo[j], bo[i], bi[i], bi[j]))
-        bm.faces.new((fo[j], fo[i], bo[i], bo[j]))
-        bm.faces.new((fi[i], fi[j], bi[j], bi[i]))
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-
-    obj.data.materials.append(mat)
-    add_bevel(obj, width=bevel_w, segments=2, angle_limit=math.radians(30))
-    shade_auto_smooth(obj)
-    return obj
-
-
-def create_radial_struts(name, mat):
-    """Four precision chamfered radial bridges holding the inner gimbal assembly."""
-    objs = []
-    for idx in range(4):
-        angle = math.radians(45 + idx * 90)
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
-        strut = bpy.context.active_object
-        strut.name = f"{name}_{idx}"
-        # Span from inner bezel (~0.62) inward to gimbal (~0.45)
-        strut.scale = (0.14, 0.085, 0.055)
-        bpy.ops.object.transform_apply(scale=True)
-        add_bevel(strut, width=0.011, segments=2)
-
-        radius = 0.545
-        strut.location = (math.cos(angle) * radius, 0.0, math.sin(angle) * radius)
-        strut.rotation_euler = (0.0, -angle, 0.0)
-        strut.data.materials.append(mat)
-        shade_auto_smooth(strut)
-        objs.append(strut)
-    return objs
-
-
-def create_side_fins(name, mat):
-    """Tactile precision heatsink ribs recessed/mounted along the left & right flanks."""
-    objs = []
-    for side in (-1, 1):
-        for k in (-1, 0, 1):
-            bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
-            fin = bpy.context.active_object
-            fin.name = f"{name}_{side}_{k}"
-            fin.scale = (0.055, 0.28, 0.042)
-            bpy.ops.object.transform_apply(scale=True)
-            add_bevel(fin, width=0.009, segments=2)
-            fin.location = (side * 1.035, 0.0, k * 0.13)
-            fin.data.materials.append(mat)
-            shade_auto_smooth(fin)
-            objs.append(fin)
-    return objs
-
-
-def create_corner_pins(name, mat):
-    """Four subtle machined hardware pins at the chamfered corners."""
-    objs = []
-    offset = 0.785
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            bpy.ops.mesh.primitive_cylinder_add(
-                vertices=16, radius=0.036, depth=0.47, location=(sx * offset, 0.0, sz * offset)
+def housing(alloy, chrome, graphite):
+    # Flat machined face between eased shoulders, a diamond-cut lip and a recessed seam.
+    profile(
+        "Housing",
+        [
+            (1.007, -0.140, alloy),
+            (1.003, -0.169, alloy),
+            (0.990, -0.198, alloy),
+            (0.966, -0.220, alloy),
+            (0.939, -0.233, alloy),
+            (0.908, -0.237, alloy),
+            (0.885, -0.237, alloy),
+            (0.758, -0.237, alloy),
+            (0.743, -0.234, chrome),
+            (0.719, -0.214, graphite),
+            (0.717, 0.204, graphite),
+            (0.950, 0.204, graphite),
+            (0.982, 0.192, alloy),
+            (1.003, 0.161, alloy),
+            (1.007, 0.130, alloy),
+            (1.007, 0.048, chrome),
+            (0.994, 0.034, graphite),
+            (0.984, 0.034, graphite),
+            (0.984, -0.030, graphite),
+            (0.994, -0.030, chrome),
+            (1.007, -0.044, alloy),
+        ],
+        segments=96,
+        square_rows=(*range(7), *range(11, 21)),
+    )
+    for x in (-0.752, 0.752):
+        for z in (-0.752, 0.752):
+            pin = profile(
+                "Socket",
+                [
+                    (0.055, -0.236, graphite),
+                    (0.052, -0.240, graphite),
+                    (0.043, -0.240, chrome),
+                    (0.038, -0.246, alloy),
+                    (0.022, -0.246, graphite),
+                    (0.018, -0.241, graphite),
+                    (0.001, -0.241, graphite),
+                    (0.001, -0.236, graphite),
+                ],
+                segments=20,
             )
-            pin = bpy.context.active_object
-            pin.name = f"{name}_{sx}_{sz}"
-            pin.rotation_euler = (math.radians(90), 0.0, 0.0)
-            bpy.ops.object.transform_apply(rotation=True)
-            add_bevel(pin, width=0.008, segments=2)
-            pin.data.materials.append(mat)
-            shade_auto_smooth(pin)
-            objs.append(pin)
-    return objs
+            pin.location = (x, 0, z)
 
 
-def create_central_core(mat_shell, mat_band, mat_accent):
-    """
-    A faceted, beveled architectural AI compute core suspended at the center:
-    - Truncated/beveled cube-octahedron monolith rotated dynamically
-    - Dark titanium equatorial collar
-    - Cobalt-blue precision status ring/jewel
-    """
-    bpy.ops.mesh.primitive_cube_add(size=0.46, location=(0, 0, 0))
-    core = bpy.context.active_object
-    core.name = "ComputeCore_Shell"
-    # Heavy first chamfer creates an architectural truncated-cube / cuboctahedron silhouette
-    add_bevel(core, width=0.11, segments=1, angle_limit=math.radians(20))
-    # Second fine bevel catches soft warm studio rim highlights
-    add_bevel(core, width=0.018, segments=3, angle_limit=math.radians(20))
-    core.rotation_euler = (math.radians(28), math.radians(22), math.radians(34))
-    core.data.materials.append(mat_shell)
-    shade_auto_smooth(core)
-
-    # Equatorial dark titanium collar around the core
-    collar = create_stepped_ring(
-        "ComputeCore_Collar",
-        r_outer=0.315,
-        r_inner=0.255,
-        depth=0.068,
-        y_offset=0.0,
-        segs=24,
-        mat=mat_band,
-        bevel_w=0.009,
+def dial(chrome, graphite, blue):
+    enamel = material("Dial enamel", (0.012, 0.014, 0.021), 0.41, 0.10)
+    paint = material("Ivory inlay", (0.74, 0.72, 0.66), 0.44, 0.0)
+    profile(
+        "Bezel",
+        [
+            (0.718, -0.200, graphite),
+            (0.702, -0.220, graphite),
+            (0.689, -0.221, chrome),
+            (0.682, -0.229, chrome),
+            (0.669, -0.229, graphite),
+            (0.656, -0.222, enamel),
+            (0.568, -0.222, graphite),
+            (0.557, -0.216, chrome),
+            (0.540, -0.180, blue),
+            (0.534, -0.162, graphite),
+            (0.534, 0.185, graphite),
+            (0.718, 0.185, graphite),
+        ],
     )
-    collar.rotation_euler = (math.radians(54), math.radians(-26), math.radians(18))
-
-    # Cobalt precision accent ring nested just inside the collar
-    jewel_ring = create_stepped_ring(
-        "ComputeCore_CobaltRing",
-        r_outer=0.326,
-        r_inner=0.304,
-        depth=0.022,
-        y_offset=0.0,
-        segs=28,
-        mat=mat_accent,
-        bevel_w=0.004,
+    # Recessed dark well gives the gimbal a grounded shadow.
+    bpy.ops.mesh.primitive_cylinder_add(
+        vertices=64, radius=0.55, depth=0.04, rotation=(math.pi / 2, 0, 0), location=(0, 0.18, 0)
     )
-    jewel_ring.rotation_euler = collar.rotation_euler.copy()
+    bpy.context.object.data.materials.append(graphite)
+    for i in range(60):
+        a = math.tau * i / 60
+        length = 0.056 if i % 5 == 0 else 0.026
+        radius = 0.641 - length / 2
+        bpy.ops.mesh.primitive_plane_add(
+            size=1, location=(radius * math.sin(a), -0.223, radius * math.cos(a))
+        )
+        index = bpy.context.object
+        index.rotation_euler = (math.pi / 2, a, 0)
+        index.scale = (0.024 if i == 0 else 0.010, length, 1)
+        index.data.materials.append(blue if i == 0 else paint)
 
-    return [core, collar, jewel_ring]
 
-
-def create_mid_seam(name, mat):
-    """Recessed dark anodized titanium mid-chassis seam between front and rear shells."""
-    mesh = bpy.data.meshes.new(name)
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-
-    bm = bmesh.new()
-    segs = 32
-    r_inner = 0.65
-    half_depth = 0.055
-    fo, fi, bo, bi = [], [], [], []
-    for i in range(segs):
-        theta = (i / segs) * 2.0 * math.pi + math.pi / segs
-        ca, sa = math.cos(theta), math.sin(theta)
-        n = 4.2
-        denom = (abs(ca) ** n + abs(sa) ** n) ** (1.0 / n)
-        r_out = 1.032 / denom
-        ox, oz = ca * r_out, sa * r_out
-        ix, iz = ca * r_inner, sa * r_inner
-        fo.append(bm.verts.new((ox, -half_depth, oz)))
-        bo.append(bm.verts.new((ox, half_depth, oz)))
-        fi.append(bm.verts.new((ix, -half_depth, iz)))
-        bi.append(bm.verts.new((ix, half_depth, iz)))
-
-    for i in range(segs):
-        j = (i + 1) % segs
-        bm.faces.new((fo[i], fo[j], fi[j], fi[i]))
-        bm.faces.new((bo[j], bo[i], bi[i], bi[j]))
-        bm.faces.new((fo[j], fo[i], bo[i], bo[j]))
-        bm.faces.new((fi[i], fi[j], bi[j], bi[i]))
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-
-    obj.data.materials.append(mat)
-    add_bevel(obj, width=0.008, segments=2, angle_limit=math.radians(30))
-    shade_auto_smooth(obj)
-    return obj
+def optic(alloy, chrome, graphite, blue):
+    ring = profile(
+        "Gimbal",
+        [
+            (0.488, -0.054, chrome),
+            (0.484, -0.067, alloy),
+            (0.470, -0.078, alloy),
+            (0.459, -0.080, alloy),
+            (0.424, -0.080, chrome),
+            (0.404, -0.065, graphite),
+            (0.400, -0.058, graphite),
+            (0.400, 0.020, graphite),
+            (0.488, 0.020, alloy),
+        ],
+    )
+    ring.rotation_euler = (math.radians(-9), 0, math.radians(8))
+    profile(
+        "Retainer",
+        [
+            (0.372, -0.092, graphite),
+            (0.36, -0.117, chrome),
+            (0.354, -0.12, blue),
+            (0.336, -0.12, chrome),
+            (0.329, -0.118, graphite),
+            (0.314, -0.098, graphite),
+            (0.314, 0.165, graphite),
+            (0.372, 0.165, graphite),
+        ],
+    )
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=0.333)
+    lens = bpy.context.object
+    lens.name = "Cobalt optic"
+    lens.scale.y = 0.88
+    lens.data.materials.append(sapphire())
+    bpy.ops.object.shade_smooth()
 
 
 def build_sculpture():
-    # Materials harmonized with azmi.web.id:
-    # Warm matte stoneware/ceramic (#dcd8cd), satin dark titanium (#222420),
-    # warm graphite (#454741), and signature cobalt blue (#243bd9)
-    mat_ceramic = make_material(
-        "WarmCeramic", base_color=(0.74, 0.72, 0.66), roughness=0.46, metallic=0.05, coat=0.10
-    )
-    mat_titanium = make_material(
-        "DarkTitanium", base_color=(0.11, 0.12, 0.105), roughness=0.34, metallic=0.72, coat=0.08
-    )
-    mat_graphite = make_material(
-        "WarmGraphite", base_color=(0.24, 0.25, 0.22), roughness=0.38, metallic=0.56
-    )
-    mat_gimbal = make_material(
-        "BrushedAlloy", base_color=(0.68, 0.66, 0.60), roughness=0.30, metallic=0.48, coat=0.10
-    )
-    mat_cobalt = make_material(
-        "CobaltAccent",
-        base_color=(0.04, 0.11, 0.74),
-        roughness=0.26,
-        metallic=0.20,
-        coat=0.35,
-        emission=(0.08, 0.18, 0.92),
-        emission_strength=0.32,
-    )
+    alloy = satin()
+    chrome = material("Polished titanium", (0.87, 0.88, 0.92), 0.16, 0.96)
+    graphite = material("Graphite", (0.036, 0.041, 0.052), 0.32, 0.64)
+    blue = material("Optical cobalt", (0.009, 0.035, 0.68), 0.18, 0.46, 1.0)
+    housing(alloy, chrome, graphite)
+    dial(chrome, graphite, blue)
+    optic(alloy, chrome, graphite, blue)
 
-    parts = []
-    parts.append(create_chamfered_frame("OuterFrame", mat_ceramic))
-    parts.append(create_mid_seam("MidSeam", mat_titanium))
-
-    # Stepped inner dark titanium optical bezel
-    parts.append(
-        create_stepped_ring(
-            "InnerBezel_Outer",
-            r_outer=0.66,
-            r_inner=0.57,
-            depth=0.38,
-            y_offset=0.0,
-            segs=32,
-            mat=mat_titanium,
-            bevel_w=0.012,
-        )
-    )
-    parts.append(
-        create_stepped_ring(
-            "InnerBezel_Accent",
-            r_outer=0.585,
-            r_inner=0.545,
-            depth=0.29,
-            y_offset=-0.015,
-            segs=32,
-            mat=mat_cobalt,
-            bevel_w=0.008,
-        )
-    )
-
-    # Tilted precision gimbal ring
-    gimbal = create_stepped_ring(
-        "InnerGimbal",
-        r_outer=0.475,
-        r_inner=0.415,
-        depth=0.12,
-        y_offset=0.0,
-        segs=32,
-        mat=mat_gimbal,
-        bevel_w=0.011,
-    )
-    gimbal.rotation_euler = (math.radians(16), math.radians(-22), math.radians(8))
-    parts.append(gimbal)
-
-    parts.extend(create_radial_struts("RadialStrut", mat_graphite))
-    parts.extend(create_side_fins("SideFin", mat_titanium))
-    parts.extend(create_corner_pins("CornerPin", mat_graphite))
-    parts.extend(create_central_core(mat_ceramic, mat_titanium, mat_cobalt))
-
-    # Join all parts into one clean single-draw-call hero artifact
-    bpy.ops.object.select_all(action="DESELECT")
-    for p in parts:
-        p.select_set(True)
-    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.context.view_layer.objects.active = bpy.data.objects["Housing"]
     bpy.ops.object.join()
-
-    hero = bpy.context.active_object
+    hero = bpy.context.object
     hero.name = "HeroCore"
-
-    # Apply resting architectural 3/4 pose directly into the mesh so:
-    # 1. Cycles still render and Three.js rotation=(0,0,0) match 1:1 to the pixel
-    # 2. The studio bake aligns naturally with the hero's resting orientation
-    hero.rotation_euler = Euler((math.radians(13), math.radians(6), math.radians(-24)), "XYZ")
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-
-    # Center bounding box at origin for balanced cursor-tilt pivot
-    bbox_corners = [Vector(c) for c in hero.bound_box]
-    center = sum(bbox_corners, Vector()) / 8.0
-    hero.location = -center
-    bpy.ops.object.transform_apply(location=True)
-
-    poly_count = len(hero.data.polygons)
-    tri_count = sum(len(p.vertices) - 2 for p in hero.data.polygons)
-    print(f"[Model] Built HeroCore: {poly_count} polys, {tri_count} tris")
-    return hero
-
-
-def unwrap_uvs(obj):
-    bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.material_slot_remove_unused()
+    hero.rotation_euler = tuple(map(math.radians, (-13, 3, -27)))
+    bpy.ops.object.transform_apply(rotation=True)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(
-        angle_limit=math.radians(62),
-        island_margin=0.014,
-        area_weight=0.0,
-        correct_aspect=True,
-        scale_to_bounds=True,
+        angle_limit=math.radians(58), island_margin=0.008, scale_to_bounds=True
     )
     bpy.ops.object.mode_set(mode="OBJECT")
-    print("[UV] Smart UV unwrapped HeroCore cleanly")
+    print(f"HeroCore: {len(hero.data.loop_triangles)} triangles")
+    return hero
 
 
-def setup_warm_studio_lighting():
+def studio(scene):
+    scene.world = bpy.data.worlds.new("Studio")
+    scene.world.color = (0.14, 0.15, 0.18)
+
+    def softbox(name, pos, energy, width, height, color):
+        light = bpy.data.lights.new(name, "AREA")
+        light.shape = "RECTANGLE"
+        light.size, light.size_y = width, height
+        light.energy, light.color = energy, color
+        box = bpy.data.objects.new(name, light)
+        scene.collection.objects.link(box)
+        box.location = pos
+        box.rotation_euler = (-Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+
+    softbox("Silk", (-3.5, -2.4, 3.6), 210, 4.2, 2.6, (1, 0.95, 0.86))
+    softbox("Strip", (3.0, 1.4, 1.8), 180, 0.65, 4.2, (0.84, 0.92, 1))
+    softbox("Kicker", (-3.2, 0.7, 0.3), 45, 0.18, 2.6, (0.86, 0.90, 1))
+    softbox("Bounce", (1.2, -2.0, -3.6), 125, 4.0, 1.0, (1, 0.95, 0.86))
+    softbox("Edge", (-2.4, 2.5, -1.1), 160, 1.2, 3.0, (1, 0.97, 0.89))
+
+    camera = bpy.data.cameras.new("HeroCam")
+    camera.angle = math.radians(34)
+    scene.camera = bpy.data.objects.new(camera.name, camera)
+    scene.collection.objects.link(scene.camera)
+    scene.camera.location = (0, -4.6, 0)
+    scene.camera.rotation_euler = (math.pi / 2, 0, 0)
+
+
+def bake(hero, kind, size, path):
     scene = bpy.context.scene
-
-    # Soft warm paper studio world
-    world = bpy.data.worlds.new("WarmStudioWorld")
-    scene.world = world
-    world.use_nodes = True
-    wnodes = world.node_tree.nodes
-    wlinks = world.node_tree.links
-    wnodes.clear()
-    bg = wnodes.new("ShaderNodeBackground")
-    bg.inputs["Color"].default_value = (0.72, 0.70, 0.65, 1.0)
-    bg.inputs["Strength"].default_value = 0.75
-    wout = wnodes.new("ShaderNodeOutputWorld")
-    wlinks.new(bg.outputs["Background"], wout.inputs["Surface"])
-
-    def add_area(name, loc, target, energy, size, color):
-        ldata = bpy.data.lights.new(name=name, type="AREA")
-        ldata.energy = energy
-        ldata.shape = "RECTANGLE"
-        ldata.size = size[0]
-        ldata.size_y = size[1]
-        ldata.color = color
-        lobj = bpy.data.objects.new(name=name, object_data=ldata)
-        bpy.context.collection.objects.link(lobj)
-        lobj.location = loc
-        direction = Vector(target) - Vector(loc)
-        lobj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-        return lobj
-
-    # Warm soft key light (upper-left-front)
-    add_area("KeyLight", (-3.2, -3.4, 3.0), (0, 0, 0), energy=180.0, size=(3.8, 3.8), color=(1.0, 0.95, 0.88))
-    # Gentle neutral-cool fill light (right-front)
-    add_area("FillLight", (3.6, -2.2, 1.1), (0, 0, 0), energy=80.0, size=(4.4, 3.2), color=(0.90, 0.94, 1.0))
-    # Crisp warm rim light (top-back) to sculpt beveled edges
-    add_area("RimLight", (1.2, 3.5, 2.8), (0, 0, 0), energy=190.0, size=(3.2, 2.0), color=(1.0, 0.97, 0.92))
-    # Soft warm bounce from below so underside never crushes to pure black
-    add_area("BounceLight", (0.0, -1.2, -3.4), (0, 0, 0), energy=55.0, size=(4.8, 4.8), color=(0.98, 0.94, 0.86))
-
-
-def bake_textures(obj, out_dir, bake_size, ao_size, samples):
-    scene = bpy.context.scene
-    scene.cycles.samples = samples
-    scene.render.bake.margin = 8
-    scene.render.bake.margin_type = "EXTEND"
-    scene.render.bake.use_clear = True
-
-    bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
-
-    # 1. Bake Combined (soft warm studio lighting + diffuse + subtle glossy + emit)
-    img_lit = bpy.data.images.new("HeroCore_BakedLit", width=bake_size, height=bake_size, alpha=False)
-    img_lit.colorspace_settings.name = "sRGB"
-
-    temp_nodes = []
-    for mat in obj.data.materials:
+    lit = kind == "COMBINED"
+    image = bpy.data.images.new(kind, size, size, alpha=False, float_buffer=lit)
+    if not lit:
+        image.colorspace_settings.name = "Non-Color"
+    scene.render.bake.view_from = "ACTIVE_CAMERA" if lit else "ABOVE_SURFACE"
+    targets = []
+    for mat in hero.data.materials:
         nodes = mat.node_tree.nodes
-        tex = nodes.new("ShaderNodeTexImage")
-        tex.image = img_lit
-        nodes.active = tex
-        temp_nodes.append((mat, tex))
+        target = nodes.new("ShaderNodeTexImage")
+        target.image = image
+        nodes.active = target
+        targets.append((nodes, target))
+    bpy.ops.object.bake(type=kind, margin=8, margin_type="EXTEND")
+    for nodes, target in targets:
+        nodes.remove(target)
 
-    scene.render.bake.use_pass_direct = True
-    scene.render.bake.use_pass_indirect = True
-    scene.render.bake.use_pass_diffuse = True
-    scene.render.bake.use_pass_glossy = True
-    scene.render.bake.use_pass_emit = True
-    scene.render.bake.use_pass_transmission = False
-
-    print(f"[Bake] Baking Combined warm studio lighting ({bake_size}x{bake_size}, {samples} samples)...")
-    bpy.ops.object.bake(type="COMBINED")
-    lit_path = os.path.join(out_dir, "hero-core-baked-lit.png")
-    img_lit.filepath_raw = lit_path
-    img_lit.file_format = "PNG"
-    img_lit.save()
-    print(f"[Bake] Saved {lit_path}")
-
-    # 2. Bake Ambient Occlusion
-    img_ao = bpy.data.images.new("HeroCore_BakedAO", width=ao_size, height=ao_size, alpha=False)
-    img_ao.colorspace_settings.name = "Non-Color"
-    for mat, tex in temp_nodes:
-        tex.image = img_ao
-        mat.node_tree.nodes.active = tex
-
-    print(f"[Bake] Baking Ambient Occlusion ({ao_size}x{ao_size}, {samples} samples)...")
-    bpy.ops.object.bake(type="AO")
-    ao_path = os.path.join(out_dir, "hero-core-baked-ao.png")
-    img_ao.filepath_raw = ao_path
-    img_ao.file_format = "PNG"
-    img_ao.save()
-    print(f"[Bake] Saved {ao_path}")
-
-    # Clean up temporary bake nodes
-    for mat, tex in temp_nodes:
-        mat.node_tree.nodes.remove(tex)
-
-    return lit_path, ao_path
+    if lit:
+        # Apply the still's AgX highlight roll-off once, before encoding the atlas as sRGB.
+        scene.render.image_settings.color_mode = "RGB"
+        image.save_render(str(path), scene=scene)
+    else:
+        image.save(filepath=str(path))
+    return bpy.data.images.load(str(path))
 
 
-def render_matching_still(out_dir, still_size, samples):
-    """
-    Render a high-res transparent PNG from the exact camera position/FOV used in Three.js:
-      Blender cam (0, -4.2, 0) looking at (0,0,0), vertical FOV 34 deg
-      <=> Three.js PerspectiveCamera(34, 1, 0.1, 100) at (0, 0, 4.2) looking at (0,0,0)
-    """
-    scene = bpy.context.scene
-    cam_data = bpy.data.cameras.new("HeroCam")
-    cam_data.sensor_fit = "VERTICAL"
-    cam_data.sensor_height = 24.0
-    cam_data.lens = 24.0 / (2.0 * math.tan(math.radians(34.0) / 2.0))
-    cam_obj = bpy.data.objects.new("HeroCam", cam_data)
-    bpy.context.collection.objects.link(cam_obj)
-    cam_obj.location = (0.0, -4.6, 0.0)
-    direction = Vector((0.0, 0.0, 0.0)) - cam_obj.location
-    cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    scene.camera = cam_obj
-
-    scene.render.film_transparent = True
-    scene.render.resolution_x = still_size
-    scene.render.resolution_y = still_size
-    scene.render.resolution_percentage = 100
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.image_settings.color_mode = "RGBA"
-    scene.cycles.samples = samples
-
-    still_path = os.path.join(out_dir, "hero-core-still.png")
-    scene.render.filepath = still_path
-    print(f"[Render] Rendering transparent still ({still_size}x{still_size}, {samples} samples)...")
-    bpy.ops.render.render(write_still=True)
-    print(f"[Render] Saved {still_path}")
-    return still_path
-
-
-def apply_baked_material_and_export_glb(obj, lit_path, ao_path, out_dir):
-    """
-    Replace multi-material slots with one clean glTF-ready PBR material backed by
-    the Cycles-baked warm studio texture and baked AO texture, then export .glb.
-    """
-    mat = bpy.data.materials.new("HeroCore_BakedPBR")
-    mat.use_nodes = True
-    nodes = mat.node_tree.nodes
-    links = mat.node_tree.links
-    nodes.clear()
-
-    out = nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Roughness"].default_value = 0.48
-    bsdf.inputs["Metallic"].default_value = 0.14
-
-    tex_lit = nodes.new("ShaderNodeTexImage")
-    img_lit = bpy.data.images.load(lit_path)
-    img_lit.colorspace_settings.name = "sRGB"
-    tex_lit.image = img_lit
-
-    tex_ao = nodes.new("ShaderNodeTexImage")
-    img_ao = bpy.data.images.load(ao_path)
-    img_ao.colorspace_settings.name = "Non-Color"
-    tex_ao.image = img_ao
-
-    # glTF 2.0 exporter recognizes a node group named "glTF Material Output" with an "Occlusion" input
-    gltf_group = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
-    gltf_group.interface.new_socket(name="Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
-    gltf_node = nodes.new("ShaderNodeGroup")
-    gltf_node.node_tree = gltf_group
-
-    links.new(tex_lit.outputs["Color"], bsdf.inputs["Base Color"])
-    links.new(tex_ao.outputs["Color"], gltf_node.inputs["Occlusion"])
-    links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-
-    obj.data.materials.clear()
-    obj.data.materials.append(mat)
-    for poly in obj.data.polygons:
-        poly.material_index = 0
-
-    bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
-
-    raw_glb = os.path.join(out_dir, "hero-core-raw.glb")
+def export(hero, folder):
+    lit = bake(hero, "COMBINED", 2048, folder / "studio.png")
+    ao = bake(hero, "AO", 1024, folder / "ao.png")
+    ao.colorspace_settings.name = "Non-Color"
+    mat = material("Studio", (1, 1, 1), 0.4, 0)
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    texture = nodes.new("ShaderNodeTexImage")
+    texture.image = lit
+    links.new(texture.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    group = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
+    group.interface.new_socket(name="Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+    output = nodes.new("ShaderNodeGroup")
+    output.node_tree = group
+    occlusion = nodes.new("ShaderNodeTexImage")
+    occlusion.image = ao
+    links.new(occlusion.outputs["Color"], output.inputs["Occlusion"])
+    hero.data.materials.clear()
+    hero.data.materials.append(mat)
     bpy.ops.export_scene.gltf(
-        filepath=raw_glb,
-        export_format="GLB",
-        use_selection=True,
-        export_apply=True,
-        export_yup=True,
-        export_texcoords=True,
-        export_normals=True,
-        export_materials="EXPORT",
-        export_image_format="AUTO",
-        export_draco_mesh_compression_enable=False,
+        filepath=str(folder / "raw.glb"), use_selection=True, export_format="GLB"
     )
-    print(f"[Export] Exported raw GLB: {raw_glb}")
-    return raw_glb
 
 
 def main():
-    args = parse_args()
-    os.makedirs(args.out_dir, exist_ok=True)
-    clear_scene()
-    setup_cycles_gpu()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--preview", action="store_true")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    args.out_dir.mkdir(exist_ok=True, parents=True)
+    setup_cycles()
     hero = build_sculpture()
-    unwrap_uvs(hero)
-    setup_warm_studio_lighting()
-    # Render the pristine high-res studio still BEFORE swapping to the baked material
-    render_matching_still(args.out_dir, args.still_size, args.render_samples)
-    # Bake warm studio lighting + AO onto clean UVs using Cycles GPU
-    lit_path, ao_path = bake_textures(hero, args.out_dir, args.bake_size, args.ao_size, args.bake_samples)
-    # Export clean single-mesh GLB ready for KTX2 + Draco optimization
-    apply_baked_material_and_export_glb(hero, lit_path, ao_path, args.out_dir)
+    scene = bpy.context.scene
+    studio(scene)
+    scene.render.resolution_x = scene.render.resolution_y = 720 if args.preview else 1200
+    scene.cycles.samples = 16 if args.preview else 192
+    scene.render.filepath = str(args.out_dir / "still.png")
+    bpy.ops.render.render(write_still=True)
+    if not args.preview:
+        bpy.ops.wm.save_as_mainfile(filepath=str(args.out_dir / "HeroCore.blend"))
+        export(hero, args.out_dir)
 
 
 if __name__ == "__main__":
