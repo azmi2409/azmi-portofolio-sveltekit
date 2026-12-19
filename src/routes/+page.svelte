@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
+	import HeroCenterpiece from '#lib/components/HeroCenterpiece.svelte';
 	import HeroDots from '#lib/components/HeroDots.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -73,6 +74,7 @@
 
 <section class="hero" aria-labelledby="hero-name">
 	<HeroDots class="hero-field" />
+	<HeroCenterpiece class="hero-artifact" />
 	<h1
 		id="hero-name"
 		class="hero-name"
@@ -273,7 +275,16 @@
 		color: var(--ink);
 		mask-image: linear-gradient(to bottom, #000 70%, transparent);
 	}
+	.hero :global(.hero-artifact) {
+		position: absolute;
+		top: clamp(0.35rem, 2svh, 1.6rem);
+		right: clamp(0.25rem, 2.5vw, 2.4rem);
+		z-index: 0;
+		width: clamp(12.5rem, 22vw, 20.5rem);
+	}
 	.hero-name {
+		position: relative;
+		z-index: 1;
 		margin: 0 0 1.5rem;
 		font: 400 clamp(4rem, 12.9vw, 14rem) / 0.99 var(--font-serif);
 		letter-spacing: -0.05em;
@@ -315,6 +326,8 @@
 	}
 
 	.intro {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		align-items: end;
 		justify-content: space-between;
@@ -576,6 +589,14 @@
 	@media (max-width: 720px) {
 		.hero {
 			min-height: clamp(22rem, calc(64svh - 3.5rem), 34rem);
+		}
+		.hero :global(.hero-artifact) {
+			position: relative;
+			top: auto;
+			right: auto;
+			align-self: center;
+			width: clamp(11.5rem, 52vw, 15.5rem);
+			margin: 0.75rem 0 0.5rem;
 		}
 		.hero-name {
 			margin: 0 0 1.1rem;
