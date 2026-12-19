@@ -211,7 +211,7 @@
 			<div class="tile-copy">
 				<div class="tile-meta mono">
 					<span class="tag-pill">03 · FutureLab</span>
-					<span class="tile-date">2023–Now</span>
+					<span class="tile-date">{m.profile_home_futurelab_date()}</span>
 				</div>
 				<h3 class="tile-title future-title">
 					<img class="mark-img" src="/assets/marks/futurelab.webp" alt="" width="64" height="64" />

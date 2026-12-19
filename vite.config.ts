@@ -22,11 +22,32 @@ for (const key of new Set([...Object.keys(en), ...Object.keys(id)])) {
 }
 
 export default defineConfig({
+	// Avoid a waterfall of tiny shared chunks during hydration. Keep Three.js lazy.
+	environments: {
+		client: {
+			build: {
+				rolldownOptions: {
+					output: {
+						codeSplitting: {
+							groups: [
+								{
+									name: 'shared',
+									test: /node_modules[/\\](@sveltejs|svelte|@vercel)[/\\]|src[/\\]lib[/\\]/,
+									minShareCount: 2
+								}
+							]
+						}
+					}
+				}
+			}
+		}
+	},
 	plugins: [
 		paraglideVitePlugin({ project: './project.inlang' }),
 		tailwindcss(),
 		mdsvex({ extensions: ['.mdx'], smart_punctuation: true, heading_ids: true }),
 		sveltekit({
+			inlineStyleThreshold: 40_000,
 			extensions: ['.svelte', '.mdx'],
 			preprocess: [vitePreprocess()],
 			adapter: adapter({ runtime: 'nodejs24.x' })

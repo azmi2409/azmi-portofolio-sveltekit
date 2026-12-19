@@ -14,6 +14,14 @@ export function vercelObservability() {
 	onMount(() => {
 		const basePath = import.meta.env.VITE_VERCEL_OBSERVABILITY_BASEPATH;
 		const config = import.meta.env.VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG;
+		// Vite's local production preview doesn't serve the /_vercel endpoints.
+		if (
+			!dev &&
+			!basePath &&
+			!config &&
+			['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+		)
+			return;
 		inject(
 			{
 				mode: dev ? 'development' : 'production',

@@ -41,6 +41,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		event.request,
 		({ locale }) =>
 			resolve(event, {
+				// Preload the homepage entries and route nodes, leaving room for the hero and fonts.
+				preload: ({ type, path }) =>
+					type === 'css' ||
+					(type === 'js' && (event.route.id !== '/' || !path.includes('/chunks/'))),
 				transformPageChunk: ({ html }) => html.replace('%lang%', locale)
 			}),
 		{ effectiveRequestUrl: url }

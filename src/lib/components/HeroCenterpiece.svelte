@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fx } from '#lib/fx.svelte.ts';
-	import { idle } from '#lib/engaged.ts';
+	import { whenEngaged } from '#lib/engaged.ts';
 
 	// Sculptural 3D hero centerpiece powered by Three.js WebGPURenderer + TSL shaders
 	// (with automatic WebGL2 fallback). Renders an instant high-res Cycles still on first paint
-	// to protect LCP, then lazy-loads the Draco + KTX2 GLB when idle, revealing solid geometry
+	// to protect LCP, then lazy-loads the Draco + KTX2 GLB on engagement, revealing solid geometry
 	// through a restrained wireframe-to-solid "computing" TSL sweep. Falls back cleanly to the
 	// static studio render on reduced-motion or low-power mobile devices.
 	let { class: className = '' }: { class?: string } = $props();
+	const srcset =
+		'/models/hero-core-400.webp 400w, /models/hero-core-680.webp 680w, /models/hero-core-still.webp 1200w';
+	const sizes =
+		'(max-width: 720px) clamp(11.5rem, 52vw, 15.5rem), clamp(12.5rem, min(22vw, 34svh), 20.5rem)';
 
 	let host: HTMLDivElement;
 	let canvasReady = $state(false);
@@ -38,20 +42,6 @@
 
 		let disposed = false;
 		let cleanup = () => {};
-
-		// Wait for two animation frames (after first paint / LCP) plus an idle slot
-		// before importing Three.js WebGPU/TSL and fetching the compressed GLB.
-		const schedule = () => {
-			requestAnimationFrame(() => {
-				if (disposed) return;
-				requestAnimationFrame(() => {
-					if (disposed) return;
-					idle(() => {
-						if (!disposed) void boot();
-					});
-				});
-			});
-		};
 
 		async function boot() {
 			const [THREE, TSL, { GLTFLoader }, { DRACOLoader }, { KTX2Loader }] = await Promise.all([
@@ -410,7 +400,10 @@
 			};
 		}
 
-		schedule();
+		// Share the dot field's first-input idle slot so GPU setup doesn't compete with first paint.
+		void whenEngaged().then(() => {
+			if (!disposed && !reduced.matches) void boot();
+		});
 
 		return () => {
 			disposed = true;
@@ -418,6 +411,10 @@
 		};
 	});
 </script>
+
+<svelte:head>
+	<link rel="preload" as="image" imagesrcset={srcset} imagesizes={sizes} fetchpriority="high" />
+</svelte:head>
 
 <div
 	bind:this={host}
@@ -429,6 +426,8 @@
 	<img
 		class="hero-still"
 		src="/models/hero-core-still.webp"
+		{srcset}
+		{sizes}
 		alt=""
 		width="1200"
 		height="1200"

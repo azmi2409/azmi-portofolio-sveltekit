@@ -5,6 +5,7 @@ cd /tmp/core
 gltf-transform uastc raw.glb baked.glb --level 3 --rdo --rdo-lambda 1.5 --zstd 18
 gltf-transform draco baked.glb hero-core.glb --quantize-texcoord 14
 convert still.png -quality 92 hero-core-still.webp
+for size in 400 680; do convert still.png -resize $size -quality 90 hero-core-$size.webp; done
 """
 
 import argparse
