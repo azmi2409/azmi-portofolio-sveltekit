@@ -284,10 +284,11 @@
 
 			function syncTheme() {
 				targetDark = document.documentElement.classList.contains('dark') ? 1 : 0;
-				if (!running) renderer.render(scene, camera);
+				if (!running && !contextLost) renderer.render(scene, camera);
 			}
 
 			function resize() {
+				if (contextLost) return;
 				const rect = host.getBoundingClientRect();
 				const size = Math.max(1, Math.round(Math.min(rect.width, rect.height)));
 				renderer.setSize(size, size, false);
@@ -371,7 +372,11 @@
 				backendLabel = 'static';
 			}
 
-			renderer.onDeviceLost = () => handleContextLost();
+			const prevOnDeviceLost = renderer.onDeviceLost;
+			renderer.onDeviceLost = (info) => {
+				prevOnDeviceLost?.call(renderer, info);
+				handleContextLost();
+			};
 			renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
 
 			host.append(renderer.domElement);
