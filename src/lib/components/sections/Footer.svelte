@@ -7,6 +7,7 @@
 		workEmailLink
 	} from '#lib/config/socialLinks.ts';
 	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
+	import CopyEmailPill from '#lib/components/CopyEmailPill.svelte';
 	import DotWave from '#lib/components/DotWave.svelte';
 
 	import { m } from '#lib/paraglide/messages.js';
@@ -19,8 +20,14 @@
 	<DotWave rows={22} pixel={4} class="footer-field" />
 	<div class="footer-top">
 		<div class="footer-mail">
-			<a href={workEmailLink.href}>{workEmail}</a>
-			<a href={emailLink.href} class="personal">{personalEmail}</a>
+			<div class="mail-row">
+				<a href={workEmailLink.href}>{workEmail}</a>
+				<CopyEmailPill email={workEmail} label={m.profile_copy_address()} compact />
+			</div>
+			<div class="mail-row">
+				<a href={emailLink.href} class="personal">{personalEmail}</a>
+				<CopyEmailPill email={personalEmail} label={m.profile_copy_address()} compact />
+			</div>
 		</div>
 		<nav class="footer-social" aria-label={m.nav_social()}>
 			{#each socialLinks as social (social.href)}
@@ -63,7 +70,13 @@
 	}
 	.footer-mail {
 		display: grid;
-		gap: 0.35rem;
+		gap: 0.5rem;
+	}
+	.mail-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.65rem 0.85rem;
 	}
 	.footer-mail a {
 		width: fit-content;

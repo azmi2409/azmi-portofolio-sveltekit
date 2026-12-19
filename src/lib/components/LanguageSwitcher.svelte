@@ -44,7 +44,10 @@
 	}
 	a,
 	strong {
-		padding: 0.75rem 0.42rem;
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
+		padding: 0.42rem 0.35rem;
 	}
 	strong {
 		color: var(--blue);

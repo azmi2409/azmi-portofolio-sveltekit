@@ -112,16 +112,18 @@
 	}
 	.toast {
 		display: flex;
-		gap: 1rem;
+		gap: 0.85rem;
 		align-items: center;
 		margin: 0;
-		padding: 0.8rem 1rem;
+		padding: 0.7rem 1.15rem;
+		border: 1px solid var(--hairline-strong);
+		border-radius: 999px;
 		background: var(--ink);
 		color: var(--paper);
-		box-shadow: 6px 6px 0 var(--blue);
-		font-size: 0.8rem;
+		box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.35);
+		font-size: 0.78rem;
 		pointer-events: auto;
-		animation: rise 400ms var(--ease-out);
+		animation: rise 360ms var(--ease-spring);
 	}
 	.toast a {
 		color: var(--blue-soft);

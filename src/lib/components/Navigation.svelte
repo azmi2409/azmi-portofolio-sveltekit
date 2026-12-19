@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import LocalTime from './LocalTime.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { notify } from '#lib/fx.svelte.ts';
 
@@ -42,11 +41,10 @@
 </script>
 
 <header class="site-header">
-	<div class="bar wrap">
+	<div class="bar">
 		<a href={href('/')} class="mark" aria-label={m.nav_home()} onclick={onMark}>
 			am<span class="period" class:dropped>.</span>
 		</a>
-		<LocalTime class="clock mono" />
 		<nav class="links" aria-label={m.nav_main()}>
 			{#each navItems as item (item.href)}
 				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.name}</a>
@@ -83,20 +81,38 @@
 		position: sticky;
 		z-index: 40;
 		top: 0;
-		background: color-mix(in srgb, var(--paper) 92%, transparent);
-		backdrop-filter: blur(8px);
+		padding: 0.85rem 0.75rem 0;
+		pointer-events: none;
 	}
 	.bar {
-		display: grid;
-		grid-template-columns: auto 1fr auto;
+		pointer-events: auto;
+		width: 100%;
+		max-width: 56rem;
+		margin-inline: auto;
+		display: flex;
 		align-items: center;
-		gap: 1rem;
-		height: 4.3rem;
-		border-bottom: 1px solid var(--rule);
+		justify-content: space-between;
+		gap: 1.25rem;
+		min-height: 3.35rem;
+		padding: 0.35rem 0.5rem 0.35rem 1.25rem;
+		border: 1px solid var(--glass-border);
+		border-radius: 999px;
+		background: var(--glass-bg);
+		backdrop-filter: blur(18px) saturate(165%);
+		-webkit-backdrop-filter: blur(18px) saturate(165%);
+		box-shadow: var(--glass-shadow);
+		transition:
+			border-color 200ms ease,
+			box-shadow 200ms ease;
 	}
 	.mark {
-		font: 900 1.56rem/1 var(--font-sans);
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+		font: 900 1.42rem/1 var(--font-sans);
 		letter-spacing: -0.08em;
+		white-space: nowrap;
+		transform: translateY(-0.04em);
 	}
 	.mark .period {
 		display: inline-block;
@@ -121,16 +137,34 @@
 			translate: 0 0.3rem;
 		}
 	}
-	.bar :global(.clock) {
-		justify-self: center;
-		color: var(--ink-soft);
-		font-size: 0.8rem;
-	}
 	.links {
 		display: none;
-		gap: clamp(0.85rem, 1.65vw, 1.6rem);
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.15rem;
 	}
-	.links a,
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.42rem 0.68rem;
+		border-radius: 999px;
+		font-size: 0.88rem;
+		line-height: 1;
+		color: var(--ink-soft);
+		transition:
+			color 160ms ease,
+			background-color 160ms ease;
+	}
+	.links a:hover {
+		color: var(--ink);
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
+	}
+	.links a[aria-current='page'] {
+		color: var(--blue);
+		background: color-mix(in srgb, var(--blue) 10%, transparent);
+		font-weight: 500;
+	}
 	.menu a {
 		padding-block: 0.2rem;
 		border-bottom: 2px solid transparent;
@@ -138,39 +172,41 @@
 			color 160ms ease,
 			border-color 160ms ease;
 	}
-	.links a:hover {
-		color: var(--blue);
-	}
-	.links a[aria-current='page'],
 	.menu a[aria-current='page'] {
 		border-color: var(--blue);
 	}
 	.tools {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		flex: none;
+		gap: 0.45rem;
 	}
 	.menu-button,
 	.close {
-		min-height: 2.5rem;
+		min-height: 2.35rem;
 		padding: 0 0.9rem;
-		border: 1px solid var(--rule);
+		border: 1px solid var(--hairline-strong);
 		border-radius: 999px;
 		background: transparent;
+		transition:
+			border-color 160ms ease,
+			background-color 160ms ease;
 	}
 	.menu-button:hover,
 	.close:hover {
 		border-color: var(--ink);
+		background: color-mix(in srgb, var(--ink) 5%, transparent);
 	}
 
 	.menu {
+		pointer-events: auto;
 		inset: 0 0 auto auto;
 		width: min(22rem, 100%);
 		height: 100dvh;
 		margin: 0;
 		padding: 1.25rem 1.5rem;
 		border: 0;
-		border-left: 1px solid var(--rule);
+		border-left: 1px solid var(--hairline-strong);
 		background: var(--paper);
 		color: var(--ink);
 	}
@@ -197,34 +233,21 @@
 	}
 
 	@media (max-width: 720px) {
+		.site-header {
+			padding: 0.55rem 0.6rem 0;
+		}
 		.bar {
-			height: 3.5rem;
-			grid-template-columns: auto 1fr;
-		}
-		.bar :global(.clock) {
-			display: none;
-		}
-		.tools {
-			justify-self: end;
+			min-height: 3.1rem;
+			padding: 0.28rem 0.4rem 0.28rem 1.05rem;
 		}
 		.tools :global(.theme-toggle) {
 			display: none;
 		}
 	}
-	@media (min-width: 960px) and (max-width: 1170px) {
-		.bar :global(.clock) {
-			display: none;
-		}
-		.links {
-			justify-self: end;
-		}
-		.tools {
-			grid-column: 4;
-		}
-	}
 	@media (min-width: 960px) {
 		.bar {
-			grid-template-columns: auto 1fr auto auto;
+			width: fit-content;
+			gap: 1.5rem;
 		}
 		.links {
 			display: flex;
