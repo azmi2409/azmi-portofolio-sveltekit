@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import LocalTime from './LocalTime.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { notify } from '#lib/fx.svelte.ts';
 
@@ -46,7 +45,6 @@
 		<a href={href('/')} class="mark" aria-label={m.nav_home()} onclick={onMark}>
 			am<span class="period" class:dropped>.</span>
 		</a>
-		<LocalTime class="clock mono" />
 		<nav class="links" aria-label={m.nav_main()}>
 			{#each navItems as item (item.href)}
 				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.name}</a>
@@ -83,19 +81,20 @@
 		position: sticky;
 		z-index: 40;
 		top: 0;
-		padding: 0.75rem 0 0;
+		padding: 0.85rem 0.75rem 0;
 		pointer-events: none;
 	}
 	.bar {
 		pointer-events: auto;
-		width: min(calc(100% - 0.8rem), calc(84rem + 1.7rem));
+		width: 100%;
+		max-width: 56rem;
 		margin-inline: auto;
-		display: grid;
-		grid-template-columns: auto 1fr auto;
+		display: flex;
 		align-items: center;
-		gap: 0.5rem 0.85rem;
-		min-height: 3.5rem;
-		padding: 0.35rem 0.85rem;
+		justify-content: space-between;
+		gap: 1.25rem;
+		min-height: 3.35rem;
+		padding: 0.35rem 0.5rem 0.35rem 1.25rem;
 		border: 1px solid var(--glass-border);
 		border-radius: 999px;
 		background: var(--glass-bg);
@@ -109,8 +108,8 @@
 	.mark {
 		display: inline-flex;
 		align-items: center;
-		justify-self: start;
-		font: 900 1.48rem/1 var(--font-sans);
+		flex: none;
+		font: 900 1.42rem/1 var(--font-sans);
 		letter-spacing: -0.08em;
 		white-space: nowrap;
 		transform: translateY(-0.04em);
@@ -138,26 +137,19 @@
 			translate: 0 0.3rem;
 		}
 	}
-	.bar :global(.clock) {
-		justify-self: center;
-		color: var(--ink-soft);
-		font-size: 0.74rem;
-		line-height: 1;
-		white-space: nowrap;
-	}
 	.links {
 		display: none;
 		align-items: center;
 		justify-content: center;
 		flex-wrap: wrap;
-		gap: clamp(0.1rem, 0.35vw, 0.3rem);
+		gap: 0.15rem;
 	}
 	.links a {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.45rem 0.65rem;
+		padding: 0.42rem 0.68rem;
 		border-radius: 999px;
-		font-size: 0.9rem;
+		font-size: 0.88rem;
 		line-height: 1;
 		color: var(--ink-soft);
 		transition:
@@ -186,7 +178,8 @@
 	.tools {
 		display: flex;
 		align-items: center;
-		gap: 0.55rem;
+		flex: none;
+		gap: 0.45rem;
 	}
 	.menu-button,
 	.close {
@@ -241,18 +234,11 @@
 
 	@media (max-width: 720px) {
 		.site-header {
-			padding: 0.55rem 0 0;
+			padding: 0.55rem 0.6rem 0;
 		}
 		.bar {
-			min-height: 3.15rem;
-			padding: 0.3rem 0.85rem;
-			grid-template-columns: auto 1fr;
-		}
-		.bar :global(.clock) {
-			display: none;
-		}
-		.tools {
-			justify-self: end;
+			min-height: 3.1rem;
+			padding: 0.28rem 0.4rem 0.28rem 1.05rem;
 		}
 		.tools :global(.theme-toggle) {
 			display: none;
@@ -260,35 +246,14 @@
 	}
 	@media (min-width: 960px) {
 		.bar {
-			grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) minmax(min-content, 1fr);
-		}
-		.bar :global(.clock) {
-			display: none;
+			width: fit-content;
+			gap: 1.5rem;
 		}
 		.links {
 			display: flex;
-			justify-self: center;
-		}
-		.tools {
-			justify-self: end;
 		}
 		.menu-button {
 			display: none;
-		}
-	}
-	@media (min-width: 1360px) {
-		.bar {
-			grid-template-columns: auto minmax(0, 1fr) auto auto;
-		}
-		.bar :global(.clock) {
-			display: block;
-			justify-self: start;
-			margin-left: 0.35rem;
-			padding-left: 0.85rem;
-			border-left: 1px solid var(--hairline-strong);
-		}
-		.links {
-			justify-self: end;
 		}
 	}
 </style>
