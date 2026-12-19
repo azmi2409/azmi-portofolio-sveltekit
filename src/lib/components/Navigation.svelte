@@ -42,7 +42,7 @@
 </script>
 
 <header class="site-header">
-	<div class="bar wrap">
+	<div class="bar">
 		<a href={href('/')} class="mark" aria-label={m.nav_home()} onclick={onMark}>
 			am<span class="period" class:dropped>.</span>
 		</a>
@@ -88,12 +88,14 @@
 	}
 	.bar {
 		pointer-events: auto;
+		width: min(calc(100% - 0.8rem), calc(84rem + 1.7rem));
+		margin-inline: auto;
 		display: grid;
 		grid-template-columns: auto 1fr auto;
 		align-items: center;
 		gap: 0.5rem 0.85rem;
-		min-height: 3.65rem;
-		padding: 0.35rem 0.65rem 0.35rem 1.25rem;
+		min-height: 3.5rem;
+		padding: 0.35rem 0.85rem;
 		border: 1px solid var(--glass-border);
 		border-radius: 999px;
 		background: var(--glass-bg);
@@ -105,9 +107,13 @@
 			box-shadow 200ms ease;
 	}
 	.mark {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
 		font: 900 1.48rem/1 var(--font-sans);
 		letter-spacing: -0.08em;
 		white-space: nowrap;
+		transform: translateY(-0.04em);
 	}
 	.mark .period {
 		display: inline-block;
@@ -136,19 +142,23 @@
 		justify-self: center;
 		color: var(--ink-soft);
 		font-size: 0.74rem;
+		line-height: 1;
 		white-space: nowrap;
 	}
 	.links {
 		display: none;
 		align-items: center;
-		justify-content: flex-end;
+		justify-content: center;
 		flex-wrap: wrap;
 		gap: clamp(0.1rem, 0.35vw, 0.3rem);
 	}
 	.links a {
-		padding: 0.35rem 0.62rem;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.45rem 0.65rem;
 		border-radius: 999px;
 		font-size: 0.9rem;
+		line-height: 1;
 		color: var(--ink-soft);
 		transition:
 			color 160ms ease,
@@ -234,8 +244,8 @@
 			padding: 0.55rem 0 0;
 		}
 		.bar {
-			height: 3.25rem;
-			padding: 0 0.45rem 0 1.05rem;
+			min-height: 3.15rem;
+			padding: 0.3rem 0.85rem;
 			grid-template-columns: auto 1fr;
 		}
 		.bar :global(.clock) {
@@ -250,13 +260,16 @@
 	}
 	@media (min-width: 960px) {
 		.bar {
-			grid-template-columns: auto minmax(0, 1fr) auto;
+			grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) minmax(min-content, 1fr);
 		}
 		.bar :global(.clock) {
 			display: none;
 		}
 		.links {
 			display: flex;
+			justify-self: center;
+		}
+		.tools {
 			justify-self: end;
 		}
 		.menu-button {
@@ -269,6 +282,13 @@
 		}
 		.bar :global(.clock) {
 			display: block;
+			justify-self: start;
+			margin-left: 0.35rem;
+			padding-left: 0.85rem;
+			border-left: 1px solid var(--hairline-strong);
+		}
+		.links {
+			justify-self: end;
 		}
 	}
 </style>
