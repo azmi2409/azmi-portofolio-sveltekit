@@ -120,7 +120,6 @@
 			// Configure Draco + KTX2 loaders with local version-locked decoders
 			const dracoLoader = new DRACOLoader();
 			dracoLoader.setDecoderPath('/decoders/draco/');
-			dracoLoader.setDecoderConfig({ type: 'wasm' });
 
 			const ktx2Loader = new KTX2Loader();
 			ktx2Loader.setTranscoderPath('/decoders/basis/');
@@ -299,6 +298,7 @@
 
 			let running = false;
 			let visible = false;
+			let contextLost = false;
 			let rafId = 0;
 			let lastTime = 0;
 
@@ -349,7 +349,8 @@
 			}
 
 			function syncRunning() {
-				const shouldRun = visible && !reduced.matches && document.visibilityState === 'visible';
+				const shouldRun =
+					!contextLost && visible && !reduced.matches && document.visibilityState === 'visible';
 				if (shouldRun === running) return;
 				running = shouldRun;
 				if (running) {
@@ -359,6 +360,19 @@
 					cancelAnimationFrame(rafId);
 				}
 			}
+
+			function handleContextLost(event?: Event) {
+				event?.preventDefault();
+				if (contextLost) return;
+				contextLost = true;
+				running = false;
+				cancelAnimationFrame(rafId);
+				canvasReady = false;
+				backendLabel = 'static';
+			}
+
+			renderer.onDeviceLost = () => handleContextLost();
+			renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
 
 			host.append(renderer.domElement);
 			resize();
@@ -398,6 +412,7 @@
 				reduced.removeEventListener('change', syncRunning);
 				area.removeEventListener('pointermove', onPointerMove as EventListener);
 				area.removeEventListener('pointerleave', onPointerLeave);
+				renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
 				gltf.scene.traverse((child) => {
 					if (child instanceof THREE.Mesh) {
 						child.geometry?.dispose();
