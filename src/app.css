@@ -12,9 +12,23 @@
 :root {
 	--paper: #f7f7f1;
 	--paper-2: #eeeee6;
+	--surface: #f2f1e8;
+	--surface-2: #eae9df;
 	--ink: #191a17;
 	--ink-soft: #54564e;
 	--rule: #b8b9ab;
+	--hairline: color-mix(in srgb, var(--ink) 11%, transparent);
+	--hairline-strong: color-mix(in srgb, var(--ink) 20%, transparent);
+	--edge-highlight: rgb(255 255 255 / 0.78);
+	--glass-bg: color-mix(in srgb, #f7f7f1 76%, transparent);
+	--glass-border: color-mix(in srgb, var(--ink) 13%, transparent);
+	--glass-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.85), 0 8px 26px -14px rgb(25 26 23 / 0.16),
+		0 1px 2px rgb(25 26 23 / 0.05);
+	--tile-shadow: inset 0 1px 0 var(--edge-highlight), 0 1px 2px rgb(25 26 23 / 0.03);
+	--tile-shadow-hover:
+		inset 0 1px 0 var(--edge-highlight), 0 16px 34px -18px rgb(25 26 23 / 0.16),
+		0 2px 6px -2px rgb(25 26 23 / 0.06);
 	--blue: #243bd9;
 	--blue-ink: #ffffff;
 	--blue-deep: #16238a;
@@ -30,23 +44,51 @@
 	--wrap: min(94%, 1560px);
 	--page-top: clamp(2.2rem, 7vw, 6.9rem);
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
 
 	color-scheme: light;
 }
 
 html.dark {
-	--paper: #121311;
-	--paper-2: #1b1c19;
-	--ink: #ecece4;
-	--ink-soft: #a3a59a;
-	--rule: #3a3b35;
-	--blue: #5b6dff;
+	--paper: #1b1a17;
+	--paper-2: #24221e;
+	--surface: #22201c;
+	--surface-2: #2a2823;
+	--ink: #edece5;
+	--ink-soft: #a6a49a;
+	--rule: #3e3c36;
+	--hairline: color-mix(in srgb, var(--ink) 12%, transparent);
+	--hairline-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+	--edge-highlight: rgb(255 255 255 / 0.1);
+	--glass-bg: color-mix(in srgb, #24221e 74%, transparent);
+	--glass-border: rgb(255 255 255 / 0.12);
+	--glass-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.16), 0 10px 30px -14px rgb(0 0 0 / 0.55),
+		0 1px 2px rgb(0 0 0 / 0.3);
+	--tile-shadow: inset 0 1px 0 var(--edge-highlight), 0 1px 2px rgb(0 0 0 / 0.2);
+	--tile-shadow-hover:
+		inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 38px -18px rgb(0 0 0 / 0.55),
+		0 2px 8px -2px rgb(0 0 0 / 0.3);
+	--blue: #6578ff;
 	--blue-ink: #ffffff;
-	--blue-fill: #3a4ce6;
+	--blue-fill: #3d4fe8;
 	--blue-deep: #0b1150;
-	--blue-soft: #8aa6ff;
+	--blue-soft: #9bb3ff;
 	--bubble: #262c52;
 	color-scheme: dark;
+}
+
+/* Subtle 2% surface grain on warm charcoal dark mode. */
+html.dark body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	pointer-events: none;
+	opacity: 0.02;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-repeat: repeat;
+	background-size: 180px 180px;
 }
 
 /* Tailwind tokens map onto the same palette (used by the shadcn-style ui kit). */
@@ -155,7 +197,7 @@ button:focus-visible,
 }
 
 section[id] {
-	scroll-margin-top: 5rem;
+	scroll-margin-top: 5.75rem;
 }
 
 /* ============================================================

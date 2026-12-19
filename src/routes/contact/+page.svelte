@@ -2,6 +2,7 @@
 	import ShareImage from '#lib/components/ShareImage.svelte';
 	import { track } from '@vercel/analytics';
 	import OrgLink from '#lib/components/OrgLink.svelte';
+	import CopyEmailPill from '#lib/components/CopyEmailPill.svelte';
 	import SocialIcon from '#lib/components/icons/SocialIcon.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { href } from '#lib/i18n.ts';
@@ -12,20 +13,6 @@
 		workEmail,
 		workEmailLink
 	} from '#lib/config/socialLinks.ts';
-
-	let copied = $state(false);
-	let timer: ReturnType<typeof setTimeout>;
-	async function copyEmail() {
-		try {
-			await navigator.clipboard.writeText(workEmail);
-			copied = true;
-			track('work_email_copied');
-			clearTimeout(timer);
-			timer = setTimeout(() => (copied = false), 2000);
-		} catch {
-			// Clipboard can be blocked; the address stays selectable.
-		}
-	}
 </script>
 
 <svelte:head>
@@ -73,9 +60,7 @@
 	<a class="contactmail" href={workEmailLink.href} onclick={() => track('work_email_click')}>
 		{workEmail}
 	</a>
-	<button type="button" class="pill" onclick={copyEmail} aria-live="polite">
-		{copied ? m.profile_copied() : m.profile_copy_address()}
-	</button>
+	<CopyEmailPill email={workEmail} label={m.profile_copy_address()} />
 </div>
 
 <section class="editorial">
