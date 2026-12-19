@@ -107,6 +107,7 @@
 	.mark {
 		font: 900 1.48rem/1 var(--font-sans);
 		letter-spacing: -0.08em;
+		white-space: nowrap;
 	}
 	.mark .period {
 		display: inline-block;
@@ -147,6 +148,7 @@
 		border-radius: 999px;
 		font-size: 0.9rem;
 		color: var(--ink-soft);
+		white-space: nowrap;
 		transition:
 			color 160ms ease,
 			background-color 160ms ease;

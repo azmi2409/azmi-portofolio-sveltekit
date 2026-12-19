@@ -196,7 +196,7 @@ button:focus-visible,
 	transform: none;
 }
 
-section[id] {
+[id] {
 	scroll-margin-top: 5.75rem;
 }
 
