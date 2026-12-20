@@ -1,8 +1,9 @@
 <script lang="ts">
 	import ShareImage from '#lib/components/ShareImage.svelte';
-	import DotWave from '#lib/components/DotWave.svelte';
+	import HeroCenterpiece from '#lib/components/HeroCenterpiece.svelte';
 	import HeroDots from '#lib/components/HeroDots.svelte';
 	import OrgLink from '#lib/components/OrgLink.svelte';
+	import CopyEmailPill from '#lib/components/CopyEmailPill.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { href } from '#lib/i18n.ts';
 
@@ -73,6 +74,7 @@
 
 <section class="hero" aria-labelledby="hero-name">
 	<HeroDots class="hero-field" />
+	<HeroCenterpiece class="hero-artifact" />
 	<h1
 		id="hero-name"
 		class="hero-name"
@@ -98,10 +100,12 @@
 			<OrgLink org="kilatbot" />, {m.profile_builder_of()}
 			<OrgLink org="aiclipper" label="AIClipper" />.
 		</p>
-		<span class="mono">
-			<a class="inline" href={href('/services')}>{m.profile_home_consulting()}</a><br />Bogor,
-			Indonesia
-		</span>
+		<div class="intro-meta">
+			<CopyEmailPill />
+			<span class="mono">
+				<a class="inline" href={href('/services')}>{m.profile_home_consulting()}</a> · Bogor, Indonesia
+			</span>
+		</div>
 	</div>
 </section>
 
@@ -111,110 +115,142 @@
 		<span>{m.profile_home_products()}</span>
 	</div>
 
-	<article class="feature">
-		<DotWave class="feature-field" />
-		<div class="feature-copy">
-			<span class="mono">{m.profile_home_small_teams()}</span>
-			<h3>
-				<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
-					<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
-						d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
-					/>
-				</svg>KilatBot
-			</h3>
-			<p>{m.profile_home_kilatbot_summary()}</p>
-			<p class="feature-links">
-				<a class="textbtn" href={href('/projects/kilatbot')}>{m.profile_read_case_study()}</a>
-				<a class="textbtn" href="https://kilat.host" target="_blank" rel="noreferrer">kilat.host</a>
-			</p>
-		</div>
-		<figure class="chat">
-			<figcaption class="panelhead">
-				<svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
-					<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
-						d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
-					/>
-				</svg>
-				<span class="mono">{m.profile_home_owner_chat()}</span>
-			</figcaption>
-			<img
-				class="chat-light"
-				src="/images/projects/kilatbot-chat-light.webp"
-				alt={m.profile_home_chat_alt()}
-				width="910"
-				height="800"
-				loading="lazy"
-				decoding="async"
-			/>
-			<img
-				class="chat-dark"
-				src="/images/projects/kilatbot-chat-dark.webp"
-				alt={m.profile_home_chat_alt()}
-				width="910"
-				height="800"
-				loading="lazy"
-				decoding="async"
-			/>
-		</figure>
-	</article>
-
-	<article class="feature clipper">
-		<DotWave class="feature-field" />
-		<div class="feature-copy">
-			<span class="mono">{m.profile_home_video_clipping()}</span>
-			<h3>
-				<img
-					class="mark"
-					src="/assets/marks/aiclipper.webp"
-					alt=""
-					width="64"
-					height="64"
-				/>AIClipper
-			</h3>
-			<p>{m.profile_home_clipper_summary()}</p>
-			<p class="feature-links">
-				<a class="textbtn" href={href('/projects/ai-clipper-video')}>
-					{m.profile_read_case_study()}
-				</a>
-				<a class="textbtn" href="https://aiclipper.video" target="_blank" rel="noreferrer">
-					aiclipper.video
-				</a>
-			</p>
-		</div>
-		<figure class="shot">
-			<img
-				src="/images/projects/aiclipper-studio.webp"
-				alt={m.profile_home_clipper_alt()}
-				width="1160"
-				height="530"
-				loading="lazy"
-				decoding="async"
-			/>
-			<figcaption class="mono">{m.profile_home_clipper_caption()}</figcaption>
-		</figure>
-	</article>
-
-	<article class="future">
-		<div>
-			<span class="mono">{m.profile_home_futurelab_role()}</span>
-			<h3>{m.profile_home_futurelab_heading()}</h3>
-			<a class="textbtn" href={href('/about#today')}>{m.profile_home_futurelab_more()}</a>
-		</div>
-		<dl class="figures">
-			<div>
-				<dt class="mono">{m.profile_home_cloud_infrastructure()}</dt>
-				<dd class="figure">AWS</dd>
+	<div class="bento-grid">
+		<article class="bento-tile bento-hero">
+			<div class="tile-copy">
+				<div class="tile-meta mono">
+					<span class="tag-pill">01 · {m.profile_home_small_teams()}</span>
+					<span class="tile-date">2026</span>
+				</div>
+				<h3 class="tile-title hero-title">
+					<span class="mark-badge kilat-badge" aria-hidden="true">
+						<svg class="mark" viewBox="0 0 100 100">
+							<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
+								d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
+							/>
+						</svg>
+					</span>
+					<span>KilatBot</span>
+				</h3>
+				<p class="tile-summary">{m.profile_home_kilatbot_summary()}</p>
+				<p class="tile-links">
+					<a class="textbtn" href={href('/projects/kilatbot')}>{m.profile_read_case_study()}</a>
+					<a class="textbtn" href="https://kilat.host" target="_blank" rel="noreferrer">
+						kilat.host ↗
+					</a>
+				</p>
 			</div>
-			<div>
-				<dt class="mono">{m.profile_home_mentoring_summaries()}</dt>
-				<dd class="figure">{m.profile_home_ai_agents()}</dd>
+			<figure class="preview-frame chat">
+				<figcaption class="panelhead">
+					<svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
+						<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
+							d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
+						/>
+					</svg>
+					<span class="mono">{m.profile_home_owner_chat()}</span>
+				</figcaption>
+				<div class="preview-media">
+					<img
+						class="chat-light"
+						src="/images/projects/kilatbot-chat-light.webp"
+						alt={m.profile_home_chat_alt()}
+						width="910"
+						height="800"
+						loading="lazy"
+						decoding="async"
+					/>
+					<img
+						class="chat-dark"
+						src="/images/projects/kilatbot-chat-dark.webp"
+						alt={m.profile_home_chat_alt()}
+						width="910"
+						height="800"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+			</figure>
+		</article>
+
+		<article class="bento-tile bento-clipper">
+			<div class="tile-copy">
+				<div class="tile-meta mono">
+					<span class="tag-pill">02 · {m.profile_home_video_clipping()}</span>
+					<span class="tile-date">2026</span>
+				</div>
+				<h3 class="tile-title">
+					<img class="mark-img" src="/assets/marks/aiclipper.webp" alt="" width="64" height="64" />
+					<span>AIClipper</span>
+				</h3>
+				<p class="tile-summary">{m.profile_home_clipper_summary()}</p>
+				<p class="tile-links">
+					<a class="textbtn" href={href('/projects/ai-clipper-video')}>
+						{m.profile_read_case_study()}
+					</a>
+					<a class="textbtn" href="https://aiclipper.video" target="_blank" rel="noreferrer">
+						aiclipper.video ↗
+					</a>
+				</p>
 			</div>
-		</dl>
-	</article>
+			<figure class="preview-frame shot">
+				<div class="preview-media">
+					<img
+						src="/images/projects/aiclipper-studio.webp"
+						alt={m.profile_home_clipper_alt()}
+						width="1160"
+						height="530"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+				<figcaption class="preview-caption mono">{m.profile_home_clipper_caption()}</figcaption>
+			</figure>
+		</article>
+
+		<article class="bento-tile bento-future">
+			<div class="tile-copy">
+				<div class="tile-meta mono">
+					<span class="tag-pill">03 · FutureLab</span>
+					<span class="tile-date">{m.profile_home_futurelab_date()}</span>
+				</div>
+				<h3 class="tile-title future-title">
+					<img class="mark-img" src="/assets/marks/futurelab.webp" alt="" width="64" height="64" />
+					<span>{m.profile_home_futurelab_heading()}</span>
+				</h3>
+				<p class="tile-links">
+					<a class="textbtn" href={href('/about#today')}>{m.profile_home_futurelab_more()}</a>
+				</p>
+			</div>
+			<div class="future-visual">
+				<figure class="preview-frame future-preview">
+					<div class="preview-media">
+						<img
+							src="/images/projects/futurelab.webp"
+							alt={m.profile_home_futurelab_role()}
+							width="1440"
+							height="900"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+				</figure>
+				<dl class="figures">
+					<div>
+						<dt class="mono">{m.profile_home_cloud_infrastructure()}</dt>
+						<dd class="figure">AWS</dd>
+					</div>
+					<div>
+						<dt class="mono">{m.profile_home_mentoring_summaries()}</dt>
+						<dd class="figure">{m.profile_home_ai_agents()}</dd>
+					</div>
+				</dl>
+			</div>
+		</article>
+	</div>
 
 	<a class="archive-cta" href={href('/projects')}>
-		{m.profile_home_explore_archive()}
-		<span class="mono">{m.profile_project_count({ count: data.projectCount })}</span>
+		<span>{m.profile_home_explore_archive()}</span>
+		<span class="mono">{m.profile_project_count({ count: data.projectCount })} →</span>
 	</a>
 </section>
 
@@ -225,8 +261,8 @@
 	</div>
 	<ol>
 		{#each steps as step, index (step.title)}
-			<li>
-				<span class="mono">0{index + 1}</span>
+			<li data-reveal style="--i: {index}">
+				<span class="step-index mono">0{index + 1}</span>
 				<h3>{step.title}</h3>
 				<p>{step.text}</p>
 			</li>
@@ -254,7 +290,8 @@
 </section>
 
 <a class="archive-cta talk" href={href('/contact')}>
-	{m.profile_improvement_question()} <span class="mono">{m.profile_lets_talk()}</span>
+	<span>{m.profile_improvement_question()}</span>
+	<span class="mono">{m.profile_lets_talk()} →</span>
 </a>
 
 <style>
@@ -265,7 +302,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: end;
-		min-height: clamp(30rem, calc(88svh - 4.3rem), 56rem);
+		min-height: clamp(29rem, calc(86svh - 4.5rem), 54rem);
 		padding-bottom: 1.25rem;
 	}
 	.hero :global(.hero-field) {
@@ -273,8 +310,14 @@
 		color: var(--ink);
 		mask-image: linear-gradient(to bottom, #000 70%, transparent);
 	}
+	.hero :global(.hero-artifact) {
+		flex: none;
+		align-self: flex-end;
+		margin: clamp(0.35rem, 2svh, 1.6rem) clamp(0.25rem, 2.5vw, 2.4rem) auto 0;
+		width: clamp(12.5rem, min(22vw, 34svh), 20.5rem);
+	}
 	.hero-name {
-		margin: 0 0 1.5rem;
+		margin: 0 0 1.6rem;
 		font: 400 clamp(4rem, 12.9vw, 14rem) / 0.99 var(--font-serif);
 		letter-spacing: -0.05em;
 	}
@@ -318,151 +361,243 @@
 		display: flex;
 		align-items: end;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 1.5rem;
 		padding-bottom: 2.4rem;
 	}
 	.intro p {
-		max-width: 31rem;
-		font-size: clamp(1.2rem, 1.75vw, 1.75rem);
-		letter-spacing: -0.035em;
-		line-height: 1.22;
+		max-width: 32rem;
+		font-size: clamp(1.15rem, 1.65vw, 1.55rem);
+		letter-spacing: -0.025em;
+		line-height: 1.34;
 	}
-	.intro .mono {
+	.intro-meta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.65rem;
 		text-align: right;
+		color: var(--ink-soft);
 	}
 	.sectionhead h2 {
 		margin: 0;
 	}
 
-	.feature {
+	/* ============================================================
+	   Selected Work — Asymmetric 3-tile editorial bento grid.
+	   Flat 2.0 hairline depth, opaque surfaces for WCAG readability.
+	   ============================================================ */
+	.bento-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		margin-top: 0.9rem;
+	}
+	.bento-tile {
 		position: relative;
 		isolation: isolate;
-		display: grid;
-		grid-template-columns: 1fr 1.05fr;
-		align-items: center;
-		gap: 5%;
-		min-height: 22rem;
-		padding: clamp(1.5rem, 3.4vw, 3.5rem) clamp(1.6rem, 4.5vw, 5rem);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: clamp(1.35rem, 2.6vw, 2.25rem);
+		border: 1px solid var(--hairline);
+		border-radius: 1.25rem;
+		background: var(--surface);
+		color: var(--ink);
+		box-shadow: var(--tile-shadow);
 		overflow: hidden;
+		transition:
+			transform 360ms var(--ease-spring),
+			border-color 200ms ease,
+			box-shadow 320ms var(--ease-out);
+	}
+	.bento-tile::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+	}
+	.bento-hero::before {
+		background: radial-gradient(
+			circle at 0% 0%,
+			color-mix(in srgb, var(--blue) 9%, transparent),
+			transparent 55%
+		);
+	}
+	.bento-clipper::before {
+		background: radial-gradient(
+			circle at 100% 0%,
+			color-mix(in srgb, #6951d7 8%, transparent),
+			transparent 58%
+		);
+	}
+	.bento-future::before {
+		background: radial-gradient(
+			circle at 100% 0%,
+			color-mix(in srgb, #0ea5e9 7%, transparent),
+			transparent 58%
+		);
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.bento-tile:hover {
+			transform: translateY(-4px);
+			border-color: var(--hairline-strong);
+			box-shadow: var(--tile-shadow-hover);
+		}
+		.bento-tile:hover .preview-media img {
+			transform: scale(1.018);
+		}
+	}
+
+	.tile-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+	.tile-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 0.75rem;
+		color: var(--ink-soft);
+	}
+	.tag-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.24rem 0.65rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--ink-soft);
+		font-size: 0.7rem;
+		line-height: 1.3;
+	}
+	.tile-date {
+		font-size: 0.72rem;
+		color: var(--ink-soft);
+	}
+
+	.tile-title {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font: 400 clamp(1.85rem, 2.8vw, 2.65rem) / 1.06 var(--font-serif);
+		letter-spacing: -0.04em;
+	}
+	.tile-title.hero-title {
+		font-size: clamp(2.45rem, 4.4vw, 4.1rem);
+		letter-spacing: -0.045em;
+	}
+	.tile-title.future-title {
+		align-items: flex-start;
+		font-size: clamp(1.65rem, 2.25vw, 2.15rem);
+		line-height: 1.12;
+	}
+
+	.mark-badge {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 0.86em;
+		height: 0.86em;
+		border-radius: 0.22em;
 		background: var(--blue-fill);
 		color: var(--blue-ink);
 	}
-	.feature :global(.feature-field) {
-		color: var(--blue-soft);
-	}
-	.feature-copy h3 {
-		display: flex;
-		align-items: center;
-		gap: 0.16em;
-		margin: 0.9rem 0;
-		font: 500 clamp(3.4rem, 6.6vw, 6.8rem) / 1 var(--font-sans);
-		letter-spacing: -0.075em;
-	}
-	.feature-copy .mark {
-		flex: none;
-		width: 0.78em;
-		height: 0.78em;
-	}
-	.feature-copy svg.mark {
+	.mark-badge .mark {
+		width: 68%;
+		height: 68%;
 		fill: currentColor;
 	}
-	.feature-copy img.mark {
-		border-radius: 0.18em;
+	.mark-img {
+		flex: none;
+		width: 1.05em;
+		height: 1.05em;
+		border-radius: 0.22em;
+		border: 1px solid var(--hairline);
+		object-fit: cover;
 	}
-	.feature-copy p {
-		max-width: 28ch;
-		font-size: 1.2rem;
-		line-height: 1.3;
-	}
-	.feature-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 1.5rem;
+	.future-title .mark-img {
+		margin-top: 0.12em;
+		width: 1.15em;
+		height: 1.15em;
 	}
 
-	/* AIClipper: ink slab (blue is KilatBot's), product screenshot on the right. */
-	.feature.clipper {
-		margin-top: 0.75rem;
-		grid-template-columns: 0.85fr 1.25fr;
-		background: var(--ink);
-		color: var(--paper);
+	.tile-summary {
+		max-width: 38ch;
+		color: var(--ink-soft);
+		font-size: 1.04rem;
+		line-height: 1.5;
 	}
-	.clipper :global(.feature-field) {
-		color: #8b78ec;
+	.bento-hero .tile-summary {
+		font-size: clamp(1.06rem, 1.3vw, 1.2rem);
+		max-width: 34ch;
 	}
-	.clipper .textbtn:hover {
-		color: #c7f58b;
+
+	.tile-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.35rem;
+		margin-top: 0.15rem;
 	}
-	.shot {
-		justify-self: end;
+	.tile-links .textbtn {
+		margin-top: 0;
+		font-size: 0.92rem;
+	}
+
+	/* Lightweight framed previews inside bento tiles. */
+	.preview-frame {
+		margin: 0;
+		border: 1px solid var(--hairline-strong);
+		border-radius: 0.9rem;
+		background: var(--paper);
+		overflow: hidden;
+	}
+	.preview-media {
+		overflow: hidden;
+	}
+	.preview-media img {
+		display: block;
 		width: 100%;
-		max-width: 40rem;
-		rotate: 1deg;
-		transition: rotate 500ms var(--ease-out);
-	}
-	.shot img {
-		width: 100%;
-		border: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
-		box-shadow: -8px 10px 0 #6951d7;
-		transition:
-			translate 500ms var(--ease-out),
-			box-shadow 500ms var(--ease-out);
-	}
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.clipper:hover .shot {
-			rotate: 0deg;
-		}
-		.clipper:hover .shot img {
-			translate: 4px -6px;
-			box-shadow: -14px 16px 0 #6951d7;
-		}
-	}
-	.shot figcaption {
-		margin-top: 1rem;
-		opacity: 0.7;
+		height: auto;
+		transition: transform 420ms var(--ease-out);
 	}
 
 	.chat {
-		justify-self: end;
-		width: 100%;
-		max-width: 30rem;
-		margin: 0;
 		background: #f7f8f2;
 		color: #1b211f;
-		box-shadow: 8px 10px 0 var(--blue-deep);
-		rotate: -1deg;
-		overflow: hidden;
 	}
 	.panelhead {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 0.9rem 1.25rem;
-		border-bottom: 1px solid #cccec3;
+		padding: 0.7rem 1rem;
+		border-bottom: 1px solid #d7d9ce;
+		font-size: 0.72rem;
 	}
 	.bolt {
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 1.2rem;
+		height: 1.2rem;
 		fill: currentColor;
 	}
-	.chat img {
-		display: block;
-		width: 100%;
-		height: auto;
+	.chat .preview-media img {
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
-		object-position: center 30%;
+		object-position: center 26%;
 	}
 	.chat .chat-dark {
 		display: none;
 	}
 	:global(.dark) .chat {
-		background: #0a0a0a;
-		color: #ededed;
+		background: #171614;
+		color: #edece5;
 	}
 	:global(.dark) .panelhead {
-		border-color: #2a2a2a;
+		border-color: #2f2d28;
 	}
 	:global(.dark) .chat .chat-light {
 		display: none;
@@ -471,67 +606,97 @@
 		display: block;
 	}
 
-	.future {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		align-items: center;
-		padding: 1.6rem 0;
-		border-bottom: 1px solid var(--rule);
+	.shot .preview-media img {
+		aspect-ratio: 1160 / 530;
+		object-fit: cover;
+		object-position: center;
 	}
-	.future h3,
-	.about h2 {
-		margin-top: 0.4rem;
-		font: 400 clamp(2rem, 4vw, 3.75rem) / 1.1 var(--font-serif);
-		letter-spacing: -0.05em;
+	.preview-caption {
+		padding: 0.65rem 0.9rem;
+		border-top: 1px solid var(--hairline);
+		color: var(--ink-soft);
+		font-size: 0.68rem;
 	}
-	.future .textbtn {
-		margin-top: 0.6rem;
+
+	.future-visual {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+	.future-preview .preview-media img {
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		object-position: top center;
 	}
 	.figures {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1.5rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.65rem;
 		margin: 0;
 	}
 	.figures div {
 		display: flex;
 		flex-direction: column-reverse;
-		gap: 0.4rem;
+		gap: 0.3rem;
+		padding: 0.75rem 0.85rem;
+		border: 1px solid var(--hairline);
+		border-radius: 0.75rem;
+		background: var(--paper);
+	}
+	.figures dt {
+		color: var(--ink-soft);
+		font-size: 0.66rem;
+		line-height: 1.35;
 	}
 	.figures dd {
 		margin: 0;
 	}
 	.figure {
-		font: italic 400 clamp(2rem, 4vw, 4rem) / 1 var(--font-serif);
-		letter-spacing: -0.07em;
+		font: italic 400 clamp(1.35rem, 2vw, 1.85rem) / 1.05 var(--font-serif);
+		letter-spacing: -0.04em;
+		color: var(--ink);
 	}
 
+	/* ============================================================
+	   Approach — 01/02/03 process steps with hairline cards & reveals
+	   ============================================================ */
 	.approach {
-		padding-top: 4.25rem;
+		padding-top: 4.5rem;
 	}
 	.approach ol {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(1.25rem, 3vw, 3rem);
+		grid-template-columns: 1fr;
+		gap: 1rem;
 		margin: 0;
-		padding: 1.6rem 0 0;
+		padding: 1.25rem 0 0;
 		list-style: none;
 	}
 	.approach li {
-		padding-top: 1rem;
-		border-top: 2px solid var(--ink);
+		padding: 1.45rem 1.4rem 1.5rem;
+		border: 1px solid var(--hairline);
+		border-radius: 1rem;
+		background: var(--surface);
+		box-shadow: var(--tile-shadow);
 	}
-	.approach li .mono {
+	.step-index {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem 0.55rem;
+		border: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--blue) 8%, transparent);
 		color: var(--blue);
+		font-size: 0.72rem;
 	}
 	.approach h3 {
-		margin: 0.6rem 0 0.5rem;
-		font: 400 clamp(1.6rem, 2.4vw, 2.2rem) / 1.1 var(--font-serif);
-		letter-spacing: -0.04em;
+		margin: 0.85rem 0 0.55rem;
+		font: 400 clamp(1.45rem, 2.2vw, 1.95rem) / 1.12 var(--font-serif);
+		letter-spacing: -0.035em;
 	}
 	.approach p {
 		color: var(--ink-soft);
-		line-height: 1.5;
+		font-size: 0.98rem;
+		line-height: 1.55;
 	}
 
 	.archive-cta {
@@ -539,9 +704,10 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 1.4rem 0;
+		margin-top: 1.25rem;
+		padding: 1.25rem 0;
 		border-bottom: 1px solid var(--rule);
-		font-size: 1.25rem;
+		font-size: 1.15rem;
 		transition: color 160ms ease;
 	}
 	.archive-cta:hover {
@@ -549,12 +715,17 @@
 	}
 
 	.about {
-		max-width: 40rem;
-		padding: 4.25rem 0;
+		max-width: 42rem;
+		padding: 4.5rem 0;
+	}
+	.about h2 {
+		font: 400 clamp(2rem, 4vw, 3.5rem) / 1.08 var(--font-serif);
+		letter-spacing: -0.045em;
 	}
 	.about > p {
 		margin-top: 1.1rem;
-		font-size: 1.3rem;
+		font-size: 1.2rem;
+		line-height: 1.5;
 	}
 	.about .oss {
 		color: var(--ink-soft);
@@ -563,9 +734,11 @@
 	}
 
 	.talk {
+		margin-top: 0;
 		border-top: 1px solid var(--rule);
 		border-bottom: 0;
-		font: 400 clamp(1.5rem, 2.6vw, 2.4rem) / 1.15 var(--font-serif);
+		padding: 1.6rem 0;
+		font: 400 clamp(1.5rem, 2.6vw, 2.35rem) / 1.15 var(--font-serif);
 		letter-spacing: -0.04em;
 	}
 	.talk .mono {
@@ -573,9 +746,39 @@
 		color: var(--blue);
 	}
 
+	@media (min-width: 900px) {
+		.bento-grid {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			gap: 1.1rem;
+		}
+		.bento-hero {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+			align-items: center;
+			gap: clamp(1.5rem, 3.5vw, 3.5rem);
+			padding: clamp(1.85rem, 3.2vw, 2.85rem);
+		}
+		.bento-clipper {
+			grid-column: span 7;
+		}
+		.bento-future {
+			grid-column: span 5;
+		}
+		.approach ol {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.1rem;
+		}
+	}
+
 	@media (max-width: 720px) {
 		.hero {
 			min-height: clamp(22rem, calc(64svh - 3.5rem), 34rem);
+		}
+		.hero :global(.hero-artifact) {
+			align-self: center;
+			width: clamp(11.5rem, 52vw, 15.5rem);
+			margin: 0.75rem 0 0.5rem;
 		}
 		.hero-name {
 			margin: 0 0 1.1rem;
@@ -584,43 +787,21 @@
 		.intro {
 			flex-direction: column;
 			align-items: start;
-			gap: 0.6rem;
+			gap: 1rem;
 			padding-bottom: 1.6rem;
 		}
-		.intro .mono {
+		.intro-meta {
+			align-items: flex-start;
 			text-align: left;
 		}
-		.feature {
-			grid-template-columns: 1fr;
-			gap: 1.6rem;
-			padding: 1.5rem;
-		}
-		.feature-copy h3 {
-			margin: 0.45rem 0;
-		}
-		.chat,
-		.shot {
-			rotate: none;
-		}
-		.shot {
-			padding: 0;
-		}
-		.feature.clipper {
-			grid-template-columns: 1fr;
-		}
-		.future,
-		.figures,
-		.approach ol {
+		.figures {
 			grid-template-columns: 1fr;
 		}
 		.approach {
-			padding-top: 2.6rem;
-		}
-		.future {
-			gap: 1.1rem;
+			padding-top: 2.8rem;
 		}
 		.about {
-			padding: 2.6rem 0;
+			padding: 2.8rem 0;
 		}
 	}
 </style>
