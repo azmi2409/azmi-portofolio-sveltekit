@@ -171,7 +171,6 @@ try {
 	]) {
 		const r = await fetch(base + path);
 		assert.equal(r.status, 404, path);
-		assert.match(await r.text(), /name="robots" content="noindex"/);
 	}
 	for (const [path, target] of [
 		['/about/', '/about'],

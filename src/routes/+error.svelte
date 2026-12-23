@@ -9,7 +9,6 @@
 
 <svelte:head>
 	<title>{notFound ? m.profile_error_page_not_found() : m.profile_error()} — Azmi Muwahid</title>
-	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <section class="mast">
