@@ -140,31 +140,13 @@
 					</a>
 				</p>
 			</div>
-			<figure class="preview-frame chat">
-				<figcaption class="panelhead">
-					<svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
-						<path d="M50.07 5.5 30.79 56h21L37.74 92.78A44.5 44.5 0 0 1 50.07 5.5Z" /><path
-							d="M49.93 94.5 69.21 44h-21l14.05-36.78A44.5 44.5 0 0 1 49.93 94.5Z"
-						/>
-					</svg>
-					<span class="mono">{m.profile_home_owner_chat()}</span>
-				</figcaption>
+			<figure class="preview-frame kilatbot-preview">
 				<div class="preview-media">
 					<img
-						class="chat-light"
-						src="/images/projects/kilatbot-chat-light.webp"
-						alt={m.profile_home_chat_alt()}
-						width="910"
-						height="800"
-						loading="lazy"
-						decoding="async"
-					/>
-					<img
-						class="chat-dark"
-						src="/images/projects/kilatbot-chat-dark.webp"
-						alt={m.profile_home_chat_alt()}
-						width="910"
-						height="800"
+						src="/images/projects/kilatbot.webp"
+						alt={m.profile_home_kilatbot_alt()}
+						width="1440"
+						height="720"
 						loading="lazy"
 						decoding="async"
 					/>
@@ -577,44 +559,10 @@
 		transition: transform 420ms var(--ease-out);
 	}
 
-	.chat {
-		background: #f7f8f2;
-		color: #1b211f;
-	}
-	.panelhead {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.7rem 1rem;
-		border-bottom: 1px solid #d7d9ce;
-		font-size: 0.72rem;
-	}
-	.bolt {
-		width: 1.2rem;
-		height: 1.2rem;
-		fill: currentColor;
-	}
-	.chat .preview-media img {
-		aspect-ratio: 16 / 9;
+	.kilatbot-preview .preview-media img {
+		aspect-ratio: 2 / 1;
 		object-fit: cover;
-		object-position: center 26%;
-	}
-	.chat .chat-dark {
-		display: none;
-	}
-	:global(.dark) .chat {
-		background: #171614;
-		color: #edece5;
-	}
-	:global(.dark) .panelhead {
-		border-color: #2f2d28;
-	}
-	:global(.dark) .chat .chat-light {
-		display: none;
-	}
-	:global(.dark) .chat .chat-dark {
-		display: block;
+		object-position: top;
 	}
 
 	.shot .preview-media img {

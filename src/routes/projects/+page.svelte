@@ -131,7 +131,8 @@
 		top: 50%;
 		right: 22%;
 		width: 15rem;
-		aspect-ratio: 16 / 10;
+		height: auto;
+		max-height: 10rem;
 		object-fit: cover;
 		object-position: top;
 		border: 1px solid var(--ink);
