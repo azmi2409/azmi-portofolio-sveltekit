@@ -207,28 +207,39 @@
 			</figure>
 		</article>
 
-		<article class="bento-tile bento-future">
+		<article class="bento-tile bento-lampblack">
 			<div class="tile-copy">
 				<div class="tile-meta mono">
-					<span class="tag-pill">03 · FutureLab</span>
-					<span class="tile-date">{m.profile_home_futurelab_date()}</span>
+					<span class="tag-pill">03 · {m.profile_home_lampblack_tag()}</span>
+					<span class="tile-date">2026</span>
 				</div>
-				<h3 class="tile-title future-title">
-					<img class="mark-img" src="/assets/marks/futurelab.webp" alt="" width="64" height="64" />
-					<span>{m.profile_home_futurelab_heading()}</span>
+				<h3 class="tile-title">
+					<span class="mark-badge lampblack-badge" aria-hidden="true">
+						<svg class="mark" viewBox="0 0 100 100">
+							<path d="M32 22h36l-6-8H38l-6 8Z" />
+							<path d="M30 26h40l-5 44H35l-5-44Zm12 10 3 24h10l3-24H42Z" fill-rule="evenodd" />
+							<rect x="33" y="74" width="34" height="8" rx="3" />
+							<rect x="44" y="84" width="12" height="6" rx="2" />
+						</svg>
+					</span>
+					<span>LampblackTD</span>
 				</h3>
+				<p class="tile-summary">{m.profile_home_lampblack_summary()}</p>
 				<p class="tile-links">
-					<a class="textbtn" href={href('/about#today')}>{m.profile_home_futurelab_more()}</a>
+					<a class="textbtn" href={href('/projects/lampblacktd')}>{m.profile_read_case_study()}</a>
+					<a class="textbtn" href="https://play.lampblack.web.id" target="_blank" rel="noreferrer">
+						play.lampblack.web.id ↗
+					</a>
 				</p>
 			</div>
-			<div class="future-visual">
-				<figure class="preview-frame future-preview">
+			<div class="lampblack-visual">
+				<figure class="preview-frame lampblack-preview">
 					<div class="preview-media">
 						<img
-							src="/images/projects/futurelab.webp"
-							alt={m.profile_home_futurelab_role()}
+							src="/images/projects/lampblacktd.webp"
+							alt={m.profile_home_lampblack_alt()}
 							width="1440"
-							height="900"
+							height="830"
 							loading="lazy"
 							decoding="async"
 						/>
@@ -236,12 +247,12 @@
 				</figure>
 				<dl class="figures">
 					<div>
-						<dt class="mono">{m.profile_home_cloud_infrastructure()}</dt>
-						<dd class="figure">AWS</dd>
+						<dt class="mono">{m.profile_home_lampblack_renderer()}</dt>
+						<dd class="figure">Three.js</dd>
 					</div>
 					<div>
-						<dt class="mono">{m.profile_home_mentoring_summaries()}</dt>
-						<dd class="figure">{m.profile_home_ai_agents()}</dd>
+						<dt class="mono">{m.profile_home_lampblack_multiplayer()}</dt>
+						<dd class="figure">Blood</dd>
 					</div>
 				</dl>
 			</div>
@@ -274,6 +285,11 @@
 	<h2 id="about-heading">{m.profile_home_about_heading()}</h2>
 	<p>
 		{m.profile_home_about_intro()}
+		<OrgLink org="rails" />, <OrgLink org="typescript" />{m.profile_home_about_and()}
+		<OrgLink org="go" />. {m.profile_home_about_alongside()}
+		<OrgLink org="futurelab" />
+		{m.profile_and()}
+		<OrgLink org="kilatbot" />, {m.profile_home_about_freelance()}
 		<OrgLink org="toptal" />
 		{m.profile_and()}
 		<OrgLink org="turing" />, {m.profile_home_about_previous()}
@@ -432,10 +448,10 @@
 			transparent 58%
 		);
 	}
-	.bento-future::before {
+	.bento-lampblack::before {
 		background: radial-gradient(
 			circle at 100% 0%,
-			color-mix(in srgb, #0ea5e9 7%, transparent),
+			color-mix(in srgb, #d97706 8%, transparent),
 			transparent 58%
 		);
 	}
@@ -491,11 +507,6 @@
 		font-size: clamp(2.45rem, 4.4vw, 4.1rem);
 		letter-spacing: -0.045em;
 	}
-	.tile-title.future-title {
-		align-items: flex-start;
-		font-size: clamp(1.65rem, 2.25vw, 2.15rem);
-		line-height: 1.12;
-	}
 
 	.mark-badge {
 		display: grid;
@@ -506,6 +517,11 @@
 		border-radius: 0.22em;
 		background: var(--blue-fill);
 		color: var(--blue-ink);
+	}
+	.lampblack-badge {
+		background: #1e1c1a;
+		color: #d4e69a;
+		border: 1px solid var(--hairline);
 	}
 	.mark-badge .mark {
 		width: 68%;
@@ -519,11 +535,6 @@
 		border-radius: 0.22em;
 		border: 1px solid var(--hairline);
 		object-fit: cover;
-	}
-	.future-title .mark-img {
-		margin-top: 0.12em;
-		width: 1.15em;
-		height: 1.15em;
 	}
 
 	.tile-summary {
@@ -618,15 +629,15 @@
 		font-size: 0.68rem;
 	}
 
-	.future-visual {
+	.lampblack-visual {
 		display: flex;
 		flex-direction: column;
 		gap: 0.9rem;
 	}
-	.future-preview .preview-media img {
+	.lampblack-preview .preview-media img {
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
-		object-position: top center;
+		object-position: center;
 	}
 	.figures {
 		display: grid;
@@ -762,7 +773,7 @@
 		.bento-clipper {
 			grid-column: span 7;
 		}
-		.bento-future {
+		.bento-lampblack {
 			grid-column: span 5;
 		}
 		.approach ol {
