@@ -17,7 +17,9 @@
 		armed = true;
 		const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
 		flip = box.left + 256 > document.documentElement.clientWidth;
-		below = box.top < 260;
+		const spaceAbove = box.top - 72;
+		const spaceBelow = window.innerHeight - box.bottom;
+		below = spaceAbove < 240 && spaceBelow > spaceAbove;
 	}
 </script>
 
