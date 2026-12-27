@@ -8,7 +8,7 @@ import { m } from '#lib/paraglide/messages.js';
 export interface Org {
 	name: string;
 	href: string;
-	mark?: string | 'kilat';
+	mark?: string | 'kilat' | 'rails' | 'typescript' | 'go';
 	/** Hover card: a homepage screenshot (480×300) and one line about the company. */
 	preview?: { image: string; line: () => string };
 }
@@ -54,7 +54,10 @@ export const orgs = {
 		href: 'https://www.ipb.ac.id',
 		mark: '/assets/marks/ipb.webp'
 	},
-	embreo: { name: 'Embreo', href: 'https://embreo.global', mark: '/assets/marks/embreo.webp' }
+	embreo: { name: 'Embreo', href: 'https://embreo.global', mark: '/assets/marks/embreo.webp' },
+	rails: { name: 'Rails', href: 'https://rubyonrails.org', mark: 'rails' },
+	typescript: { name: 'TypeScript', href: 'https://www.typescriptlang.org', mark: 'typescript' },
+	go: { name: 'Go', href: 'https://go.dev', mark: 'go' }
 } satisfies Record<string, Org>;
 
 export type OrgKey = keyof typeof orgs;
