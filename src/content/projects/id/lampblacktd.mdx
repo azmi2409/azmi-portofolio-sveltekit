@@ -1,0 +1,38 @@
+---
+sourceHash: '9dc04f18ca12'
+role: 'Desainer / Engineer'
+ownership:
+  - 'Membangun mesin simulasi deterministik 20 tick per detik, lawan AI, serta mode Full 25 gelombang dan Quick 15 gelombang dalam JavaScript murni.'
+  - 'Membangun server pertandingan multipemain daring dengan bahasa Blood, mencakup implementasi WebSocket khusus, lobi berkode ruang, pengurutan langkah, rekoneksi, dan pemeriksaan sidik jari desinkronisasi.'
+  - 'Membangun renderer Three.js tanpa berkas gambar dengan material noise prosedural, petarung hasil mesh lunak, refleksi planar, kaustik, dan kabut volumetrik.'
+type: 'Gim pertahanan jalur 3D di peramban'
+status: 'Aktif'
+summary: 'Gim pertahanan jalur 3D bernuansa gelap di peramban dengan renderer prosedural Three.js, simulasi deterministik, dan server pertandingan multipemain daring yang ditulis dalam bahasa Blood.'
+outcome: 'Berjalan langsung di peramban tanpa tahap build frontend atau berkas gambar—mendukung pertandingan solo maupun 2–4 pemain berkode ruang melalui backend WebSocket Blood khusus, sinergi pecahan elemen, dan adegan bos.'
+coverAlt: 'Layar judul LampblackTD yang menampilkan empat kaum yang dapat dimainkan di samping atap basah hujan, gerbang tol, dan lampu menyala di bawah langit merah.'
+coverCaption: 'Layar judul LampblackTD di play.lampblack.web.id.'
+---
+
+## Konsep
+
+Di LampblackTD, jaringan yang menjalankan kota terbangun dan mematikan matahari. Orc (Kiln Union), elf (Vitrine), manusia (Night Shift), dan undead (The Overdue) mempertahankan atap berdampingan dari gelombang robot yang datang melalui gerbang tol demi lampu terakhir. Bermainlah solo bersama sekutu AI melawan dua rival AI—atau berbagi pertandingan daring bersama 2–4 teman lewat kode ruang—dalam mode **Full** (25 gelombang) atau **Quick** (15 gelombang), yang berlanjut ke babak sudden death jika kedua lampu bertahan melewati gelombang terakhir.
+
+## Solusi
+
+[LampblackTD](https://play.lampblack.web.id) memadukan klien JavaScript murni + Three.js tanpa tahap build dengan server pertandingan multipemain ringan yang ditulis dalam bahasa [Blood](https://github.com/anomalyco/blood).
+
+- **Backend multipemain Blood.** Server pertandingan (`rooms.blood`, `ws.blood`, `main.blood`) ditulis dalam Blood, termasuk lapisan WebSocket sisi server yang dibangun sendiri. Server ini mengelola lobi berkode ruang, menampung 2–4 pemain (dengan AI mengisi kursi kosong), mengurutkan perintah pemain, menyiarkan waktu pertandingan, menangani rekoneksi lewat kunci kursi, dan mengalihkan kursi yang terputus ke AI setelah jeda 30 detik—tanpa akun atau basis data.
+- **Simulasi lockstep deterministik.** `sim.js` menyimpan seluruh pertandingan dalam satu state JSON yang melangkah 20 tick per detik melalui `Sim.command` dan `Sim.step`. Karena server tidak memuat aturan gim dan hanya mengurutkan langkah, setiap peramban menjalankan simulasi deterministik yang sama dan membandingkan sidik jari tiap gelombang untuk mendeteksi desinkronisasi.
+- **Rendering 3D prosedural.** Tidak ada berkas gambar di dalam gim. Tiga peta noise berulang mengemas data normal, roughness, dan tone untuk beton, logam, dan kulit. Petarung dibentuk dari bidang lunak menjadi mesh dengan bayangan lipatan yang dipanggang, sementara refleksi planar, kaustik, hujan, tumpahan oli, kabut volumetrik, dan pemetaan nada filmik ACES menyelesaikan tampilan akhir.
+- **Performa adaptif.** Saat kecepatan bingkai menurun di perangkat yang lebih lambat, renderer menurunkan resolusi terlebih dahulu, lalu mematikan refleksi, ambient occlusion, kabut, dan bayangan satu per satu.
+- **Kedalaman taktis & audio.** Enam elemen yang saling mengungguli (Fire, Leaf, Air, Rock, Thunder, Water), pecahan bos permanen yang terikat pada peran unit, jalur cabang level 3, pompa oli, penyerang rival, serta audio bertahap dengan cadangan sintesis Web Audio menjaga setiap pertandingan tetap bervariasi.
+
+## Keputusan teknis
+
+- Menjaga server pertandingan Blood tetap agnostik terhadap aturan gim (`rooms.blood` dipisahkan dari soket dan berkas agar dapat diuji unit) sehingga seluruh aturan hidup di satu tempat (`sim.js`) dan setiap peramban tetap sinkron lewat log perintah berurutan serta sidik jari gelombang.
+- Memisahkan simulasi (`sim.js`, `ai.js`) secara ketat dari rendering (`world.js`, `view.js`, `wet.js`, `reel.js`, `light.js`) agar lapisan visual hanya membaca state tanpa mengubah aturan pertandingan.
+- Menjaga agar frontend bebas dependensi build dan berkas tekstur, disajikan di belakang Caddy berdampingan dengan biner server Blood yang dikompilasi.
+
+## Mainkan & sumber
+
+Mainkan langsung di peramban melalui [play.lampblack.web.id](https://play.lampblack.web.id) atau telaah kode sumbernya di [github.com/azmi2409/LampBlackTD](https://github.com/azmi2409/LampBlackTD).

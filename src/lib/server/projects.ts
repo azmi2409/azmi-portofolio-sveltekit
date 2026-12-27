@@ -81,6 +81,7 @@ const projectLastmod: Record<string, string> = {
 	jamboard: '2026-12-12',
 	'kilat-artifact': '2026-12-12',
 	kilatbot: '2026-12-14',
+	lampblacktd: '2026-12-27',
 	'pocketbase-ruby': '2026-12-14',
 	'portfolio-content-system': '2026-12-14',
 	'rails-ai-gateway': '2026-09-27',
