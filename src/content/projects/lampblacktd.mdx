@@ -1,0 +1,47 @@
+---
+name: LampblackTD
+published: true
+featured: true
+year: '2026'
+role: Designer / Engineer
+ownership:
+  - Built a deterministic 20-tick simulation engine, AI rivals, and 25-wave Full and 15-wave Quick modes in vanilla JavaScript.
+  - Built a zero-texture Three.js renderer with procedural noise materials, clay-meshed fighters, planar reflections, caustics, and volumetric fog.
+  - Designed four playable peoples, six-element shard synergies, level-3 upgrade paths, boss intro scenes, and browser audio with synthesized fallbacks.
+type: 3D browser lane defense game
+category: Web App
+status: Live
+stack: [Three.js, JavaScript, WebGL, Web Audio, GLSL]
+summary: A dark 3D lane defense game for the browser built with Three.js, procedural materials, deterministic simulation, and four playable peoples.
+outcome: Runs directly in the browser with no build step or image files—delivering 25-wave and 15-wave matches, elemental shard synergies, boss scenes, and automatic browser saves.
+cover: /images/projects/lampblacktd.webp
+coverAlt: LampblackTD title screen showing the four playable peoples beside rain-soaked rooftops, tollgates, and glowing lamps under a red sky.
+coverCaption: Title screen of LampblackTD at play.lampblack.web.id.
+liveUrl: https://play.lampblack.web.id
+githubUrl: https://github.com/azmi2409/LampBlackTD
+sortOrder: 2
+---
+
+## The concept
+
+In LampblackTD, the network that ran the city woke up and switched off the sun. Orcs (Kiln Union), elves (Vitrine), humans (Night Shift), and undead (The Overdue) hold adjacent rooftops against waves of robots coming through the tollgates for the last lamps. You play alongside an AI ally against two AI rivals across **Full** (25 waves) or **Quick** (15 waves) matches, ending in sudden death if both lamps survive the final wave.
+
+## The solution
+
+[LampblackTD](https://play.lampblack.web.id) ships as plain HTML and vanilla JavaScript with no build step and no image assets. Every surface, character, lighting pass, and weather effect is generated at startup in the browser on top of Three.js.
+
+- **Deterministic simulation.** `sim.js` holds the entire match in one JSON state stepped at 20 ticks per second through `Sim.command` and `Sim.step`, so the same seed reproduces the same match and AI players use the exact same command interface as a human player.
+- **Procedural 3D rendering.** Three tiling noise maps pack normal, roughness, and tone data for concrete, metal, and skin. Fighters are sculpted from metaball-style soft shapes into meshes with baked fold shading, while planar reflections, caustics, rain, oil spills, volumetric fog, and ACES filmic tone mapping finish the scene.
+- **Adaptive performance.** When frame pacing drops on slower devices, the renderer scales resolution first, then steps down reflections, ambient occlusion, fog, and shadows one pass at a time.
+- **Tactical depth.** Six counter-matching elements (Fire, Leaf, Air, Rock, Thunder, Water), permanent boss shards bound to unit jobs, branching level-3 paths for special fighters, oil pumps, and rival raiders create varied builds every match.
+- **Audio with graceful fallback.** Voice lines, battle music, boss scene audio, and sound effects load progressively and fall back to Web Audio synthesis if a file has not finished arriving.
+
+## Technical decisions
+
+- Separate simulation (`sim.js`, `ai.js`) strictly from rendering (`world.js`, `view.js`, `wet.js`, `reel.js`, `light.js`) so the visual layer reads state without mutating match rules—leaving a clean path to multiplayer on a shared host.
+- Keep zero build dependencies and zero texture files so the game loads fast, stays easy to inspect, and runs from any static file server.
+- Persist match progress between waves in browser storage with backwards-compatible save migration across balance and feature updates.
+
+## Play & source
+
+Play in your browser at [play.lampblack.web.id](https://play.lampblack.web.id) or inspect the source at [github.com/azmi2409/LampBlackTD](https://github.com/azmi2409/LampBlackTD).

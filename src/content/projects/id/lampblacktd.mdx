@@ -1,0 +1,38 @@
+---
+sourceHash: '1e3a3056c3ef'
+role: 'Desainer / Engineer'
+ownership:
+  - 'Membangun mesin simulasi deterministik 20 tick per detik, lawan AI, serta mode Full 25 gelombang dan Quick 15 gelombang dalam JavaScript murni.'
+  - 'Membangun renderer Three.js tanpa berkas gambar dengan material noise prosedural, petarung hasil mesh lunak, refleksi planar, kaustik, dan kabut volumetrik.'
+  - 'Merancang empat kaum yang dapat dimainkan, sinergi pecahan elemen, jalur peningkatan level 3, adegan bos, serta audio peramban dengan cadangan sintesis.'
+type: 'Gim pertahanan jalur 3D di peramban'
+status: 'Aktif'
+summary: 'Gim pertahanan jalur 3D bernuansa gelap di peramban yang dibangun dengan Three.js, material prosedural, simulasi deterministik, dan empat kaum yang dapat dimainkan.'
+outcome: 'Berjalan langsung di peramban tanpa tahap build atau berkas gambar—menghadirkan pertandingan 25 dan 15 gelombang, sinergi pecahan elemen, adegan bos, serta penyimpanan otomatis di peramban.'
+coverAlt: 'Layar judul LampblackTD yang menampilkan empat kaum yang dapat dimainkan di samping atap basah hujan, gerbang tol, dan lampu menyala di bawah langit merah.'
+coverCaption: 'Layar judul LampblackTD di play.lampblack.web.id.'
+---
+
+## Konsep
+
+Di LampblackTD, jaringan yang menjalankan kota terbangun dan mematikan matahari. Orc (Kiln Union), elf (Vitrine), manusia (Night Shift), dan undead (The Overdue) mempertahankan atap berdampingan dari gelombang robot yang datang melalui gerbang tol demi lampu terakhir. Anda bermain bersama sekutu AI melawan dua rival AI dalam pertandingan **Full** (25 gelombang) atau **Quick** (15 gelombang), yang berlanjut ke babak sudden death jika kedua lampu bertahan melewati gelombang terakhir.
+
+## Solusi
+
+[LampblackTD](https://play.lampblack.web.id) berjalan sebagai HTML dan JavaScript murni tanpa tahap build dan tanpa aset gambar. Setiap permukaan, karakter, pencahayaan, dan efek cuaca dihasilkan saat awal muat di peramban di atas Three.js.
+
+- **Simulasi deterministik.** `sim.js` menyimpan seluruh pertandingan dalam satu state JSON yang melangkah 20 tick per detik melalui `Sim.command` dan `Sim.step`, sehingga seed yang sama menghasilkan pertandingan yang sama dan pemain AI menggunakan antarmuka perintah yang persis sama dengan pemain manusia.
+- **Rendering 3D prosedural.** Tiga peta noise berulang mengemas data normal, roughness, dan tone untuk beton, logam, dan kulit. Petarung dibentuk dari bidang lunak menjadi mesh dengan bayangan lipatan yang dipanggang, sementara refleksi planar, kaustik, hujan, tumpahan oli, kabut volumetrik, dan pemetaan nada filmik ACES menyelesaikan tampilan akhir.
+- **Performa adaptif.** Saat kecepatan bingkai menurun di perangkat yang lebih lambat, renderer menurunkan resolusi terlebih dahulu, lalu mematikan refleksi, ambient occlusion, kabut, dan bayangan satu per satu.
+- **Kedalaman taktis.** Enam elemen yang saling mengungguli (Fire, Leaf, Air, Rock, Thunder, Water), pecahan bos permanen yang terikat pada peran unit, jalur cabang level 3 untuk petarung khusus, pompa oli, serta penyerang rival menciptakan variasi strategi di setiap pertandingan.
+- **Audio dengan cadangan halus.** Sulih suara, musik pertempuran, audio adegan bos, dan efek suara dimuat secara bertahap dan beralih ke sintesis Web Audio jika berkas belum selesai diunduh.
+
+## Keputusan teknis
+
+- Memisahkan simulasi (`sim.js`, `ai.js`) secara ketat dari rendering (`world.js`, `view.js`, `wet.js`, `reel.js`, `light.js`) agar lapisan visual hanya membaca state tanpa mengubah aturan pertandingan—menyisakan jalur yang bersih menuju multipemain di satu host bersama.
+- Menjaga agar proyek bebas dependensi build dan berkas tekstur sehingga gim dimuat cepat, mudah ditelaah, dan dapat dijalankan dari server berkas statis mana pun.
+- Menyimpan progres pertandingan antar-gelombang di penyimpanan peramban dengan migrasi data simpanan yang tetap kompatibel dengan pembaruan keseimbangan dan fitur.
+
+## Mainkan & sumber
+
+Mainkan langsung di peramban melalui [play.lampblack.web.id](https://play.lampblack.web.id) atau telaah kode sumbernya di [github.com/azmi2409/LampBlackTD](https://github.com/azmi2409/LampBlackTD).
