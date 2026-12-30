@@ -25,7 +25,7 @@ export const orgs = {
 	},
 	kilatbot: {
 		name: 'KilatBot',
-		href: 'https://kilat.host',
+		href: 'https://kilatbot.com',
 		mark: 'kilat',
 		preview: {
 			image: '/assets/previews/kilatbot.webp',
@@ -41,7 +41,7 @@ export const orgs = {
 			line: () => m.shared_org_aiclipper()
 		}
 	},
-	kilatinovasi: { name: 'PT Kilat Inovasi Cerdas', href: 'https://kilat.host', mark: 'kilat' },
+	kilatinovasi: { name: 'PT Kilat Inovasi Cerdas', href: 'https://kilatbot.com', mark: 'kilat' },
 	automa8e: {
 		name: 'Automa8e',
 		href: 'https://automa8e.com/sg',

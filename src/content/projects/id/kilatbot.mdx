@@ -1,5 +1,5 @@
 ---
-sourceHash: '5526a3ece76a'
+sourceHash: '4a175b3914c6'
 role: Pendiri & Engineer Full-Stack
 ownership:
   - Mendirikan KilatBot pada 2026 dan memimpin produk serta pengembangannya melalui PT Kilat Inovasi Cerdas.
@@ -19,31 +19,31 @@ Agen AI saja belum membentuk alur kerja bisnis yang lengkap. Seseorang tetap har
 
 ## Peran saya
 
-Saya mendirikan KilatBot dan memimpin produk serta pengembangannya melalui PT Kilat Inovasi Cerdas. Saya membangun platform Rails yang menaungi eksekusi agen, gateway Kilat AI, alat MCP dengan cakupan izin, dan pembayaran. [Halaman perusahaan yang terbuka untuk publik](https://kilat.host/about) mencantumkan peran saya sebagai pendiri serta pustaka pembayaran QRIS dan USDT bersumber terbuka yang digunakan platform.
+Saya mendirikan KilatBot dan memimpin produk serta pengembangannya melalui PT Kilat Inovasi Cerdas. Saya membangun platform Rails yang menaungi eksekusi agen, gateway Kilat AI, alat MCP dengan cakupan izin, dan pembayaran. [Halaman perusahaan yang terbuka untuk publik](https://kilatbot.com/about) mencantumkan peran saya sebagai pendiri serta pustaka pembayaran QRIS dan USDT bersumber terbuka yang digunakan platform.
 
-[KilatBot berada di kilat.host](https://kilat.host); kilatbot.com mengalihkan pengunjung ke situs produk resmi tersebut. Studi kasus ini membahas tanggung jawab rekayasa dan kompromi teknis, bukan salinan kedua dokumentasi produk.
+[KilatBot berada di kilatbot.com](https://kilatbot.com); kilat.host sekarang mengalihkan pengunjung ke situs produk resmi tersebut. Studi kasus ini membahas tanggung jawab rekayasa dan kompromi teknis, bukan salinan kedua dokumentasi produk.
 
 ## Keputusan dan kompromi rekayasa
 
 ### Eksekusi terkelola, dengan batas kapasitas
 
-Setiap agen memiliki persona, memori, berkas, jadwal, dan kanalnya sendiri. Agen tidur saat tidak aktif dan bangun ketika ada pesan atau tugas terjadwal, sambil mempertahankan konteksnya. Ini mengurangi pekerjaan infrastruktur yang harus dilakukan pemilik, tetapi proses memulai tetap bergantung pada kapasitas yang tersedia. Layanan terkelola tidak menghilangkan latensi model maupun waktu eksekusi alat. [Gambaran arsitektur publik](https://kilat.host/docs) menjelaskan siklus hidup tersebut dan tanggung jawab platform dalam menempatkan agen.
+Setiap agen memiliki persona, memori, berkas, jadwal, dan kanalnya sendiri. Agen tidur saat tidak aktif dan bangun ketika ada pesan atau tugas terjadwal, sambil mempertahankan konteksnya. Ini mengurangi pekerjaan infrastruktur yang harus dilakukan pemilik, tetapi proses memulai tetap bergantung pada kapasitas yang tersedia. Layanan terkelola tidak menghilangkan latensi model maupun waktu eksekusi alat. [Gambaran arsitektur publik](https://kilatbot.com/docs) menjelaskan siklus hidup tersebut dan tanggung jawab platform dalam menempatkan agen.
 
 ### Kendali pemilik, bukan otonomi tanpa batas
 
-Produk ini memisahkan penggunaan alat berisiko rendah dari perintah yang membutuhkan persetujuan pemilik. Pengambilalihan peramban memungkinkan pemilik menyelesaikan proses masuk atau pembayaran sendiri, lalu menyerahkan kendali kembali. Kendali ini menambah interaksi pada beberapa tugas, tetapi menjaga tindakan berdampak tetap terlihat, alih-alih menganggap setiap pemanggilan alat aman. [Gambaran umum agen](https://kilat.host/agent) menampilkan alur persetujuan dan penggunaan peramban.
+Produk ini memisahkan penggunaan alat berisiko rendah dari perintah yang membutuhkan persetujuan pemilik. Pengambilalihan peramban memungkinkan pemilik menyelesaikan proses masuk atau pembayaran sendiri, lalu menyerahkan kendali kembali. Kendali ini menambah interaksi pada beberapa tugas, tetapi menjaga tindakan berdampak tetap terlihat, alih-alih menganggap setiap pemanggilan alat aman. [Gambaran umum agen](https://kilatbot.com/agent) menampilkan alur persetujuan dan penggunaan peramban.
 
 ### Akses model di balik alur kerja
 
-Kilat AI menyediakan akses model terkelola; sebagai alternatif, pemilik dapat memasukkan kunci API dari penyedia yang didukung. Dengan demikian, pengaturan model terpisah dari tugas bisnis agen. Komprominya tetap jelas: akses terkelola menggunakan kredit paket, sedangkan penggunaan kunci sendiri ditagih oleh penyedianya. Kedua jalur tetap memiliki biaya penggunaan model dan batas penyedia. Lihat [gambaran umum platform](https://kilat.host/docs).
+Kilat AI menyediakan akses model terkelola; sebagai alternatif, pemilik dapat memasukkan kunci API dari penyedia yang didukung. Dengan demikian, pengaturan model terpisah dari tugas bisnis agen. Komprominya tetap jelas: akses terkelola menggunakan kredit paket, sedangkan penggunaan kunci sendiri ditagih oleh penyedianya. Kedua jalur tetap memiliki biaya penggunaan model dan batas penyedia. Lihat [gambaran umum platform](https://kilatbot.com/docs).
 
 ### Alat dengan cakupan izin, bukan dasbor paralel
 
-KilatBot MCP menghubungkan asisten dengan operasi agen dan publikasi. Pembelian tetap dilakukan melalui dasbor, sehingga tindakan penagihan terpisah dari antarmuka alat asisten. Dengan ini, asisten eksternal dapat bekerja dengan platform tanpa menjadikan setiap tindakan dasbor sebagai alat. [Dokumentasi MCP publik](https://kilat.host/docs/mcp) menjelaskan antarmuka saat ini.
+KilatBot MCP menghubungkan asisten dengan operasi agen dan publikasi. Pembelian tetap dilakukan melalui dasbor, sehingga tindakan penagihan terpisah dari antarmuka alat asisten. Dengan ini, asisten eksternal dapat bekerja dengan platform tanpa menjadikan setiap tindakan dasbor sebagai alat. [Dokumentasi MCP publik](https://kilatbot.com/docs/mcp) menjelaskan antarmuka saat ini.
 
 ### Pembayaran lokal sebagai bagian dari rekayasa produk
 
-Pelanggan Indonesia dapat mengisi Saldo melalui transfer bank atau QRIS, sementara penagihan kartu internasional menggunakan dolar AS. Mendukung kedua jalur menjadikan status pembayaran dan perilaku perpanjangan bagian dari aplikasi, bukan sekadar halaman pembayaran. [Dokumentasi penagihan](https://kilat.host/docs/billing-and-support) menjadi rujukan untuk aturan pembayaran dan perpanjangan terkini.
+Pelanggan Indonesia dapat mengisi Saldo melalui transfer bank atau QRIS, sementara penagihan kartu internasional menggunakan dolar AS. Mendukung kedua jalur menjadikan status pembayaran dan perilaku perpanjangan bagian dari aplikasi, bukan sekadar halaman pembayaran. [Dokumentasi penagihan](https://kilatbot.com/docs/billing-and-support) menjadi rujukan untuk aturan pembayaran dan perpanjangan terkini.
 
 ## Hal yang ditunjukkan studi kasus ini
 
@@ -53,6 +53,6 @@ Untuk kode di balik pembayaran lokal, lihat [pustaka QRIS saya](/id/proyek/indon
 
 ## Informasi produk terkini
 
-Paket, kredit, kapasitas, integrasi, dan ketersediaan beta dapat berubah. Gunakan [harga terkini](https://kilat.host/pricing), [dokumentasi](https://kilat.host/docs), dan [status layanan](https://kilat.host/status), bukan menjadikan portofolio ini sebagai materi dukungan produk.
+Paket, kredit, kapasitas, integrasi, dan ketersediaan beta dapat berubah. Gunakan [harga terkini](https://kilatbot.com/pricing), [dokumentasi](https://kilatbot.com/docs), dan [status layanan](https://kilatbot.com/status), bukan menjadikan portofolio ini sebagai materi dukungan produk.
 
 Untuk bantuan menerapkan pola rekayasa ini pada aplikasi atau alur kerja yang sudah ada, lihat [layanan konsultasi](/id/layanan).

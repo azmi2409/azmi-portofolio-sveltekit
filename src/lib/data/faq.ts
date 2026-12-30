@@ -34,7 +34,7 @@ export function faqItems(): FaqItem[] {
 				{ text: m.shared_faq_evidence_decisions() },
 				{ text: m.shared_faq_github(), href: 'https://github.com/azmi2409' },
 				{ text: m.shared_faq_evidence_founder() },
-				{ text: m.shared_faq_company_page(), href: 'https://kilat.host/about' },
+				{ text: m.shared_faq_company_page(), href: 'https://kilatbot.com/about' },
 				{ text: '.' }
 			]
 		},
@@ -44,7 +44,7 @@ export function faqItems(): FaqItem[] {
 				{ text: m.shared_faq_role_start() },
 				{ text: m.shared_faq_kilatbot_case_study(), href: href('/projects/kilatbot') },
 				{ text: m.shared_faq_role_tradeoffs() },
-				{ text: 'kilat.host', href: 'https://kilat.host' },
+				{ text: 'kilatbot.com', href: 'https://kilatbot.com' },
 				{ text: m.shared_faq_role_redirect() }
 			]
 		},
@@ -72,7 +72,7 @@ export function faqItems(): FaqItem[] {
 				{ text: m.shared_faq_contact_or() },
 				{ text: m.shared_faq_contact_page(), href: href('/contact') },
 				{ text: m.shared_faq_contact_support() },
-				{ text: m.shared_faq_support_contact(), href: 'https://kilat.host/contact' },
+				{ text: m.shared_faq_support_contact(), href: 'https://kilatbot.com/contact' },
 				{ text: '.' }
 			]
 		}

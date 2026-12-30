@@ -194,7 +194,7 @@
 	"shared_faq_role_start": "Azmi mendirikan KilatBot dan memimpin pengembangannya melalui PT Kilat Inovasi Cerdas. KilatBot adalah layanan agen AI terkelola untuk bisnis, dengan percakapan melalui web dan Telegram. ",
 	"shared_faq_kilatbot_case_study": "Studi kasus KilatBot",
 	"shared_faq_role_tradeoffs": " membahas pekerjaan teknisnya serta kompromi antara infrastruktur terkelola, otonomi agen, dan kendali pemilik. Informasi produk terkini tersedia di ",
-	"shared_faq_role_redirect": "; kilatbot.com mengarah ke situs tersebut.",
+	"shared_faq_role_redirect": "; kilat.host sekarang mengarah ke situs tersebut.",
 	"shared_faq_automation_question": "Bagaimana pendekatannya terhadap otomasi AI?",
 	"shared_faq_automation_answer": "Studi kasus KilatBot menunjukkan pendekatannya: mempertahankan konteks antartugas, menghubungkan alat dengan izin yang jelas, dan memastikan tindakan berisiko tetap memerlukan persetujuan pemilik. Eksekusi terkelola mengurangi pekerjaan administrasi server, tetapi biaya model, kapasitas, dan peninjauan manusia tetap penting. Baca ",
 	"shared_faq_tradeoffs": "kompromi teknisnya",

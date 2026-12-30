@@ -135,8 +135,8 @@
 				<p class="tile-summary">{m.profile_home_kilatbot_summary()}</p>
 				<p class="tile-links">
 					<a class="textbtn" href={href('/projects/kilatbot')}>{m.profile_read_case_study()}</a>
-					<a class="textbtn" href="https://kilat.host" target="_blank" rel="noreferrer">
-						kilat.host ↗
+					<a class="textbtn" href="https://kilatbot.com" target="_blank" rel="noreferrer">
+						kilatbot.com ↗
 					</a>
 				</p>
 			</div>

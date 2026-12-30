@@ -2,8 +2,8 @@
 export const SITE = 'https://azmi.web.id';
 export const PERSON_ID = `${SITE}/#person`;
 export const WEBSITE_ID = `${SITE}/#website`;
-/** kilat.host publishes this Organization node; reusing its id joins both sites' graphs. */
-export const KILAT_ORG_ID = 'https://kilat.host/#organization';
+/** kilatbot.com publishes this Organization node; reusing its id joins both sites' graphs. */
+export const KILAT_ORG_ID = 'https://kilatbot.com/#organization';
 
 export const personRef = { '@id': PERSON_ID };
 
