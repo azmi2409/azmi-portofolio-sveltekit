@@ -115,7 +115,7 @@
 		'@id': KILAT_ORG_ID,
 		name: 'PT Kilat Inovasi Cerdas',
 		alternateName: ['KilatBot', 'KilatHost'],
-		url: 'https://kilat.host',
+		url: 'https://kilatbot.com',
 		email: 'support@kilat.host',
 		foundingDate: '2026',
 		description: m.entity_org(),

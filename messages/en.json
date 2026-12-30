@@ -194,7 +194,7 @@
 	"shared_faq_role_start": "Azmi founded KilatBot and leads its development through PT Kilat Inovasi Cerdas. KilatBot is a managed AI agent service for businesses, with web and Telegram chat. The ",
 	"shared_faq_kilatbot_case_study": "KilatBot case study",
 	"shared_faq_role_tradeoffs": " covers his engineering work and the tradeoffs between managed infrastructure, agent autonomy, and owner control. Current product details live at ",
-	"shared_faq_role_redirect": "; kilatbot.com redirects there.",
+	"shared_faq_role_redirect": "; kilat.host now redirects there.",
 	"shared_faq_automation_question": "How does he approach AI automation?",
 	"shared_faq_automation_answer": "The KilatBot case study shows the approach: keep context across tasks, connect tools with explicit permissions, and leave risky actions subject to owner approval. Managed execution reduces server administration, but model costs, capacity, and human review still matter. Read the ",
 	"shared_faq_tradeoffs": "engineering tradeoffs",

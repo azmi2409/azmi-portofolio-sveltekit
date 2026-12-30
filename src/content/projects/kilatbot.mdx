@@ -17,7 +17,7 @@ outcome: A managed agent workspace brings web and Telegram chat, persistent cont
 cover: /images/projects/kilatbot.webp
 coverAlt: KilatBot homepage with the headline "Give your AI agent one job you do every week." beside the KilatBot mascot.
 coverCaption: Captured from kilat.host in December 2026.
-liveUrl: https://kilat.host
+liveUrl: https://kilatbot.com
 sortOrder: 0
 ---
 
@@ -27,31 +27,31 @@ An AI agent is not a complete business workflow. Someone still has to run it, re
 
 ## My role
 
-I founded KilatBot and lead its product and engineering through PT Kilat Inovasi Cerdas. I built the Rails platform around agent execution, the Kilat AI gateway, permission-scoped MCP tools, and payments. The [public company page](https://kilat.host/about) identifies my founder role and the open-source QRIS and USDT payment libraries used by the platform.
+I founded KilatBot and lead its product and engineering through PT Kilat Inovasi Cerdas. I built the Rails platform around agent execution, the Kilat AI gateway, permission-scoped MCP tools, and payments. The [public company page](https://kilatbot.com/about) identifies my founder role and the open-source QRIS and USDT payment libraries used by the platform.
 
-[KilatBot lives at kilat.host](https://kilat.host); kilatbot.com redirects to that canonical product site. This case study covers engineering ownership and tradeoffs, not a second copy of the product documentation.
+[KilatBot lives at kilatbot.com](https://kilatbot.com); kilat.host now redirects to that canonical product site. This case study covers engineering ownership and tradeoffs, not a second copy of the product documentation.
 
 ## Engineering decisions and tradeoffs
 
 ### Managed execution, with a capacity boundary
 
-Each agent has its own persona, memory, files, schedules, and channels. Agents sleep when idle and wake for a message or scheduled task, retaining their context. This reduces the infrastructure work an owner has to do, but startup still depends on available capacity. A managed service does not remove model latency or tool execution time. The [public architecture overview](https://kilat.host/docs) describes that lifecycle and the platform’s placement responsibilities.
+Each agent has its own persona, memory, files, schedules, and channels. Agents sleep when idle and wake for a message or scheduled task, retaining their context. This reduces the infrastructure work an owner has to do, but startup still depends on available capacity. A managed service does not remove model latency or tool execution time. The [public architecture overview](https://kilatbot.com/docs) describes that lifecycle and the platform’s placement responsibilities.
 
 ### Owner control instead of unrestricted autonomy
 
-The product separates low-risk tool use from commands that need owner approval. Browser takeover lets an owner complete a sign-in or payment themselves, then hand control back. These controls add interaction to some tasks, but keep consequential actions visible rather than treating every tool call as safe. The [agent overview](https://kilat.host/agent) shows the approval and browser workflows.
+The product separates low-risk tool use from commands that need owner approval. Browser takeover lets an owner complete a sign-in or payment themselves, then hand control back. These controls add interaction to some tasks, but keep consequential actions visible rather than treating every tool call as safe. The [agent overview](https://kilatbot.com/agent) shows the approval and browser workflows.
 
 ### Model access behind the workflow
 
-Kilat AI provides managed model access; owners can instead supply a supported provider key. This keeps model setup separate from the agent’s business task. The tradeoff remains explicit: managed access uses the plan’s credits, while a supplied key is billed by its provider. Neither route removes model usage costs or provider limits. See the [platform overview](https://kilat.host/docs).
+Kilat AI provides managed model access; owners can instead supply a supported provider key. This keeps model setup separate from the agent’s business task. The tradeoff remains explicit: managed access uses the plan’s credits, while a supplied key is billed by its provider. Neither route removes model usage costs or provider limits. See the [platform overview](https://kilatbot.com/docs).
 
 ### Permission-scoped tools, not a parallel dashboard
 
-KilatBot MCP connects assistants to agent operations and publishing. Purchases remain in the dashboard, keeping billing actions separate from the assistant’s tool interface. This gives external assistants a way to work with the platform without exposing every dashboard action as a tool. The [public MCP documentation](https://kilat.host/docs/mcp) covers the current interface.
+KilatBot MCP connects assistants to agent operations and publishing. Purchases remain in the dashboard, keeping billing actions separate from the assistant’s tool interface. This gives external assistants a way to work with the platform without exposing every dashboard action as a tool. The [public MCP documentation](https://kilatbot.com/docs/mcp) covers the current interface.
 
 ### Local payments as part of product engineering
 
-Indonesian customers can fund their Balance through bank transfer or QRIS, while international card billing uses US dollars. Supporting both paths makes payment state and renewal behavior part of the application, not just a checkout page. The [billing documentation](https://kilat.host/docs/billing-and-support) is the source for current payment and renewal rules.
+Indonesian customers can fund their Balance through bank transfer or QRIS, while international card billing uses US dollars. Supporting both paths makes payment state and renewal behavior part of the application, not just a checkout page. The [billing documentation](https://kilatbot.com/docs/billing-and-support) is the source for current payment and renewal rules.
 
 ## What this case study demonstrates
 
@@ -61,6 +61,6 @@ For the code behind local payments, see my [QRIS libraries](/projects/indonesian
 
 ## Current product information
 
-Plans, credits, capacity, integrations, and beta availability can change. Use [current pricing](https://kilat.host/pricing), [documentation](https://kilat.host/docs), and [service status](https://kilat.host/status) rather than treating this portfolio as product support material.
+Plans, credits, capacity, integrations, and beta availability can change. Use [current pricing](https://kilatbot.com/pricing), [documentation](https://kilatbot.com/docs), and [service status](https://kilatbot.com/status) rather than treating this portfolio as product support material.
 
 For help applying these engineering patterns to an existing application or workflow, see [consulting services](/services).

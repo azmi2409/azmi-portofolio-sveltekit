@@ -61,10 +61,10 @@ ${getPublishedPosts('id')
 - [GitHub](https://github.com/azmi2409): Public repositories and contributions.
 - [RubyGems](https://rubygems.org/profiles/azmimuwahid): Published Ruby packages.
 - [LinkedIn](https://www.linkedin.com/in/azmimuwahid): Professional profile.
-- [KilatBot founder attribution](https://kilat.host/about): Public company page identifies Azmi as founder and development lead through PT Kilat Inovasi Cerdas.
-- [KilatBot](https://kilat.host): Canonical product site; kilatbot.com redirects here.
-- [KilatBot documentation](https://kilat.host/docs): Current product behavior and operational boundaries.
-- [KilatBot pricing](https://kilat.host/pricing): Current plans and allowances.
+- [KilatBot founder attribution](https://kilatbot.com/about): Public company page identifies Azmi as founder and development lead through PT Kilat Inovasi Cerdas.
+- [KilatBot](https://kilatbot.com): Canonical product site; kilat.host now redirects here.
+- [KilatBot documentation](https://kilatbot.com/docs): Current product behavior and operational boundaries.
+- [KilatBot pricing](https://kilatbot.com/pricing): Current plans and allowances.
 - [X](https://x.com/azmikaze): Personal account.
 - [Work email](mailto:azmi@kilat.host): Consulting and engineering inquiries.
 
