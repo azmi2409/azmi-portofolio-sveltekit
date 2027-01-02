@@ -1,0 +1,75 @@
+---
+name: funblood-webgl
+published: true
+featured: false
+year: '2027'
+role: Creator and maintainer
+category: OS Library
+ownership:
+  - Built LampblackTD, the browser game every lesson and measurement comes from.
+  - Published the skills under the MIT license, installable with npx skills or as a Claude Code plugin.
+type: Agent skills for 3D browser games
+status: Open source
+stack: [Agent Skills, three.js, WebGL2, GLSL, JavaScript]
+summary: Eight open-source agent skills that teach coding agents how to build 3D browser games, covering light and fog, water, crowds, speed, lockstep multiplayer, balance, and release.
+outcome: One command adds the skills to Claude Code, Codex, Devin, and other coding agents, with working settings, shader code, and the mistakes that cost time in a real game.
+cover: /images/projects/funblood-webgl.webp
+coverAlt: Skeletons with lanterns and their champion in a top hat face a giant robot with a glowing red core on a wet rooftop, in rain and firelight.
+coverCaption: LampblackTD, the game behind the skills, drawn by its own renderer with the interface hidden.
+githubUrl: https://github.com/azmi2409/funblood-webgl
+sortOrder: 10
+---
+
+## The problem
+
+Building [LampblackTD](/projects/lampblacktd) meant solving things a first draft of a 3D scene leaves out: fog that light can pass through, puddles that mirror the fight, feet that stay on the ground, and rules that give every player the same match. The answers were spread across one game's code, where the next project, or the next coding agent, would have to work them out again.
+
+## The solution
+
+funblood-webgl packs those lessons into eight agent skills. Each skill is a short Markdown guide that a coding agent opens when the task calls for it, with the right names for things, settings that worked, and mistakes to check for.
+
+| Skill                             | What it covers                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| webgl-lighting-and-atmosphere     | Volumetric fog and shadow, light shafts, soft shadows, SSAO, PBR, bloom              |
+| webgl-materials-water-and-weather | Procedural textures, wet ground, planar reflections, caustics, rain, fire            |
+| webgl-meshes-and-motion           | Instanced crowds, vertex-shader skeletons, inverse kinematics, models made from code |
+| webgl-speed-and-checks            | Pixel budgets, adaptive quality, honest timing, shader tests without a GPU           |
+| deterministic-multiplayer-rules   | Lockstep, state fingerprints, replays, keeping two copies of the rules identical     |
+| game-balance-and-fun              | Fair prices, economy, wave difficulty, testing with computer players                 |
+| browser-game-release              | Sound, phone layout, offline install, safe updates                                   |
+| lampblack-repo-guide              | Only for work on the LampblackTD repository itself                                   |
+
+## Install
+
+With Node.js 22.20 or later, this asks which skills and agents to set up:
+
+```bash
+npx skills add azmi2409/funblood-webgl
+```
+
+Claude Code can also install all eight as a plugin:
+
+```bash
+claude plugin marketplace add azmi2409/funblood-webgl
+claude plugin install funblood-webgl@funblood
+```
+
+## One lesson, drawn
+
+<img
+	src="/images/projects/funblood-webgl-fog.webp"
+	alt="The same scene three times: distance haze only, then volumetric fog, then volumetric shadow with light shafts"
+	width="1600"
+	height="371"
+	loading="lazy"
+/>
+
+A test scene drawn with the lighting skill's own code. On the left, distant things only fade. In the middle, the fog is lit but nothing blocks the light. On the right, each step through the fog checks the shadow map, so dark shafts appear behind the pillars.
+
+## Limits
+
+The lessons come from one game. Frame times were measured in Chrome on one Mac, never on a real phone, so the settings are starting points to measure again. Installing has been tested, but the skills have not yet been used to build a second game.
+
+## Source
+
+[Explore repository](https://github.com/azmi2409/funblood-webgl) (MIT) · [Play LampblackTD](https://play.lampblack.web.id)

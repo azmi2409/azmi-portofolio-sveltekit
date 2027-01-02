@@ -1,5 +1,5 @@
 ---
-sourceHash: '9dc04f18ca12'
+sourceHash: 'e12aad4c7967'
 role: 'Desainer / Engineer'
 ownership:
   - 'Membangun mesin simulasi deterministik 20 tick per detik, lawan AI, serta mode Full 25 gelombang dan Quick 15 gelombang dalam JavaScript murni.'
@@ -32,6 +32,10 @@ Di LampblackTD, jaringan yang menjalankan kota terbangun dan mematikan matahari.
 - Menjaga server pertandingan Blood tetap agnostik terhadap aturan gim (`rooms.blood` dipisahkan dari soket dan berkas agar dapat diuji unit) sehingga seluruh aturan hidup di satu tempat (`sim.js`) dan setiap peramban tetap sinkron lewat log perintah berurutan serta sidik jari gelombang.
 - Memisahkan simulasi (`sim.js`, `ai.js`) secara ketat dari rendering (`world.js`, `view.js`, `wet.js`, `reel.js`, `light.js`) agar lapisan visual hanya membaca state tanpa mengubah aturan pertandingan.
 - Menjaga agar frontend bebas dependensi build dan berkas tekstur, disajikan di belakang Caddy berdampingan dengan biner server Blood yang dikompilasi.
+
+## Terkait
+
+Pelajaran dari pembuatan gim ini dikemas dalam [funblood-webgl](/id/proyek/funblood-webgl), delapan skill sumber terbuka untuk agen pemrograman.
 
 ## Mainkan & sumber
 

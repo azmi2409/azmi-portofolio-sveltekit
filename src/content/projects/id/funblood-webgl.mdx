@@ -1,0 +1,67 @@
+---
+sourceHash: '2992f73d2560'
+role: 'Pembuat dan pengelola'
+ownership:
+  - 'Membangun LampblackTD, gim peramban yang menjadi sumber setiap pelajaran dan hasil pengukuran.'
+  - 'Menerbitkan skill ini dengan lisensi MIT, dapat dipasang lewat npx skills atau sebagai plugin Claude Code.'
+type: 'Skill agen untuk gim 3D di peramban'
+status: 'Sumber terbuka'
+summary: 'Delapan skill sumber terbuka yang mengajari agen pemrograman cara membangun gim 3D di peramban, mulai dari cahaya dan kabut, air, kerumunan, kecepatan, multipemain lockstep, keseimbangan, hingga perilisan.'
+outcome: 'Satu perintah menambahkan skill ini ke Claude Code, Codex, Devin, dan agen pemrograman lain, lengkap dengan pengaturan yang terbukti bekerja, kode shader, dan kesalahan yang menghabiskan waktu di gim sungguhan.'
+coverAlt: 'Para kerangka pembawa lentera dan jagoan mereka yang bertopi tinggi menghadapi robot raksasa berinti merah menyala di atap basah, di tengah hujan dan cahaya api.'
+coverCaption: 'LampblackTD, gim di balik skill ini, digambar oleh renderer-nya sendiri dengan antarmuka disembunyikan.'
+---
+
+## Masalah
+
+Membangun [LampblackTD](/id/proyek/lampblacktd) berarti menyelesaikan hal-hal yang biasanya terlewat di rancangan awal sebuah adegan 3D: kabut yang bisa ditembus cahaya, genangan yang memantulkan pertarungan, kaki yang tetap menapak di tanah, dan aturan yang memberi setiap pemain pertandingan yang sama. Jawabannya tersebar di kode satu gim, sehingga proyek berikutnya, atau agen pemrograman berikutnya, harus mencarinya lagi dari awal.
+
+## Solusi
+
+funblood-webgl mengemas pelajaran itu menjadi delapan skill agen. Setiap skill adalah panduan Markdown singkat yang dibuka agen pemrograman saat tugasnya membutuhkan, berisi istilah yang tepat, pengaturan yang terbukti bekerja, dan kesalahan yang perlu diperiksa.
+
+| Skill                             | Cakupan                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------- |
+| webgl-lighting-and-atmosphere     | Kabut dan bayangan volumetrik, berkas cahaya, bayangan lembut, SSAO, PBR, bloom              |
+| webgl-materials-water-and-weather | Tekstur prosedural, tanah basah, refleksi planar, kaustik, hujan, api                        |
+| webgl-meshes-and-motion           | Kerumunan dengan instancing, kerangka di vertex shader, kinematika terbalik, model dari kode |
+| webgl-speed-and-checks            | Anggaran piksel, kualitas adaptif, pengukuran waktu yang jujur, pengujian shader tanpa GPU   |
+| deterministic-multiplayer-rules   | Lockstep, sidik jari state, tayangan ulang, menjaga dua salinan aturan tetap identik         |
+| game-balance-and-fun              | Harga yang adil, ekonomi, tingkat kesulitan gelombang, pengujian dengan pemain komputer      |
+| browser-game-release              | Suara, tata letak ponsel, pemasangan luring, pembaruan yang aman                             |
+| lampblack-repo-guide              | Khusus untuk pekerjaan di repositori LampblackTD                                             |
+
+## Pemasangan
+
+Dengan Node.js 22.20 atau lebih baru, perintah ini menanyakan skill dan agen mana yang ingin disiapkan:
+
+```bash
+npx skills add azmi2409/funblood-webgl
+```
+
+Claude Code juga dapat memasang kedelapannya sebagai plugin:
+
+```bash
+claude plugin marketplace add azmi2409/funblood-webgl
+claude plugin install funblood-webgl@funblood
+```
+
+## Satu pelajaran dalam gambar
+
+<img
+	src="/images/projects/funblood-webgl-fog.webp"
+	alt="Adegan yang sama tiga kali: hanya kabut jarak, lalu kabut volumetrik, lalu bayangan volumetrik dengan berkas cahaya"
+	width="1600"
+	height="371"
+	loading="lazy"
+/>
+
+Adegan uji yang digambar dengan kode dari skill pencahayaan itu sendiri. Di kiri, benda yang jauh hanya memudar. Di tengah, kabutnya diterangi, tetapi tidak ada yang menghalangi cahaya. Di kanan, setiap langkah menembus kabut memeriksa peta bayangan, sehingga muncul lajur gelap di belakang pilar.
+
+## Batasan
+
+Semua pelajaran ini berasal dari satu gim. Waktu bingkai diukur di Chrome pada satu Mac, belum pernah di ponsel sungguhan, jadi pengaturannya adalah titik awal yang perlu diukur ulang. Pemasangannya sudah diuji, tetapi skill ini belum dipakai untuk membangun gim kedua.
+
+## Sumber
+
+[Jelajahi repositori](https://github.com/azmi2409/funblood-webgl) (MIT) · [Mainkan LampblackTD](https://play.lampblack.web.id)
